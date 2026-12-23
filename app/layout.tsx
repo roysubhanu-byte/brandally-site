@@ -18,6 +18,9 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://brandally.net"),
+  verification: {
+    google: "-I4AAUeMvcLyAho2QsBZArqrhW5t00ePt5sPjWoYXKg",
+  },
   title: {
     default: "BrandAlly — Tools, Tech & Strategy to Power Your Growth",
     template: "%s | BrandAlly",
