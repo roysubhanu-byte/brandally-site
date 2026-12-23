@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Cancellation Policy",
+  description:
+    "How to cancel BrandAlly marketing services or software product subscriptions, and what happens after cancellation.",
+  alternates: { canonical: "/cancellation-policy" },
+};
+
 export default function CancellationPolicyPage() {
   return (
     <div className="prose prose-gray bg-white text-brand-text rounded-2xl max-w-3xl mx-4 md:mx-auto my-16 p-8 md:p-12">

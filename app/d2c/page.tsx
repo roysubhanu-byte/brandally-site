@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Paid Ads for D2C Brands",
   description:
     "BrandAlly runs Meta ads for D2C brands. Real case studies, the real ads we run, and how we scale spend while profit per order holds.",
+  alternates: { canonical: "/d2c" },
 };
 
 const DIFFERENT = [

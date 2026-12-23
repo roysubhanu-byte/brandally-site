@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   title: "Paid Ads for Dog Board & Train Businesses",
   description:
     "BrandAlly runs Meta and Google ads for dog trainers and board & train facilities. Qualified local dog owners on your calendar, backed by real dog-industry results.",
+  alternates: { canonical: "/dog-training" },
 };
 
 const STATS = [

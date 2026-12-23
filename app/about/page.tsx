@@ -12,9 +12,10 @@ import {
 import { BRAND, TESTIMONIALS } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: { absolute: "About BrandAlly | AI-Enabled Performance Marketing Team" },
   description:
     "The team behind BrandAlly: 21 years of paid media, an anti-agency model where you talk straight to the person running your ads.",
+  alternates: { canonical: "/about" },
 };
 
 const WHY = [

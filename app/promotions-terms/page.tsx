@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Promotions Terms and Conditions",
+  description:
+    "Terms for BrandAlly promotions, marketing services promotions, software product promotions and referral programs.",
+  alternates: { canonical: "/promotions-terms" },
+};
+
 export default function PromotionsTermsPage() {
   return (
     <div className="prose prose-gray bg-white text-brand-text rounded-2xl max-w-3xl mx-4 md:mx-auto my-16 p-8 md:p-12">

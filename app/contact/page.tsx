@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: { absolute: "Contact BrandAlly | Book a Free Profit Audit" },
+  description:
+    "Tell BrandAlly where your paid media is stuck. We come back with where it is leaking and what we would fix first. Free, no obligation.",
+  alternates: { canonical: "/contact" },
+};
+
 import { MapPin, Clock, Mail } from "lucide-react";
 import { BRAND } from "@/lib/constants";
 import LeadForm from "@/components/LeadForm";
