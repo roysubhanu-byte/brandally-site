@@ -23,7 +23,7 @@ export default function RefundPolicyPage() {
       <section className="mb-8">
         <h2 className="text-xl font-semibold text-[#1a1a2e] mb-3">Marketing Services Refund Policy</h2>
         <p className="text-gray-700 mb-4">
-          Our marketing service packages (including audits and execution plan building) are priced at $2,500 and come with a <strong>15-Day Satisfaction Guarantee</strong>.
+          Our marketing service engagements are quoted per engagement after a free audit and come with a <strong>15-Day Satisfaction Guarantee</strong>.
         </p>
         <ul className="list-disc pl-6 space-y-2 text-gray-700">
           <li><strong>Within 15 days</strong> of service commencement: If you are not satisfied with our services for any reason, you may request a full refund. Simply contact us at support@brandally.net with your reason for the refund request.</li>

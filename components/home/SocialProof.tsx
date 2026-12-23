@@ -4,7 +4,7 @@ const stats = [
   { icon: Clock, value: "12+", label: "Years in paid media" },
   { icon: Layers, value: "3", label: "Core ad channels" },
   { icon: MapPin, value: "USA", label: "Based & serving" },
-  { icon: ClipboardCheck, value: "$2,500", label: "Audit + execution plan" },
+  { icon: ClipboardCheck, value: "Free", label: "Profit audit + plan" },
 ];
 
 const marquee = [

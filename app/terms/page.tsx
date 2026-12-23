@@ -34,7 +34,7 @@ export default function TermsPage() {
         <h2 className="text-xl font-semibold text-[#1a1a2e] mb-3">3. Services</h2>
         <p className="text-gray-700 mb-3">BrandAlly provides digital marketing services and software products, including but not limited to:</p>
         <ul className="list-disc pl-6 space-y-2 text-gray-700">
-          <li><strong>Marketing Services:</strong> Comprehensive audits and execution plan building, priced at $2,500 per engagement</li>
+          <li><strong>Marketing Services:</strong> Paid media management, creative, CRO, and tracking and reporting, quoted per engagement after a free audit</li>
           <li><strong>Software Products:</strong> Various marketing and analytics tools developed by BrandAlly, each with individual pricing</li>
         </ul>
       </section>

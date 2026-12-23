@@ -242,7 +242,7 @@ export const FAQ_ITEMS = [
   {
     question: "How does consulting work?",
     answer:
-      "Our marketing service starts with a comprehensive audit of your current setup, followed by a detailed execution plan. The engagement is priced at $2,500 and includes hands-on guidance to implement the strategy.",
+      "Our marketing service starts with a free audit of your current setup, followed by a detailed execution plan and custom fee quote based on your scope.",
   },
   {
     question: "Do you serve clients outside the USA?",
