@@ -25,6 +25,32 @@ export default function Footer() {
               </span>{" "}
               (USA &amp; India)
             </p>
+            <div className="mt-4 flex items-center gap-4">
+              <a
+                href="https://www.linkedin.com/company/brandally-llc"
+                className="hover:text-lime transition"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
+              <a
+                href="https://www.instagram.com/brandally.ai/"
+                className="hover:text-lime transition"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram
+              </a>
+              <a
+                href="https://www.facebook.com/people/BrandAlly/61591786591261/"
+                className="hover:text-lime transition"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Facebook
+              </a>
+            </div>
           </div>
 
           {/* Products */}

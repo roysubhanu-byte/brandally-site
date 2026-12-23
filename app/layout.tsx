@@ -35,6 +35,46 @@ export const metadata: Metadata = {
   },
 };
 
+const ORGANIZATION_SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://brandally.net/#organization",
+      name: "BrandAlly",
+      legalName: "BrandAlly LLC",
+      url: "https://brandally.net",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://brandally.net/icon.png",
+        width: 512,
+        height: 512,
+      },
+      email: "support@brandally.net",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "30 N Gould St, Ste R",
+        addressLocality: "Sheridan",
+        addressRegion: "WY",
+        postalCode: "82801",
+        addressCountry: "US",
+      },
+      sameAs: [
+        "https://www.linkedin.com/company/brandally-llc",
+        "https://www.instagram.com/brandally.ai/",
+        "https://www.facebook.com/people/BrandAlly/61591786591261/",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://brandally.net/#website",
+      url: "https://brandally.net",
+      name: "BrandAlly",
+      publisher: { "@id": "https://brandally.net/#organization" },
+    },
+  ],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -49,6 +89,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());`,
           }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_SCHEMA) }}
         />
       </head>
       <body
