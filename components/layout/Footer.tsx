@@ -62,6 +62,24 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
+            <h4 className="text-white font-semibold mb-3">Services</h4>
+            <ul className="space-y-2 mb-6">
+              <li>
+                <Link href="/services" className="hover:text-lime transition">
+                  All Services
+                </Link>
+              </li>
+              <li>
+                <Link href="/local" className="hover:text-lime transition">
+                  Local Service Businesses
+                </Link>
+              </li>
+              <li>
+                <Link href="/dog-training" className="hover:text-lime transition">
+                  Dog Board &amp; Train
+                </Link>
+              </li>
+            </ul>
             <h4 className="text-white font-semibold mb-3">Contact</h4>
             <ul className="space-y-2">
               <li>

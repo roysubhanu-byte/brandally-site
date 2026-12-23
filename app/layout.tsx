@@ -17,6 +17,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://brandally.net"),
   title: {
     default: "BrandAlly — Tools, Tech & Strategy to Power Your Growth",
     template: "%s | BrandAlly",

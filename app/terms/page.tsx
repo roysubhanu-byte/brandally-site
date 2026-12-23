@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Terms and Conditions",
+  description:
+    "BrandAlly LLC terms and conditions for marketing services and software products, including payment, delivery and liability.",
+  alternates: { canonical: "/terms" },
+};
+
 export default function TermsPage() {
   return (
     <div className="prose prose-gray bg-white text-brand-text rounded-2xl max-w-3xl mx-4 md:mx-auto my-16 p-8 md:p-12">
@@ -25,7 +34,7 @@ export default function TermsPage() {
         <h2 className="text-xl font-semibold text-[#1a1a2e] mb-3">3. Services</h2>
         <p className="text-gray-700 mb-3">BrandAlly provides digital marketing services and software products, including but not limited to:</p>
         <ul className="list-disc pl-6 space-y-2 text-gray-700">
-          <li><strong>Marketing Services:</strong> Comprehensive audits and execution plan building, priced at $2,500 per engagement</li>
+          <li><strong>Marketing Services:</strong> Paid media management, creative, CRO, and tracking and reporting, quoted per engagement after a free audit</li>
           <li><strong>Software Products:</strong> Various marketing and analytics tools developed by BrandAlly, each with individual pricing</li>
         </ul>
       </section>

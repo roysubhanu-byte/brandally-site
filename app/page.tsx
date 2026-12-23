@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: { absolute: "BrandAlly | Paid Media Agency for D2C, Local and Dog Businesses" },
+  description:
+    "BrandAlly runs Meta and Google ads for D2C brands, local service businesses and dog businesses across the USA. Talk straight to the person running your ads.",
+  alternates: { canonical: "/" },
+};
+
 import Link from "next/link";
 import {
   ArrowRight,

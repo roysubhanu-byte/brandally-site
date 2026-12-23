@@ -4,9 +4,10 @@ import { ArrowRight, ArrowUpRight, Check, ChevronDown, X } from "lucide-react";
 import { CASE_STUDIES } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Case Studies",
+  title: { absolute: "Meta Ads Case Studies for D2C and Lead Gen | BrandAlly" },
   description:
     "Real accounts, real numbers. Meta ads case studies for D2C brands and lead gen businesses, pulled straight from client dashboards, plus how we plan, fix and scale.",
+  alternates: { canonical: "/case-studies" },
 };
 
 type Filter = "all" | "d2c" | "leadgen";

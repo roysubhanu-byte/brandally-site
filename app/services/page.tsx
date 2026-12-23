@@ -13,9 +13,10 @@ import {
 import { PRODUCTS, TESTIMONIALS } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: { absolute: "Paid Media, Creative, CRO and Tracking Services | BrandAlly" },
   description:
-    "Paid media, creative, CRO, and reporting for local businesses and D2C brands. You talk straight to the person running your ads, backed by a performance guarantee.",
+    "Paid ads, creative, CRO, and tracking and reporting for local businesses and D2C brands. Fee quoted after a free audit, with a performance guarantee.",
+  alternates: { canonical: "/services" },
 };
 
 const coreServices = [

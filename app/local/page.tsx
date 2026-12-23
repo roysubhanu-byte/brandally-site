@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: "Paid Ads for Local Service Businesses",
   description:
     "BrandAlly runs Meta and Google ads for local service businesses (cleaning, roofing, snow removal, landscaping, boarding, grooming). Booked jobs on your calendar, backed by a new-client guarantee.",
+  alternates: { canonical: "/local" },
 };
 
 const BAR_STATS = [

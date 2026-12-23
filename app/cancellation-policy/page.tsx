@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Cancellation Policy",
+  description:
+    "How to cancel BrandAlly marketing services or software product subscriptions, and what happens after cancellation.",
+  alternates: { canonical: "/cancellation-policy" },
+};
+
 export default function CancellationPolicyPage() {
   return (
     <div className="prose prose-gray bg-white text-brand-text rounded-2xl max-w-3xl mx-4 md:mx-auto my-16 p-8 md:p-12">
@@ -14,7 +23,7 @@ export default function CancellationPolicyPage() {
       <section className="mb-8">
         <h2 className="text-xl font-semibold text-[#1a1a2e] mb-3">Marketing Services Cancellation</h2>
         <p className="text-gray-700 mb-4">
-          Our marketing services (audit and execution plan building at $2,500) can be cancelled under the following terms:
+          Our marketing service engagements can be cancelled under the following terms:
         </p>
         <ul className="list-disc pl-6 space-y-2 text-gray-700">
           <li><strong>Before work begins:</strong> Full refund, no cancellation fee.</li>
