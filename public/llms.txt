@@ -1,33 +1,39 @@
 # BrandAlly
 
-> BrandAlly is an AI-enabled performance marketing team that runs and scales Meta and Google ads for USA-based local service businesses, dog businesses and D2C brands, with the fee tied to results and clients talking directly to the person running their ads.
+> BrandAlly is a founder-led paid media agency that runs Google Ads, Meta Ads and LinkedIn Ads for D2C brands, dog trainers, local service businesses and B2B companies across the USA. Our founders plan and run each account, engagements are month-to-month, and campaigns are judged on profit, booked calls and pipeline.
 
-BrandAlly LLC is registered in Wyoming and works with businesses across the USA. Registered address: 30 N Gould St, Ste R, Sheridan, WY 82801, United States. Contact: support@brandally.net. Facts below are taken from brandally.net pages crawled on 2026-12-22.
+BrandAlly LLC is registered in Wyoming and works with businesses across the USA. Registered address: 30 N Gould St, Ste R, Sheridan, WY 82801, United States. Contact: support@brandally.net. Hours: Monday to Friday, 9:00 AM to 5:00 PM EST. Facts below are taken from brandally.net pages crawled on 2026-12-25.
 
 ## Services and segments
 
-- [Home](https://brandally.net/): Overview of BrandAlly's paid media offer, guarantee and results.
-- [Paid ads for local service businesses](https://brandally.net/local): Meta and Google ads for cleaning, roofing, snow removal, landscaping, boarding and grooming businesses.
-- [Paid ads for D2C brands](https://brandally.net/d2c): Meta ads for D2C brands, managed on profit per order.
-- [Paid ads for dog board and train businesses](https://brandally.net/dog-training): Meta and Google ads for dog trainers, board and train, daycare and grooming businesses.
-- [Services](https://brandally.net/services): Paid ads, creative, CRO, and tracking and reporting. Fee depends on scope and is quoted after a free audit.
-- [Case studies](https://brandally.net/case-studies): Client results by category, with names kept private.
+- [Home](https://brandally.net/): Paid media agency for Google, Meta and LinkedIn Ads, run by our founders.
+- [Ecommerce marketing for D2C brands](https://brandally.net/d2c): Facebook and Instagram ads plus Google Shopping and Search, judged on profit per order and new-customer cost.
+- [Dog trainer marketing](https://brandally.net/dog-training): Google Ads and Facebook ads for dog trainers, board and train programs and daycare facilities, tracked to booked consults.
+- [Local service businesses](https://brandally.net/local): Google Ads and Meta ads for local service businesses, tracked to booked calls and jobs.
+- [B2B and B2B SaaS paid media](https://brandally.net/b2b): LinkedIn Ads, high-intent Google Search and Meta retargeting, built around SQLs and pipeline.
+- [Services](https://brandally.net/services): Google Ads, Meta Ads and LinkedIn Ads management, plus in-house ad creative, landing pages and tracking. The fee is quoted after a free audit.
+- [Case studies](https://brandally.net/case-studies): Client results by category, with the starting problem, what changed and the results.
 
-## Case study PDFs
+## Case studies
 
-- [Local dog training and daycare](https://brandally.net/case-studies/dog-local.pdf): 1,240 conversions at $11 each.
-- [D2C ski apparel and home goods](https://brandally.net/case-studies/ski-apparel.pdf): ROAS from 1.79X to 3.41X.
-- [D2C dog training products](https://brandally.net/case-studies/dog-products.pdf): ROAS from 1.51X to 3.09X.
-- [D2C sports simulation games](https://brandally.net/case-studies/sports-games.pdf): New customers from $65 to $25 each.
-- [US baby brand](https://brandally.net/case-studies/baby-formula.pdf): 60% more orders a day in one month.
-- [B2B construction tech consulting](https://brandally.net/case-studies/construction-tech.pdf): $1M closed from a $1.5M pipeline.
-- [High-ticket nurse coaching](https://brandally.net/case-studies/coaching.pdf): Scaled to $1.47M from $80K.
-- [Fitness coaching](https://brandally.net/case-studies/fitness-coaching.pdf): Case study PDF.
+- [Local dog training and daycare](https://brandally.net/case-studies/dog-local): 1,240 Google conversions at $11.09 each.
+- [US baby brand](https://brandally.net/case-studies/baby-formula): Website orders from 179 to 286 a day, 60% more in one month.
+- [D2C sports simulation games](https://brandally.net/case-studies/sports-games): New customers from $65 to $25 each in the first 2 months.
+- [D2C ski apparel and home goods](https://brandally.net/case-studies/ski-apparel): Meta ROAS from 1.79X to 3.41X on 10x the spend.
+- [D2C dog training products](https://brandally.net/case-studies/dog-products): Meta ROAS from 1.51X to 3.09X with 55% more spend.
+- [D2C streetwear apparel](https://brandally.net/case-studies/streetwear-apparel): New-customer revenue up 23% in one month.
+- [High-ticket nurse coaching](https://brandally.net/case-studies/coaching): $1.47M closed-won from $293K of Meta spend in 6 months.
+- [Fitness coaching for veterans](https://brandally.net/case-studies/fitness-coaching): Meta DM leads from $4.53.
+- [B2B construction tech consulting](https://brandally.net/case-studies/construction-tech): $1M closed-won from a $1.5M pipeline in 11 months.
+- [B2B SaaS for property managers](https://brandally.net/case-studies/proptech-saas): ARR from $410K to $1.23M, MQL-to-demo from 13% to 55%.
+- [B2B SaaS AI notetaker](https://brandally.net/case-studies/ai-notetaker-saas): Brand signups from $50 to under $10 in 3 weeks.
+- [Healthcare SaaS](https://brandally.net/case-studies/healthcare-saas): Closed-won revenue up 52% year on year.
+- [B2B facility services](https://brandally.net/case-studies/facility-services): Google Ads feeding a $14.6M pipeline over 18 months.
 
 ## Company
 
-- [About](https://brandally.net/about): Team background and the anti-agency model.
-- [Contact](https://brandally.net/contact): Free profit audit request form and contact details.
+- [About](https://brandally.net/about): Founder-led team, operating principles, legal entity and contact details.
+- [Contact](https://brandally.net/contact): Free 30-minute paid media audit request and contact details.
 
 ## Optional
 
