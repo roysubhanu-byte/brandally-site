@@ -9,9 +9,9 @@ import { LinkedInMock, SearchAdMock, CrmMock } from "@/components/v2/Mocks";
 import ProofImage from "@/components/v2/ProofImage";
 
 export const metadata: Metadata = {
-  title: "B2B & B2B SaaS Paid Media Agency | Google & LinkedIn Ads",
+  title: "B2B SaaS Paid Media Agency",
   description:
-    "BrandAlly runs LinkedIn Ads, high-intent Google Search and Meta retargeting for B2B and B2B SaaS companies, built around SQLs and pipeline. $1M closed from a $1.5M pipeline for one client.",
+    "BrandAlly runs LinkedIn Ads, high-intent Google Search and Meta retargeting for B2B and B2B SaaS companies, built around SQLs and pipeline, not cheap MQLs.",
   alternates: { canonical: "/b2b" },
 };
 

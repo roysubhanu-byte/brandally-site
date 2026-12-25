@@ -11,7 +11,7 @@ import ProofImage from "@/components/v2/ProofImage";
 export const metadata: Metadata = {
   title: "Dog Trainer Marketing: Google & Facebook Ads",
   description:
-    "Dog trainer marketing with Google Ads and Facebook ads for dog trainers, board & train programs and daycare facilities. Tracked to booked consults. 1,240 Google conversions at $11.09 for one facility.",
+    "Dog trainer marketing with Google Ads and Facebook ads for trainers, board and train programs and daycare. 1,240 Google conversions at $11.09 for a facility.",
   alternates: { canonical: "/dog-training" },
 };
 

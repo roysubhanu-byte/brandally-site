@@ -7,7 +7,7 @@ import Testimonials from "@/components/v2/Testimonials";
 export const metadata: Metadata = {
   title: "About BrandAlly: Founder-Led Paid Media Agency",
   description:
-    "BrandAlly is a founder-led paid media agency. Our founders plan and run Google Ads, Meta Ads and LinkedIn Ads for D2C brands, dog trainers, local businesses and B2B companies.",
+    "BrandAlly is a founder-led paid media agency. Our founders plan and run Google Ads, Meta Ads and LinkedIn Ads for D2C, dog training, local and B2B companies.",
   alternates: { canonical: "/about" },
 };
 

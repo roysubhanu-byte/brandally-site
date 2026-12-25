@@ -9,6 +9,8 @@ export type CaseStudy = {
   logo?: string;
   label: string; // eyebrow: sector · channel · window
   title: string;
+  seoTitle: string; // niche-only document title, no client brand name
+  metaDescription: string; // niche-only meta description, no client brand name
   lede: string;
   stats: { v: string; l: string }[];
   facts: { k: string; v: string }[];
@@ -24,6 +26,9 @@ export type CaseStudy = {
 export const CASE_STUDY_PAGES: CaseStudy[] = [
   {
     slug: "baby-formula",
+    seoTitle: "Baby Formula D2C Brand Case Study: 60% More Orders",
+    metaDescription:
+      "Baby formula D2C brand case study: website orders rose from 179 to 286 a day, up 60% in one month, after waste, tracking and the landing page were fixed.",
     brand: "Munchkin",
     logo: "/images/logos/munchkin.svg",
     label: "D2C · Baby products · Meta + Shopify · Jun to Aug 2026",
@@ -87,6 +92,9 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "sports-games",
+    seoTitle: "Sports Games D2C Brand Case Study: New Customers $65 to $25",
+    metaDescription:
+      "Sports games D2C brand case study: cost per new customer fell from $65 to $25 in the first 2 months, after Meta was rebuilt to find new customers.",
     brand: "Strat-O-Matic",
     logo: "/images/logos/strat-o-matic.svg",
     label: "D2C · Sports games · Meta · Sep to Dec 2025",
@@ -149,6 +157,9 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "ski-apparel",
+    seoTitle: "Ski Apparel D2C Brand Case Study: Meta ROAS 1.79X to 3.41X",
+    metaDescription:
+      "Ski apparel D2C brand case study: Meta ROAS rose from 1.79X to 3.41X on 10x the spend, after losing ad sets were cut and seasonal budget was pushed.",
     brand: "Powder Addicts",
     logo: "/images/logos/powder-addicts.png",
     label: "D2C · Ski apparel & home goods · Meta + Google · May to Dec 2025",
@@ -213,6 +224,9 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "dog-products",
+    seoTitle: "Dog Products D2C Brand Case Study: Meta ROAS 1.51X to 3.09X",
+    metaDescription:
+      "Dog products D2C brand case study: Meta ROAS rose from 1.51X to 3.09X with 55% more spend, after losing ad sets were cut and new ads were tested.",
     brand: "Heather's Heroes",
     logo: "/images/logos/heathers-heroes.png",
     label: "D2C · Dog training products · Meta · Jul to Dec 2025",
@@ -276,6 +290,9 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "dog-local",
+    seoTitle: "Dog Daycare & Training Facility Case Study: 1,240 Conversions",
+    metaDescription:
+      "Dog daycare and training facility case study: 1,240 Google conversions at $11.09 each, after booking data, Performance Max on Maps and Meta were rebuilt.",
     brand: "All Paws Retreat",
     logo: "/images/logos/all-paws.png",
     label: "Local · Dog training & daycare · Google + Meta · Sep 2025 to Jun 2026",
@@ -337,6 +354,9 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "coaching",
+    seoTitle: "Nursing Coaching Program Case Study: $1.47M Closed-Won",
+    metaDescription:
+      "Nursing coaching program case study: $1.47M closed-won from $293K of Meta spend in 6 months, after the audience was split into separate nurse segments.",
     brand: "Nurse Life Coach Academy",
     logo: "/images/logos/nlca.png",
     label: "High-ticket · Nurse coaching certification · Meta · Jan to Jun 2026",
@@ -385,6 +405,9 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "fitness-coaching",
+    seoTitle: "Veteran Fitness Coaching Case Study: Meta DM Leads from $4.53",
+    metaDescription:
+      "Veteran fitness coaching case study: Meta DM leads from $4.53, after CRM data was cleaned, the offer was rewritten for veterans and Meta was rebuilt.",
     brand: "Body Ops",
     logo: "/images/logos/body-ops.png",
     label: "Coaching · Veteran fitness · Meta · Jan to Jun 2026",
@@ -436,6 +459,9 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "construction-tech",
+    seoTitle: "Construction Tech B2B Case Study: $1M Closed-Won",
+    metaDescription:
+      "Construction tech B2B case study: $1M closed-won from a $1.5M pipeline in 11 months, from a demand gen and ABM plan the internal team executed.",
     brand: "The Rollout Crew",
     logo: "/images/logos/rollout-crew.png",
     label: "B2B · Construction tech consulting · Google Ads + ABM · 2025",
@@ -485,6 +511,9 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
 
   {
     slug: "proptech-saas",
+    seoTitle: "PropTech B2B SaaS Case Study: ARR from $410K to $1.23M",
+    metaDescription:
+      "PropTech B2B SaaS case study: ARR grew from $410K to $1.23M and MQL-to-demo rose from 13% to 55%, after an inbound rebuild with LinkedIn ABM and Google.",
     brand: "Pest Share",
     logo: "/images/logos/pest-share.svg",
     label: "B2B SaaS · PropTech · LinkedIn ABM + Google · 2024 to Q1 2026",
@@ -536,6 +565,9 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "ai-notetaker-saas",
+    seoTitle: "AI Notetaker SaaS Case Study: Brand Signups $50 to Under $10",
+    metaDescription:
+      "AI notetaker SaaS case study: brand signup cost fell from $50 to under $10 in 3 weeks, after brand search was won back from competitors on Google.",
     brand: "Fathom",
     logo: "/images/logos/fathom.svg",
     label: "B2B SaaS · AI notetaker · Google Search · US, UK, CA, AU",
@@ -585,6 +617,9 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "healthcare-saas",
+    seoTitle: "Healthcare SaaS Case Study: Closed-Won Revenue Up 52%",
+    metaDescription:
+      "Healthcare SaaS case study: closed-won revenue rose 52% year on year, after budget moved off low-quality Google leads to channels that produced buyers.",
     brand: "Sway Medical",
     logo: "/images/logos/sway-medical.png",
     label: "Healthcare SaaS · Meta + Google + LinkedIn · 2024 to 2025",
@@ -634,6 +669,9 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "facility-services",
+    seoTitle: "Facility Services B2B Case Study: $14.6M Google Ads Pipeline",
+    metaDescription:
+      "Facility services B2B case study: Google Ads fed a $14.6M pipeline over 18 months, with budget pacing matched to storm, snow and budget seasons.",
     brand: "National Facility Contractors",
     logo: "/images/logos/nfc.png",
     label: "B2B facility services · Google Ads · 18 months",
@@ -679,6 +717,9 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "streetwear-apparel",
+    seoTitle: "Streetwear Apparel D2C Case Study: New-Customer Revenue Up 23%",
+    metaDescription:
+      "Streetwear apparel D2C case study: new-customer revenue rose 23% in one month, after the product feed and Meta catalog campaigns were rebuilt.",
     brand: "Makobi",
     logo: "/images/logos/makobi-usa.png",
     label: "D2C · Streetwear apparel · Meta catalog + Google + email · 2026",

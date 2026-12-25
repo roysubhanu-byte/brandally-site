@@ -12,7 +12,7 @@ import ProofImage from "@/components/v2/ProofImage";
 export const metadata: Metadata = {
   title: "Ecommerce Marketing Agency for D2C Brands",
   description:
-    "BrandAlly runs Facebook and Instagram ads plus Google Shopping and Search for D2C brands, judged on profit per order and new-customer cost. Founder-led, month-to-month.",
+    "BrandAlly runs Facebook and Instagram ads plus Google Shopping and Search for D2C brands, judged on profit per order and new-customer cost. Month-to-month.",
   alternates: { canonical: "/d2c" },
 };
 
