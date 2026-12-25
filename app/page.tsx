@@ -66,7 +66,7 @@ export default function Home() {
         secondary={{ href: "/case-studies", label: "See case studies" }}
       >
         <div className="mx-auto mt-12 max-w-4xl rounded-2xl bg-white p-2 shadow-[0_20px_50px_-30px_rgba(43,36,35,0.5)]">
-          <HeroVideo wide src="/videos/home/vsl-v2.mp4" poster="/videos/home/vsl-v2-cover.jpg" label="Watch: how BrandAlly works (1:55)" />
+          <HeroVideo wide src="/videos/home/vsl-v2.mp4" poster="/videos/home/vsl-cap-cover.jpg" label="Watch: how BrandAlly works (1:55)" />
         </div>
       </Hero>
 
