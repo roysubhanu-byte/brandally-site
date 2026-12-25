@@ -24,7 +24,7 @@ function Quote({ text }: { text: string }) {
 function Card({ t }: { t: Testimonial }) {
   const [open, setOpen] = useState(false);
   const long = t.quote.length > 260;
-  const clamp = long ? "line-clamp-6" : t.truncated ? "line-clamp-3" : "";
+  const clamp = long ? "line-clamp-6" : "";
   return (
     <figure className="flex flex-col rounded-xl border border-hair border-t-2 border-t-rust bg-white p-5">
       <figcaption className="flex items-center gap-3">
