@@ -6,6 +6,7 @@ import { Section, Container, SectionHead, CTABand, Button, cx } from "@/componen
 import PortfolioTable from "@/components/v2/PortfolioTable";
 import { STUDIES, study, type Segment } from "@/lib/v2";
 import Testimonials from "@/components/v2/Testimonials";
+import BeforeAfter from "@/components/v2/BeforeAfter";
 
 export const metadata: Metadata = {
   title: "Paid Media Case Studies & Client Results",
@@ -90,10 +91,14 @@ export default async function CaseStudiesPage({ searchParams }: { searchParams: 
                   <Link href={featured.href} className="mt-6 inline-block text-[13px] text-[#ff8a87] hover:underline">Read full case study -&gt;</Link>
                 </div>
               </div>
+              {featured.compare ? (
+                <div className="rounded-2xl bg-white p-2"><BeforeAfter c={featured.compare} /></div>
+              ) : (
               <div className="overflow-hidden rounded-2xl bg-white p-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={featured.img} alt={`${featured.brand ?? featured.client} dashboard`} className="h-full min-h-[260px] w-full rounded-xl object-cover object-left-top" />
               </div>
+              )}
             </div>
           )}
         </Container>

@@ -63,6 +63,8 @@ export type Study = {
   brand?: string; // real client name (approved)
   logo?: string;
   logoAr?: number;
+  // Before/after rows for the featured card. Numbers must match the case study page.
+  compare?: { source: string; rows: { label: string; before: string; after: string; b: number; a: number; when: [string, string] }[]; note?: string };
 };
 
 const page = (slug: string) => `/case-studies/${slug}`;
@@ -83,6 +85,14 @@ export const STUDIES: Study[] = [
     accentLabel: "Website orders a day",
     href: page("baby-formula"),
     img: "/images/case-studies/baby-formula-2.jpg",
+    compare: {
+      source: "Shopify, online store",
+      rows: [
+        { label: "Orders a day", before: "179", after: "286", b: 179, a: 286, when: ["July 2026", "Aug 1 to 26"] },
+        { label: "Store conversion rate", before: "1.64%", after: "2.79%", b: 1.64, a: 2.79, when: ["July 2026", "Aug 1 to 26"] },
+        { label: "Added to cart", before: "6.15%", after: "9.02%", b: 6.15, a: 9.02, when: ["July 2026", "Aug 1 to 26"] },
+      ],
+    },
   },
   {
     slug: "sports-games",
@@ -158,6 +168,13 @@ export const STUDIES: Study[] = [
     accentLabel: "Google conversions in 10 months",
     href: page("dog-local"),
     img: "/images/case-studies/dog-local-google.jpg",
+    compare: {
+      source: "Meta Ads and Google Ads",
+      rows: [
+        { label: "Meta training leads a month", before: "0", after: "20+", b: 0, a: 20, when: ["Nov 2025", "Feb to Jun 2026"] },
+      ],
+      note: "Google Ads: 1,240 conversions at $11.09 each, Sep 2025 to Jun 2026",
+    },
   },
   {
     slug: "proptech-saas",
@@ -173,6 +190,13 @@ export const STUDIES: Study[] = [
     accentLabel: "MQL-to-demo rate",
     href: page("proptech-saas"),
     img: "/images/case-studies/proptech-saas-2.jpg",
+    compare: {
+      source: "HubSpot",
+      rows: [
+        { label: "MQL-to-demo rate", before: "13%", after: "55%", b: 13, a: 55, when: ["2024", "2025 to Q1 2026"] },
+        { label: "ARR", before: "$410K", after: "$1.23M", b: 410, a: 1230, when: ["Start", "12 months later"] },
+      ],
+    },
   },
   {
     slug: "ai-notetaker-saas",
