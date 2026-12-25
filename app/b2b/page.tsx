@@ -5,8 +5,7 @@ import Link from "next/link";
 import { Hero, BrandStrip, Section, Container, SectionHead, CTABand, StatCard, SplitIntro, DotList, CaseCard } from "@/components/v2/ui";
 import { study } from "@/lib/v2";
 import Faq from "@/components/v2/Faq";
-import Carousel, { type Slide } from "@/components/v2/Carousel";
-import { LinkedInMock, SearchAdMock, CrmMock } from "@/components/v2/Mocks";
+import Carousel, { SlideImage, type Slide } from "@/components/v2/Carousel";
 import ProofImage from "@/components/v2/ProofImage";
 
 export const metadata: Metadata = {
@@ -25,9 +24,13 @@ const FAQ = [
 
 export default function B2BPage() {
   const slides: Slide[] = [
-    { title: "LinkedIn Thought Leader and Document Ads", tag: "LinkedIn", desc: "Expert-led posts and downloadable guides that earn attention from target accounts.", media: <LinkedInMock /> },
-    { title: "High-intent Google Search Ads", tag: "Search", desc: "Category, use-case and competitor comparison searches from buyers ready to evaluate.", media: <SearchAdMock query="best project software for contractors" url="yourcompany.com" h1="Compare Us vs Your Current Tool | Book a 20-Min Demo" d="Built for teams with 20+ field staff. See pricing and a live walkthrough." /> },
-    { title: "Demo request page and SQL attribution", tag: "Pipeline", desc: "A focused demo page, with SQLs tracked back in HubSpot or Salesforce.", media: <CrmMock /> },
+    { title: "Before and after platform ad", tag: "Property management", desc: "Contrasts scattered emails, vendor calls and work orders with one single platform.", media: <SlideImage src="/images/b2b-ads/property-management-ad-1.webp" alt="Property management SaaS before and after ad, client logo hidden" fit="contain" /> },
+    { title: "Recurring revenue demo ad", tag: "Property management", desc: "Speaks to property managers with a recurring revenue offer and a quick demo CTA.", media: <SlideImage src="/images/b2b-ads/property-management-ad-2.webp" alt="Property management SaaS recurring revenue ad, client logo hidden" fit="contain" /> },
+    { title: "Athlete testing product ad", tag: "Medical technology", desc: "Shows mobile athlete testing with balance, functional and cognitive results.", media: <SlideImage src="/images/b2b-ads/medical-tech-ad-1.webp" alt="Medical technology B2B ad for mobile athlete testing, client logo hidden" fit="contain" /> },
+    { title: "Preseason baseline test ad", tag: "Medical technology", desc: "Prompts teams to baseline test athletes right from the ground in minutes.", media: <SlideImage src="/images/b2b-ads/medical-tech-ad-2.webp" alt="Medical technology B2B preseason baseline test ad, client logo hidden" fit="contain" /> },
+    { title: "Free demo request ad", tag: "Medical technology", desc: "Positions mobile testing for high-risk sports and asks for a free demo.", media: <SlideImage src="/images/b2b-ads/medical-tech-ad-3.webp" alt="Medical technology B2B free demo ad, client logo hidden" fit="contain" /> },
+    { title: "SaaS funding offer ad", tag: "B2B SaaS funding", desc: "Targets B2B SaaS companies with a funding offer and a short benefits checklist.", media: <SlideImage src="/images/b2b-ads/b2b-saas-funding-ad.webp" alt="B2B SaaS funding ad, client logo hidden" fit="contain" /> },
+    { title: "Project profitability demo ad", tag: "Construction software", desc: "Promises real-time budget visibility and sends buyers to book a demo.", media: <SlideImage src="/images/b2b-ads/construction-software-ad.webp" alt="Construction project software demo ad, client logo hidden" fit="contain" /> },
   ];
 
   return (
@@ -54,9 +57,9 @@ export default function B2BPage() {
 
       <Section tone="white" className="overflow-hidden">
         <Container>
-          <SectionHead eyebrow="Creative, pages & pipeline" title="B2B ad creatives, demo pages and pipeline attribution" sub="From the first LinkedIn or Google impression to the SQL recorded in your CRM. Format examples are illustrative." />
+          <SectionHead eyebrow="Creative, pages & pipeline" title="B2B ad creatives, demo pages and pipeline attribution" sub="Real B2B ads our team has run, with client logos hidden." />
         </Container>
-        <Carousel slides={slides} />
+        <Carousel slides={slides} aspect="square" />
       </Section>
 
       <Section>

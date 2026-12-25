@@ -6,7 +6,8 @@ export type Slide = { media: ReactNode; title: string; desc: string; tag?: strin
 
 const SPEED = 0.45; // px per frame (~27px/s)
 
-export default function Carousel({ slides }: { slides: Slide[] }) {
+export default function Carousel({ slides, aspect = "portrait" }: { slides: Slide[]; aspect?: "portrait" | "square" }) {
+  const square = aspect === "square";
   const ref = useRef<HTMLDivElement>(null);
   const hold = useRef(0); // timestamp until which autoplay waits
   const [hover, setHover] = useState(false);
@@ -64,7 +65,7 @@ export default function Carousel({ slides }: { slides: Slide[] }) {
               aria-hidden={i >= slides.length}
               className="w-[74vw] max-w-[260px] shrink-0 rounded-xl border border-hair bg-white p-3 transition-transform duration-300 hover:-translate-y-1"
             >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-paper-2">{s.media}</div>
+              <div className={`relative ${square ? "aspect-square" : "aspect-[4/5]"} overflow-hidden rounded-lg bg-paper-2`}>{s.media}</div>
               {s.tag && <p className="mt-3 text-[10px] uppercase tracking-wider text-rust">{s.tag}</p>}
               <h3 className="mt-1.5 font-display text-lg leading-snug text-coal">{s.title}</h3>
               <p className="mt-1 text-[12.5px] leading-snug text-stone">{s.desc}</p>
@@ -86,9 +87,9 @@ export default function Carousel({ slides }: { slides: Slide[] }) {
   );
 }
 
-export function SlideImage({ src, alt }: { src: string; alt: string }) {
+export function SlideImage({ src, alt, fit = "cover" }: { src: string; alt: string; fit?: "cover" | "contain" }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt={alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />;
+  return <img src={src} alt={alt} loading="lazy" className={`absolute inset-0 h-full w-full ${fit === "contain" ? "object-contain" : "object-cover"}`} />;
 }
 
 export function SlideVideo({ src, poster }: { src: string; poster: string }) {
