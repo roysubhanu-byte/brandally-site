@@ -1,18 +1,27 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import { EB_Garamond, Lato, Space_Grotesk } from "next/font/google";
+import Header from "@/components/v2/Header";
+import SiteFooter from "@/components/v2/SiteFooter";
 import Tracking from "@/components/Tracking";
+import RevealRoot from "@/components/v2/RevealRoot";
 import "./globals.css";
 
-const inter = Inter({
+const lato = Lato({
   subsets: ["latin"],
+  weight: ["300", "400", "700"],
   variable: "--font-sans",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const logoFont = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["700"],
+  variable: "--font-logo",
+});
+
+const garamond = EB_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
   variable: "--font-display",
 });
 
@@ -22,12 +31,12 @@ export const metadata: Metadata = {
     google: "-I4AAUeMvcLyAho2QsBZArqrhW5t00ePt5sPjWoYXKg",
   },
   title: {
-    default: "BrandAlly — Tools, Tech & Strategy to Power Your Growth",
+    default: "Paid Media Agency for Google, Meta & LinkedIn Ads | BrandAlly",
     template: "%s | BrandAlly",
   },
   description:
-    "BrandAlly runs paid media and demand gen for USA-based D2C brands, B2B firms, and agencies. Meta, Google, LinkedIn, and TikTok ads that pay you back.",
-  keywords: ["paid media agency", "demand generation", "B2B marketing", "US agencies", "D2C brands", "growth consulting"],
+    "Founder-led paid media agency running Google Ads, Meta Ads and LinkedIn Ads for D2C brands, dog trainers, local service businesses and B2B companies across the USA.",
+  keywords: ["paid media agency", "google ads agency", "ecommerce marketing agency", "dog trainer marketing", "b2b saas marketing agency"],
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -96,12 +105,13 @@ gtag('js', new Date());`,
         />
       </head>
       <body
-        className={`${inter.variable} ${spaceGrotesk.variable} bg-ink text-white min-h-screen flex flex-col antialiased`}
+        className={`${lato.variable} ${garamond.variable} ${logoFont.variable} bg-paper text-coal min-h-screen flex flex-col antialiased`}
       >
         <Tracking />
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <RevealRoot />
+        <Header />
+        <main className="flex-1 overflow-x-clip">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

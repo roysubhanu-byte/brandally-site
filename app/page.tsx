@@ -1,534 +1,223 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Hero, BrandStrip, Section, Container, SectionHead, CaseCard, CTABand, Button, cx } from "@/components/v2/ui";
+import Faq from "@/components/v2/Faq";
+import Testimonials from "@/components/v2/Testimonials";
+import HeroVideo from "@/components/v2/HeroVideo";
+import { FounderLed, MeetFounders, InHouseCreative, MonthToMonth, DirectChat, ProfitBars } from "@/components/v2/WhyVisuals";
+import { AuditVisual, OnboardVisual, ReportVisual } from "@/components/v2/ProcessVisuals";
+import { study } from "@/lib/v2";
 
 export const metadata: Metadata = {
-  title: { absolute: "BrandAlly | Paid Media Agency for D2C, Local and Dog Businesses" },
+  title: { absolute: "Paid Media Agency for Google, Meta & LinkedIn Ads | BrandAlly" },
   description:
-    "BrandAlly runs Meta and Google ads for D2C brands, local service businesses and dog businesses across the USA. Talk straight to the person running your ads.",
+    "Founder-led paid media agency running Google Ads, Meta Ads and LinkedIn Ads for D2C brands, dog trainers, local service businesses and B2B companies. Month-to-month, judged on profit and booked calls.",
   alternates: { canonical: "/" },
 };
 
-import Link from "next/link";
-import {
-  ArrowRight,
-  FileText,
-  ShieldCheck,
-  MessageSquare,
-  Users,
-  Zap,
-  MapPin,
-  ShoppingBag,
-  PawPrint,
-  Target,
-  Clapperboard,
-  MousePointerClick,
-  TrendingUp,
-} from "lucide-react";
-import SnapshotHero from "@/components/marketing/SnapshotHero";
-import LeadForm from "@/components/LeadForm";
-import { CASE_STUDIES, TESTIMONIALS } from "@/lib/constants";
-
-const PROOF = [
-  { value: "$3.3M+", label: "Revenue driven" },
-  { value: "20X", label: "Best ROAS" },
-  { value: "$4.53", label: "Lowest cost per lead" },
-  { value: "1,240", label: "Local bookings" },
-];
-
-const PATHS = [
-  {
-    icon: MapPin,
-    title: "Local service businesses",
-    body: "Cleaning, roofing, snow removal, landscaping, boarding, grooming. We fill your calendar with booked jobs, not clicks.",
-    href: "/local",
-    cta: "See the local page",
-  },
-  {
-    icon: ShoppingBag,
-    title: "D2C brands",
-    body: "Food, beverage, lifestyle. We scale spend without wrecking your margin, and report on profit, not vanity ROAS.",
-    href: "/d2c",
-    cta: "See the D2C page",
-  },
-  {
-    icon: PawPrint,
-    title: "Dog businesses",
-    body: "Trainers, board-and-train, daycare, grooming. We've booked 1,240 local conversions for one facility at $11 each, and built you a dedicated page.",
-    href: "/dog-training",
-    cta: "See the dog page",
-  },
-];
-
 const WHY = [
-  { value: "21 years", label: "Paid media across the team" },
-  { value: "$5M", label: "Dubai agency scaled from scratch" },
-  { value: "$28M", label: "Series A we helped a SaaS raise (Sept 2025)" },
-  { value: "$1M+", label: "Revenue milestones hit for clients" },
+  { t: "Strategy built by our founders.", d: "Our founders pitch you and run your account. No junior media buyers.", dark: true, v: "platforms" },
+  { t: "You meet the founders running your account before launch.", d: "The person you talk to on the first call is the person working on your ads.", v: "founders" },
+  { t: "Ads and landing pages built by our own creative team.", d: "Hooks, scripts, design, video, and landing pages, all built in-house.", dark: true, v: "creative" },
+  { t: "Month-to-month agreements. Leave with 30 days notice.", d: "No lock-in. Stay only while the numbers work for you.", v: "m2m" },
+  { t: "Direct Slack or WhatsApp access.", d: "Talk to our founders, not an account coordinator.", dark: true, v: "chat" },
+  { t: "Profit and booked revenue, not vanity metrics.", d: "D2C: profit per order. Local and dog training: booked consults and jobs.", v: "proof" },
 ];
 
-const LEVERS = [
-  {
-    icon: Target,
-    title: "Audience",
-    body: "The right people, in the right place, at the moment they're ready to buy. No wasted spend on clicks that never convert.",
-  },
-  {
-    icon: Clapperboard,
-    title: "Creative",
-    body: "Ads that sound like your customer, not a brochure. We test hooks fast and scale the ones that book jobs and sales.",
-  },
-  {
-    icon: MousePointerClick,
-    title: "Conversion",
-    body: "We fix the leaks between the click and the sale, so more of the traffic you pay for actually turns into revenue.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Scaling",
-    body: "Once the account is profitable, we scale spend without breaking what works. Growth you can see in the P&L.",
-  },
+const COMPARE = [
+  { k: "Who runs your account", a: "Junior account managers", b: "Our founders pitch and run accounts directly" },
+  { k: "Contracts", a: "6 to 12 month retainers", b: "Month-to-month, no lock-in contracts" },
+  { k: "Creative and landing pages", a: "Media buying only, creative outsourced", b: "In-house ad creative and landing pages included" },
+  { k: "How you reach the team", a: "Weekly tickets and email delays", b: "Direct Slack or WhatsApp access to our founders" },
+  { k: "What gets reported", a: "Clicks and impressions", b: "Profit per order and booked calls" },
 ];
 
-const FAQS = [
-  {
-    q: "What does this cost?",
-    a: "Your ad budget goes straight to the platforms and stays in your name. Our fee depends on scope, and we quote it after the free audit so you're not guessing. No long lock-in.",
-  },
-  {
-    q: "We tried ads before and lost money. Why would this be different?",
-    a: "Usually the ads weren't the problem. Tracking was wrong, the offer was soft, or spend scaled before the account was ready. The audit finds which one it was for you before you spend another dollar.",
-  },
-  {
-    q: "How does the guarantee actually work?",
-    a: "We agree on the target and the terms in writing before we start. For local service businesses that's 100 new clients in 60 days. For D2C it's your agreed profit target. If we miss it, we keep working at no extra cost until we hit it.",
-  },
-  {
-    q: "Who will I actually be talking to?",
-    a: "The person running your account. No account managers relaying messages, no middle layer. Fewer people, faster decisions.",
-  },
-  {
-    q: "Do you lock me into a long contract?",
-    a: "No. If we're not moving your numbers, you shouldn't be stuck with us. We'd rather earn the next month than trap you in a year.",
-  },
+const STEPS = [
+  { n: "01", t: "Book a free audit", d: "We go through your ad accounts, tracking and landing pages and show where money leaks.", V: AuditVisual },
+  { n: "02", t: "Onboarding in one day", d: "Access, tools and targets sorted on day one. Week 1 fixes tracking, week 2 the rebuilt campaigns go live.", V: OnboardVisual },
+  { n: "03", t: "Weekly numbers and scaling", d: "Every week: cost per new customer or booked call, what we changed, what we test next.", V: ReportVisual },
 ];
 
-function Headline({ text, accent }: { text: string; accent: string }) {
-  const [before, after] = text.split(accent);
+const FAQ = [
+  { q: "What does a paid media agency do?", a: "A paid media agency plans, runs and improves paid ads on platforms such as Google, Meta and LinkedIn. BrandAlly also builds the ad creative and landing pages, and reports on profit and booked calls." },
+  { q: "Which ad platforms does BrandAlly manage?", a: "Google Ads (Search, Shopping, Performance Max, Maps), Meta Ads (Facebook and Instagram) and LinkedIn Ads." },
+  { q: "Who will run my ad account?", a: "Our founders run accounts directly. You won't be handed to a junior buyer after the sale." },
+  { q: "Do you require long contracts?", a: "No. Engagements are month-to-month with no lock-in." },
+  { q: "What happens in the free audit?", a: "We review your ad accounts, tracking and landing pages, and show where spend is wasted and what to fix first. It's free, with no obligation." },
+  { q: "How much does it cost?", a: "There's no fixed package. We quote a fee after the audit, based on channels and scope." },
+];
+
+const WHY_V: Record<string, () => React.JSX.Element> = {
+  platforms: FounderLed,
+  founders: MeetFounders,
+  creative: InHouseCreative,
+  m2m: MonthToMonth,
+  chat: DirectChat,
+  proof: ProfitBars,
+};
+
+export default function Home() {
   return (
     <>
-      {before}
-      <span className="rounded-lg bg-lime px-1.5">{accent}</span>
-      {after}
-    </>
-  );
-}
-
-// Local and service work first, then D2C proof.
-const HOME_CASES = [
-  "dog-local",
-  "construction-tech",
-  "sports-games",
-  "ski-apparel",
-  "dog-products",
-  "coaching",
-]
-  .map((slug) => CASE_STUDIES.find((c) => c.slug === slug))
-  .filter(Boolean) as typeof CASE_STUDIES;
-
-type HomeTestimonial = {
-  name: string;
-  role: string;
-  text: string;
-  result?: string;
-  rating: number;
-};
-const HOME_TESTIMONIALS = (TESTIMONIALS as HomeTestimonial[])
-  .filter((t) => t.result)
-  .slice(0, 4);
-
-export default function HomePage() {
-  return (
-    <div className="bg-[#faf9f4] text-[#171712] pb-20 md:pb-0">
-      {/* Sticky mobile CTA */}
-      <div className="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-[#e6e4d9] bg-[#faf9f4]/95 backdrop-blur px-4 py-3">
-        <a
-          href="#get-started"
-          className="flex items-center justify-center gap-2 rounded-full bg-lime px-6 py-3.5 font-bold text-[#171712]"
-        >
-          Book a free profit audit <ArrowRight className="w-4 h-4" />
-        </a>
-      </div>
-
-      <SnapshotHero
-        eyebrow="AI-enabled performance marketing. Built for profit."
-        staticLine="You run the business."
-        leadIn="We fill the"
-        words={["calendar", "pipeline", "order book", "schedule"]}
-        subhead={
-          <>
-            We run and scale your{" "}
-            <span className="text-[#171712] underline decoration-lime underline-offset-4 decoration-2">
-              Meta and Google ads
-            </span>{" "}
-            with one goal: more profit, sooner. You talk straight to the person
-            in your account, never a chain of account managers.
-          </>
-        }
-        primaryLabel="Book a free profit audit"
-        secondaryHref="/case-studies"
-        secondaryLabel="See real accounts we run →"
-        trustLine="21 years across the team. $3.3M+ tracked revenue. Google and Meta certified."
-        snapshotTitle="Results we've driven"
-        snapshotStats={[
-          { value: "20X", label: "Best ROAS on a D2C account" },
-          { value: "$11", label: "Cost per booked local conversion" },
-          { value: "$4.53", label: "Lowest cost per lead" },
-        ]}
-        snapshotFootnote="Real client numbers, brands kept private. Ask for the full case studies."
-      />
-
-      {/* Proof strip */}
-      <section className="bg-lime">
-        <div className="max-w-5xl mx-auto px-6 py-12">
-          <p className="text-center text-xs font-semibold uppercase tracking-wider text-[#171712]/60">
-            Real accounts we run, real numbers
-          </p>
-          <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            {PROOF.map((s) => (
-              <div key={s.label}>
-                <div className="font-display text-3xl md:text-5xl font-bold text-[#171712]">
-                  {s.value}
-                </div>
-                <div className="mt-1 text-sm text-[#171712]/70">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Guarantee */}
-      <section className="max-w-6xl mx-auto px-6 py-20 md:py-28">
-        <div className="rounded-3xl border border-[#171712] bg-[#171712] text-white p-8 md:p-14">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-lime">
-            <ShieldCheck className="h-3.5 w-3.5" /> Our guarantee
-          </span>
-          <h2 className="font-display mt-6 text-3xl md:text-5xl font-bold max-w-3xl">
-            We only win when you do.
-          </h2>
-          <p className="mt-5 max-w-2xl text-lg text-white/70">
-            Most agencies bill you whether the phone rings or not. We don&apos;t.
-            We tie ourselves to one number that matters to your business, then
-            go get it.
-          </p>
-          <div className="mt-8 grid md:grid-cols-2 gap-4">
-            <div className="rounded-2xl bg-white/5 border border-white/10 p-6">
-              <div className="text-sm font-semibold uppercase tracking-wider text-lime">
-                Local service businesses
-              </div>
-              <p className="mt-2 text-white/85">
-                If we don&apos;t book you 100 new clients in 60 days, we keep
-                working for free until we do.
-              </p>
-            </div>
-            <div className="rounded-2xl bg-white/5 border border-white/10 p-6">
-              <div className="text-sm font-semibold uppercase tracking-wider text-lime">
-                D2C brands
-              </div>
-              <p className="mt-2 text-white/85">
-                If we don&apos;t hit your agreed profit target in 60 days, the
-                next month is on us.
-              </p>
-            </div>
-          </div>
-          <p className="mt-6 text-sm text-white/60">
-            No discounts either. You get the full stack up front: a market and
-            competitor teardown, done-for-you creative, and your tracking
-            rebuilt right, all inside the first 30 days. Terms agreed in writing
-            before we start.
-          </p>
-        </div>
-      </section>
-
-      {/* Pick your path */}
-      <section className="max-w-6xl mx-auto px-6 pb-20 md:pb-28">
-        <h2 className="font-display text-3xl md:text-5xl font-bold text-center">
-          Built for businesses where every lead counts.
-        </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-[#636256]">
-          Pick the path that fits you. Each one has its own plan, its own proof,
-          and the same person running your ads.
-        </p>
-        <div className="mt-12 grid md:grid-cols-3 gap-5">
-          {PATHS.map((p) => (
-            <Link
-              key={p.title}
-              href={p.href}
-              className="group rounded-2xl border border-[#e6e4d9] bg-white p-7 hover:border-lime hover:-translate-y-0.5 transition"
-            >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-lime">
-                <p.icon className="w-5 h-5 text-[#171712]" />
-              </span>
-              <h3 className="font-display mt-4 text-xl font-bold">{p.title}</h3>
-              <p className="mt-2 text-[#636256]">{p.body}</p>
-              <span className="mt-5 inline-flex items-center gap-1.5 font-semibold text-[#5c7a1e]">
-                {p.cta}{" "}
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Anti-agency */}
-      <section className="border-y border-[#e6e4d9] bg-white">
-        <div className="max-w-6xl mx-auto px-6 py-20 md:py-28 grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#e6e4d9] bg-[#faf9f4] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#5c7a1e]">
-              The anti-agency model
-            </span>
-            <h2 className="font-display mt-6 text-3xl md:text-5xl font-bold">
-              No account managers. Just the person running your ads.
-            </h2>
-            <p className="mt-5 text-lg text-[#636256]">
-              When you email us, the reply comes from the operator inside your
-              account, not a middle layer relaying messages. That&apos;s the
-              whole model. Fewer people, less telephone, faster decisions.
-            </p>
-          </div>
-          <div className="space-y-4">
-            {[
-              {
-                icon: MessageSquare,
-                t: "A direct line to your media buyer",
-                d: "You talk to the person making the changes, not a coordinator.",
-              },
-              {
-                icon: Users,
-                t: "Weekly numbers you can actually read",
-                d: "Cost per booked job or sale, not likes and impressions.",
-              },
-              {
-                icon: Zap,
-                t: "Changes made same day, not next sprint",
-                d: "Something's off? It gets fixed now, not after three handoffs.",
-              },
-            ].map((i) => (
-              <div
-                key={i.t}
-                className="flex gap-4 rounded-2xl border border-[#e6e4d9] bg-[#faf9f4] p-6"
-              >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-lime">
-                  <i.icon className="w-5 h-5 text-[#171712]" />
-                </span>
-                <div>
-                  <div className="font-display font-bold">{i.t}</div>
-                  <p className="mt-1 text-[#636256]">{i.d}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why us */}
-      <section className="max-w-6xl mx-auto px-6 py-20 md:py-28">
-        <h2 className="font-display text-3xl md:text-5xl font-bold text-center">
-          We&apos;ve done this at real scale.
-        </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-[#636256]">
-          Google and Meta ads are what we do all day. Not one service on a menu
-          of ten.
-        </p>
-        <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-5">
-          {WHY.map((s) => (
-            <div
-              key={s.label}
-              className="rounded-2xl border border-[#e6e4d9] bg-white p-7 text-center"
-            >
-              <div className="font-display text-4xl md:text-5xl font-bold text-[#171712]">
-                {s.value}
-              </div>
-              <div className="mt-2 text-sm text-[#636256]">{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* How we work */}
-      <section className="border-y border-[#e6e4d9] bg-white">
-        <div className="max-w-6xl mx-auto px-6 py-20 md:py-28">
-          <h2 className="font-display text-3xl md:text-5xl font-bold text-center">
-            We find the constraint before we touch your budget.
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-[#636256]">
-            Most accounts aren&apos;t broken everywhere. They&apos;re broken in
-            one place. We check all four levers, find the one holding you back,
-            and fix that first.
-          </p>
-          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {LEVERS.map((l) => (
-              <div
-                key={l.title}
-                className="rounded-2xl border border-[#e6e4d9] bg-[#faf9f4] p-7"
-              >
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-lime">
-                  <l.icon className="w-5 h-5 text-[#171712]" />
-                </span>
-                <h3 className="font-display mt-4 text-xl font-bold">
-                  {l.title}
-                </h3>
-                <p className="mt-2 text-[#636256]">{l.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Case studies */}
-      <section className="max-w-6xl mx-auto px-6 py-20 md:py-28">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-display text-3xl md:text-5xl font-bold">
-            Real accounts. Real revenue.
-          </h2>
-          <Link
-            href="/case-studies"
-            className="inline-flex items-center gap-1.5 font-semibold text-[#5c7a1e] hover:underline"
-          >
-            See all case studies <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-        <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {HOME_CASES.map((c) => (
-            <a
-              key={c.slug}
-              href={c.pdf}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col rounded-2xl border border-[#e6e4d9] bg-white p-7 hover:border-lime hover:-translate-y-0.5 transition"
-            >
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#5c7a1e]">
-                {c.industry}
-              </span>
-              <h3 className="font-display mt-3 text-2xl font-bold leading-tight">
-                <Headline text={c.headline} accent={c.accent} />
-              </h3>
-              <p className="mt-3 text-sm text-[#636256] line-clamp-3">
-                {c.summary}
-              </p>
-              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 border-t border-[#f0efe6] pt-5">
-                {c.metrics.map((m) => (
-                  <div key={m.label}>
-                    <div className="font-display text-lg font-bold">
-                      {m.value}
-                    </div>
-                    <div className="text-[11px] uppercase tracking-wider text-[#636256]">
-                      {m.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#171712]">
-                <FileText className="w-4 h-4" /> Read the case study
-              </span>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="border-y border-[#e6e4d9] bg-white">
-        <div className="max-w-6xl mx-auto px-6 py-20 md:py-28">
-          <h2 className="font-display text-3xl md:text-5xl font-bold text-center">
-            What clients say
-          </h2>
-          <div className="mt-12 grid md:grid-cols-2 gap-5">
-            {HOME_TESTIMONIALS.map((t) => (
-              <div
-                key={t.name}
-                className="rounded-2xl border border-[#e6e4d9] bg-[#faf9f4] p-8"
-              >
-                <div className="flex gap-1 mb-4">
-                  {Array.from({ length: t.rating }).map((_, i) => (
-                    <span key={i} className="text-[#5c7a1e]">
-                      ★
-                    </span>
-                  ))}
-                </div>
-                <p className="text-lg leading-relaxed text-[#171712]">
-                  &ldquo;{t.text}&rdquo;
-                </p>
-                <div className="mt-5 flex items-center justify-between">
-                  <div>
-                    <div className="font-display font-bold">{t.name}</div>
-                    <div className="text-sm text-[#636256]">{t.role}</div>
-                  </div>
-                  {t.result && (
-                    <span className="rounded-full bg-lime px-3 py-1 text-sm font-semibold text-[#171712]">
-                      {t.result}
-                    </span>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Lead form */}
-      <section
-        id="get-started"
-        className="max-w-6xl mx-auto px-6 py-20 md:py-28 scroll-mt-24"
+      <Hero
+        pill="Founder-led · Month-to-month · Google Ads, Meta Ads & LinkedIn Ads"
+        title={<>Paid Media Agency for <em>Google, Meta</em> &amp; LinkedIn Ads</>}
+        sub="BrandAlly is a paid media agency that runs Google Ads, Meta Ads and LinkedIn Ads for D2C brands, dog trainers, local service businesses and B2B companies across the USA. The founders plan and run your account, and every campaign is judged on profit and booked calls."
+        secondary={{ href: "/case-studies", label: "See case studies" }}
       >
-        <div className="grid md:grid-cols-5 gap-10 md:gap-14 items-start">
-          <div className="md:col-span-2">
-            <h2 className="font-display text-3xl md:text-4xl font-bold">
-              Let&apos;s find the money you&apos;re leaving on the table.
-            </h2>
-            <p className="mt-4 text-lg text-[#636256]">
-              Book a free profit audit. We&apos;ll look at your account, tell you
-              the one thing holding it back, and show you what we&apos;d do
-              first. No pitch deck, no obligation.
-            </p>
-            <ul className="mt-6 space-y-3 text-[#636256]">
-              {[
-                "You hear back within 1 business day",
-                "No retainer pitch on the first call, just a real conversation",
-                "Your ad accounts stay in your name, always",
-              ].map((li) => (
-                <li key={li} className="flex gap-3">
-                  <ArrowRight className="w-5 h-5 text-[#5c7a1e] shrink-0 mt-0.5" />
-                  {li}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="md:col-span-3 rounded-3xl border border-[#e6e4d9] bg-white p-7 md:p-9">
-            <LeadForm submitLabel="Book my free profit audit" />
-          </div>
+        <div className="mx-auto mt-12 max-w-4xl rounded-2xl bg-white p-2 shadow-[0_20px_50px_-30px_rgba(43,36,35,0.5)]">
+          <HeroVideo wide src="/videos/home/vsl.mp4" poster="/videos/home/vsl.jpg" label="Watch: how BrandAlly works (2:01)" />
         </div>
-      </section>
+      </Hero>
 
-      {/* FAQ */}
-      <section className="border-t border-[#e6e4d9] bg-white">
-        <div className="max-w-3xl mx-auto px-6 py-20 md:py-24">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-center">
-            Questions we get
-          </h2>
-          <div className="mt-10 space-y-4">
-            {FAQS.map((f) => (
-              <details
-                key={f.q}
-                className="group rounded-2xl border border-[#e6e4d9] bg-[#faf9f4] p-6"
-              >
-                <summary className="cursor-pointer list-none font-display font-semibold flex items-center justify-between gap-4">
-                  {f.q}
-                  <ArrowRight className="w-4 h-4 text-[#5c7a1e] transition group-open:rotate-90" />
-                </summary>
-                <p className="mt-3 text-[#636256]">{f.a}</p>
-              </details>
+      <BrandStrip />
+
+      <Section>
+        <Container>
+          <SectionHead eyebrow="Why us" title="Why BrandAlly is different" sub="Founder-led. In-house creative. No lock-in contracts." />
+          <div className="grid gap-4 md:grid-cols-3">
+            {WHY.map((w) => (
+              <div key={w.t} className={cx("group flex flex-col rounded-xl border p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgba(43,36,35,0.45)]", w.dark ? "border-coal bg-coal text-white" : "border-hair bg-white")}>
+                <h3 className="text-[22px] leading-snug">{w.t}</h3>
+                <p className={cx("mt-2 text-sm", w.dark ? "text-white/65" : "text-stone")}>{w.d}</p>
+                <div className="mt-auto">{(() => { const V = WHY_V[w.v]; return <V />; })()}</div>
+              </div>
             ))}
           </div>
-        </div>
-      </section>
-    </div>
+        </Container>
+      </Section>
+
+      <Section tone="white">
+        <Container className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="relative mx-auto w-full max-w-md">
+            <div className="absolute -inset-3 -rotate-2 rounded-3xl bg-gradient-to-br from-[#fde2e1] to-[#dfeaf6]" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/subhanu.jpg" alt="BrandAlly founder" loading="lazy" className="relative aspect-square w-full rounded-2xl object-cover shadow-[0_30px_60px_-30px_rgba(43,36,35,0.6)]" />
+            <div className="animate-float absolute -bottom-5 -right-3 rounded-xl bg-coal px-4 py-3 text-white shadow-xl">
+              <p className="text-[10px] uppercase tracking-wider text-white/60">Who runs your account</p>
+              <p className="font-display text-xl">Founder-led</p>
+            </div>
+          </div>
+          <div>
+            <SectionHead align="left" eyebrow="Founder-led" title="The person on your first call runs your ads" sub="No hand-off to a junior buyer after the pitch. Our founders plan the strategy, make the changes and report the numbers." />
+            <div className="-mt-4 grid grid-cols-3 gap-3">
+              <div className="rounded-xl border border-hair bg-paper p-4"><p className="font-display text-2xl text-rust">179 → 286</p><p className="mt-1 text-[11px] text-stone">Orders a day, baby brand</p></div>
+              <div className="rounded-xl border border-hair bg-paper p-4"><p className="font-display text-2xl text-rust">$65 → $25</p><p className="mt-1 text-[11px] text-stone">Cost per new customer</p></div>
+              <div className="rounded-xl border border-hair bg-paper p-4"><p className="font-display text-2xl text-rust">1.79X → 3.41X</p><p className="mt-1 text-[11px] text-stone">Meta ROAS, ski brand</p></div>
+            </div>
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <Button href="/contact">Book a call with our founders</Button>
+              <Link href="/about" className="text-sm text-coal underline">About BrandAlly</Link>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section>
+        <Container>
+          <SectionHead eyebrow="Who we help" title="Paid media built around your business model" sub="Pick the page that matches how you sell." />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { e: "D2C & ecommerce", t: "Ecommerce marketing for D2C brands", d: "Meta and Google Ads judged on profit per order, new-customer cost and contribution margin.", h: "/d2c", l: "Explore D2C ads" },
+              { e: "Dog trainers & boarding", t: "Dog trainer marketing", d: "Google Ads and Facebook ads that book board & train, private lesson and daycare clients.", h: "/dog-training", l: "Explore dog trainer marketing" },
+              { e: "Local service businesses", t: "Google Ads for local businesses", d: "Search, Maps and Meta campaigns tracked to booked calls and jobs, not empty clicks.", h: "/local", l: "Explore local lead generation" },
+              { e: "B2B & B2B SaaS", t: "B2B paid media that books demos", d: "LinkedIn Ads and high-intent Google Search, judged on SQLs and pipeline.", h: "/b2b", l: "Explore B2B paid media" },
+            ].map((c) => (
+              <Link key={c.h} href={c.h} className="group flex flex-col rounded-xl border border-hair bg-white p-6 transition hover:border-coal">
+                <p className="text-[10px] uppercase tracking-wider text-rust">{c.e}</p>
+                <h3 className="mt-3 text-[22px] leading-snug text-coal">{c.t}</h3>
+                <p className="mt-2 text-[13px] text-stone">{c.d}</p>
+                <span className="mt-auto pt-4 text-[13px] text-rust group-hover:underline">{c.l} -&gt;</span>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      <Section tone="white">
+        <Container>
+          <SectionHead eyebrow="Compare" title="Typical agency vs BrandAlly" sub="Same ad platforms. A different team running them." />
+          <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
+            <div className="rounded-2xl border border-hair bg-white">
+              <div className="flex items-center justify-between border-b border-hair px-6 py-5">
+                <p className="font-display text-2xl text-coal">Typical agency</p>
+                <span className="rounded-full bg-paper-2 px-3 py-1 text-[10px] uppercase tracking-wider text-stone">Common setup</span>
+              </div>
+              {COMPARE.map((c) => (
+                <div key={c.k} className="border-b border-hair px-6 py-4 last:border-0">
+                  <p className="text-[10px] uppercase tracking-wider text-stone">{c.k}</p>
+                  <p className="mt-1 text-sm text-stone"><span className="mr-2 text-rust">×</span>{c.a}</p>
+                </div>
+              ))}
+            </div>
+            <div className="rounded-2xl bg-coal text-white">
+              <div className="flex items-center justify-between border-b border-white/10 px-6 py-5">
+                <p className="font-display text-2xl">BrandAlly</p>
+                <span className="rounded-full bg-rust px-3 py-1 text-[10px] font-bold uppercase tracking-wider">Founder-led</span>
+              </div>
+              {COMPARE.map((c) => (
+                <div key={c.k} className="border-b border-white/10 px-6 py-4 last:border-0">
+                  <p className="text-[10px] uppercase tracking-wider text-white/50">{c.k}</p>
+                  <p className="mt-1 text-sm"><span className="mr-2 text-[#9be39b]">+</span>{c.b}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section tone="white">
+        <Container>
+          <SectionHead eyebrow="Reviews" title="What clients said after working with our founders" />
+          <Testimonials limit={6} />
+        </Container>
+      </Section>
+
+      <Section>
+        <Container>
+          <SectionHead eyebrow="Process" title="How a BrandAlly engagement runs" sub="Three steps from your first call to weekly scaling." />
+          <div className="grid gap-4 rounded-2xl bg-white p-3 md:grid-cols-3">
+            {STEPS.map((s) => (
+              <div key={s.n} className="rounded-xl border border-hair bg-white p-3 pb-6">
+                <s.V />
+                <p className="mt-5 px-3 text-[10px] uppercase tracking-wider text-rust">Step {s.n.slice(1)}</p>
+                <h3 className="mt-1 px-3 text-2xl text-coal">{s.t}</h3>
+                <p className="mt-2 px-3 text-[13px] text-stone">{s.d}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <p className="mb-3 text-[11px] uppercase tracking-wider text-coal">Start with a free audit</p>
+            <Button href="/contact">Book free audit</Button>
+          </div>
+        </Container>
+      </Section>
+
+      <Section tone="white">
+        <Container>
+          <SectionHead eyebrow="Case studies" title="Paid media case studies with real numbers" sub="Every figure below comes from a client ad account or store dashboard." />
+          <div className="grid gap-4 md:grid-cols-3">
+            {["baby-formula", "proptech-saas", "coaching"].map((s) => (
+              <CaseCard key={s} s={study(s)} />
+            ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Button href="/case-studies" variant="outline">See all case studies</Button>
+          </div>
+        </Container>
+      </Section>
+
+      <Section>
+        <Container>
+          <SectionHead eyebrow="FAQs" title="Paid media agency FAQs" />
+          <Faq items={FAQ} />
+        </Container>
+      </Section>
+
+      <CTABand
+        title={<>Ready to see what your ads <em>should</em> be doing?</>}
+        sub="Book a free audit. We review your accounts and show you the first fixes. No obligation."
+      />
+    </>
   );
 }

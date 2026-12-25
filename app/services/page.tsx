@@ -1,206 +1,141 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import {
-  Brain,
-  ArrowUpRight,
-  ArrowRight,
-  ShieldCheck,
-  Megaphone,
-  Clapperboard,
-  MousePointerClick,
-  BarChart3,
-} from "lucide-react";
-import { PRODUCTS, TESTIMONIALS } from "@/lib/constants";
+import FeatureCard, { type IconKey } from "@/components/v2/FeatureCard";
+import { Hero, Section, Container, SectionHead, CTABand, SplitIntro, NumberedList, cx } from "@/components/v2/ui";
+import Faq from "@/components/v2/Faq";
 
 export const metadata: Metadata = {
-  title: { absolute: "Paid Media, Creative, CRO and Tracking Services | BrandAlly" },
+  title: "Google Ads, Meta Ads & LinkedIn Ads Management",
   description:
-    "Paid ads, creative, CRO, and tracking and reporting for local businesses and D2C brands. Fee quoted after a free audit, with a performance guarantee.",
+    "BrandAlly manages Google Ads, Meta Ads and LinkedIn Ads, and builds the ad creative, landing pages and tracking behind them. Month-to-month, founder-led.",
   alternates: { canonical: "/services" },
 };
 
-const coreServices = [
+const CHANNELS = [
   {
-    Icon: Megaphone,
-    title: "Paid ads",
-    desc: "We run and scale Meta and Google campaigns built around profit, not vanity metrics.",
+    id: "google",
+    n: "01",
+    t: "Google Ads Management",
+    s: "Search, Shopping, Performance Max and Maps placements.",
+    b: [
+      "Keyword and search term control, negative keywords, conversion tracking tied to sales, leads or bookings.",
+      "Weekly changes, monthly reporting on cost per conversion and booked results.",
+      "Best for: businesses with active search demand, including local services and ecommerce.",
+    ],
+    proof: { v: "$50 → <$10", l: "Cost per brand signup in 3 weeks, Fathom (AI notetaker), 4 markets" },
   },
   {
-    Icon: Clapperboard,
-    title: "Creative",
-    desc: "Hooks, statics, and video that sound like your customer, then tested fast so winners scale.",
+    id: "meta",
+    n: "02",
+    t: "Meta Ads & Creative Testing",
+    s: "Facebook and Instagram campaigns for D2C and lead generation.",
+    b: [
+      "In-house static, UGC and offer creative, weekly hook testing, Meta Pixel and Conversions API tracking.",
+      "Weekly creative and cost reporting on purchases, leads and new customers.",
+      "Best for: D2C brands and lead gen businesses that need demand creation.",
+    ],
+    proof: { v: "$65 → $25", l: "Cost per new customer, sports games brand, first 2 months" },
   },
   {
-    Icon: MousePointerClick,
-    title: "CRO",
-    desc: "We fix the leaks between the click and the sale, so more of the traffic you pay for converts.",
-  },
-  {
-    Icon: BarChart3,
-    title: "Tracking & reporting",
-    desc: "Measurement rebuilt so every dollar traces back to a booked job or a sale. No guessing.",
+    id: "linkedin",
+    n: "03",
+    t: "LinkedIn Ads for B2B & High-Ticket",
+    s: "Sponsored content and lead gen forms aimed at job titles, industries and companies.",
+    b: [
+      "Audience and offer testing, landing pages, lead quality review with your sales team.",
+      "Reporting on cost per lead and qualified pipeline, with CRM stages synced back.",
+      "Best for: B2B and high-ticket offers selling to specific roles or companies.",
+    ],
+    proof: { v: "$1M", l: "Closed from a $1.5M pipeline, B2B construction tech, 11 months (Google + ABM)" },
   },
 ];
 
-const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  brain: Brain,
-};
+const FAQ = [
+  { q: "What paid media services does BrandAlly offer?", a: "Google Ads management, Meta Ads management, LinkedIn Ads management, plus in-house ad creative, landing pages and conversion tracking." },
+  { q: "How much does paid media management cost?", a: "There's no fixed package. We quote a fee after the free audit, based on channels and scope." },
+  { q: "Do you require long-term contracts?", a: "No. Engagements are month-to-month." },
+  { q: "Can you fix tracking before running ads?", a: "Yes. Tracking is checked and fixed in the first week, before scaling spend." },
+];
 
 export default function ServicesPage() {
   return (
-    <div className="bg-[#faf9f4] text-[#171712]">
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-[#faf9f4]">
-        <div className="absolute inset-0 grid-bg-light grid-bg-fade" />
-        <div className="relative max-w-4xl mx-auto px-6 pt-20 pb-14 md:pt-28 text-center">
-          <span className="inline-flex items-center rounded-full border border-[#e6e4d9] bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#5c7a1e]">
-            What we do
-          </span>
-          <h1 className="font-display mt-6 text-4xl md:text-6xl font-bold">
-            Ad spend that{" "}
-            <span className="rounded-xl bg-lime px-2">pays you back.</span>
-          </h1>
-          <p className="mt-5 text-lg text-[#636256] max-w-2xl mx-auto">
-            We own the four levers that move revenue, end to end, or plug into
-            the gaps your team needs filled.
-          </p>
-        </div>
-      </section>
+    <>
+      <Hero
+        pill="One founder-led team across search, social and B2B"
+        title={<>Google Ads, Meta Ads &amp; <em>LinkedIn Ads</em> Management</>}
+        sub="BrandAlly manages Google Ads, Meta Ads and LinkedIn Ads, and builds the ad creative, landing pages and tracking behind them. Each channel is judged on profit, leads and booked calls."
+      />
 
-      {/* Core services */}
-      <section className="max-w-6xl mx-auto px-6 py-16 md:py-20">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {coreServices.map((s) => (
-            <div
-              key={s.title}
-              className="rounded-2xl border border-[#e6e4d9] bg-white p-7 hover:border-lime transition"
-            >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-lime">
-                <s.Icon className="w-5 h-5 text-[#171712]" />
-              </span>
-              <h3 className="font-display mt-4 text-xl font-bold">{s.title}</h3>
-              <p className="mt-2 text-sm text-[#636256] leading-relaxed">
-                {s.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Guarantee */}
-      <section className="max-w-6xl mx-auto px-6 pb-4">
-        <div className="rounded-3xl border border-[#171712] bg-[#171712] text-white p-8 md:p-12">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-lime">
-            <ShieldCheck className="h-3.5 w-3.5" /> How we price it
-          </span>
-          <h2 className="font-display mt-6 text-2xl md:text-4xl font-bold max-w-3xl">
-            No fixed package. We tie our fee to your result.
-          </h2>
-          <p className="mt-4 max-w-2xl text-lg text-white/70">
-            Your ad budget goes to the platforms and stays in your name. Our fee
-            depends on scope, quoted after a free audit. Local service
-            businesses get a 100-new-clients-in-60-days guarantee. D2C brands
-            get a profit target, or the next month is on us. No long lock-in.
-          </p>
-          <Link
-            href="/contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3 font-semibold text-[#171712] hover:bg-lime-soft transition"
-          >
-            Book a free profit audit <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </section>
-
-      {/* Also from us: tool */}
-      <section className="max-w-6xl mx-auto px-6 py-16 md:py-20">
-        <div className="max-w-2xl mb-8">
-          <span className="inline-flex items-center rounded-full border border-[#e6e4d9] bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#636256]">
-            Also from us
-          </span>
-          <h2 className="font-display mt-5 text-3xl md:text-4xl font-bold">
-            The tool behind the work
-          </h2>
-          <p className="mt-3 text-[#636256]">
-            Marketing software we built in-house to research creative and watch
-            competitors.
-          </p>
-        </div>
-        <div className={PRODUCTS.length === 1 ? "max-w-2xl" : "grid md:grid-cols-2 gap-5"}>
-          {PRODUCTS.map((product) => {
-            const Icon = iconMap[product.icon] || Brain;
-            return (
-              <a
-                key={product.name}
-                href={product.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-start gap-5 rounded-2xl border border-[#e6e4d9] bg-white p-7 hover:border-lime transition"
-              >
-                <span className="shrink-0 flex h-14 w-14 items-center justify-center rounded-xl bg-lime">
-                  <Icon className="w-7 h-7 text-[#171712]" />
-                </span>
-                <div className="flex-1">
-                  <h3 className="font-display text-xl font-bold group-hover:text-[#5c7a1e] transition">
-                    {product.name}
-                  </h3>
-                  <p className="mt-2 text-[#636256] leading-relaxed">
-                    {product.description}
-                  </p>
+      <Section tone="white">
+        <Container>
+          <SectionHead eyebrow="Channels" title="Three ad platforms, one team running them" sub="What we manage on each channel, how we report, and who it fits." />
+          <div className="space-y-5">
+            {CHANNELS.map((c, i) => (
+              <div key={c.id} id={c.id} className="grid scroll-mt-28 items-stretch gap-5 lg:grid-cols-[1.4fr_1fr]">
+                <div className="rounded-xl border border-hair bg-white p-6 sm:p-7">
+                  <p className="text-[10px] uppercase tracking-wider text-rust">{c.n} / Channel</p>
+                  <h2 className="mt-2 text-3xl text-coal">{c.t}</h2>
+                  <p className="mt-2 text-sm text-coal">{c.s}</p>
+                  <ul className="mt-4 space-y-2">
+                    {c.b.map((b) => (
+                      <li key={b} className="flex gap-2 text-[13px] text-stone"><span className="text-coal">•</span>{b}</li>
+                    ))}
+                  </ul>
                 </div>
-                <ArrowUpRight className="w-5 h-5 text-[#636256]/50 group-hover:text-[#5c7a1e] transition shrink-0" />
-              </a>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="border-y border-[#e6e4d9] bg-white">
-        <div className="max-w-6xl mx-auto px-6 py-16 md:py-20">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-center mb-10">
-            What clients say
-          </h2>
-          <div className="grid md:grid-cols-2 gap-5">
-            {TESTIMONIALS.slice(0, 2).map((t) => (
-              <div
-                key={t.name}
-                className="rounded-2xl border border-[#e6e4d9] bg-[#faf9f4] p-8"
-              >
-                <div className="flex gap-1 mb-4">
-                  {Array.from({ length: t.rating }).map((_, i) => (
-                    <span key={i} className="text-[#5c7a1e]">
-                      ★
-                    </span>
-                  ))}
-                </div>
-                <p className="text-lg leading-relaxed text-[#171712] mb-4">
-                  &ldquo;{t.text}&rdquo;
-                </p>
-                <div>
-                  <p className="font-display font-bold">{t.name}</p>
-                  <p className="text-sm text-[#636256]">{t.role}</p>
+                <div className={cx("flex flex-col justify-end rounded-xl p-7", i === 1 ? "bg-rust text-white" : "bg-coal text-white")}>
+                  <p className="text-[10px] uppercase tracking-wider text-white/60">Proof from a real account</p>
+                  <p className="mt-3 font-display text-5xl">{c.proof.v}</p>
+                  <p className="mt-2 text-sm text-white/75">{c.proof.l}</p>
                 </div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </Container>
+      </Section>
 
-      {/* CTA */}
-      <section className="max-w-4xl mx-auto px-6 py-16 md:py-20 text-center">
-        <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
-          Ready to grow?
-        </h2>
-        <p className="text-[#636256] mb-8">
-          Let&apos;s find the one thing holding your account back.
-        </p>
-        <Link
-          href="/contact"
-          className="inline-flex items-center gap-2 rounded-full bg-lime px-8 py-3.5 font-semibold text-[#171712] hover:bg-lime-soft transition"
-        >
-          Book a free profit audit <ArrowRight className="w-4 h-4" />
-        </Link>
-      </section>
-    </div>
+      <Section id="tracking">
+        <Container>
+          <SectionHead eyebrow="Tracking & pages" title="Landing pages and conversion tracking included" />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { t: "Google Tag Manager", d: "Clean event setup for forms, calls and purchases." },
+              { t: "Meta Conversions API", d: "Server-side events so Meta sees more real conversions." },
+              { t: "GA4", d: "Channel reporting tied to leads and sales." },
+              { t: "Call tracking", d: "Calls linked back to the campaign that drove them." },
+            ].map((c, i) => (
+              <FeatureCard key={c.t} i={i} icon={(["tag","api","chart","phone"] as IconKey[])[i]} title={c.t} desc={c.d} />
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      <Section tone="white">
+        <Container className="grid items-center gap-10 lg:grid-cols-2">
+          <SplitIntro
+            eyebrow="How we work"
+            title="Month-to-month paid media management"
+            boxed="BrandAlly works month-to-month with no lock-in contracts. Our founders run your account and you reach them directly on Slack or WhatsApp."
+          />
+          <NumberedList
+            items={[
+              { t: "Week 1: Audit", d: "Review accounts, tracking, creative and landing pages." },
+              { t: "Week 2: Launch", d: "Fix tracking, rebuild campaigns, launch creative and pages." },
+              { t: "Weekly: Improve", d: "Adjust bids, budgets, keywords and creative, and report results." },
+            ]}
+          />
+        </Container>
+      </Section>
+
+      <Section>
+        <Container>
+          <SectionHead eyebrow="FAQs" title="Paid media services FAQs" />
+          <Faq items={FAQ} />
+        </Container>
+      </Section>
+
+      <CTABand
+        title={<>Not sure which channel <em>fits</em> your business?</>}
+        sub="Book a free audit and we'll recommend the right mix of Google, Meta and LinkedIn Ads."
+      />
+    </>
   );
 }

@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/:path*",
-        has: [{ type: "host", value: "brandally-site.vercel.app" }],
+        has: [{ type: "host", value: "(?<vhost>.*\\.vercel\\.app)" }],
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];

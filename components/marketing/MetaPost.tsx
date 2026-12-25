@@ -36,7 +36,7 @@ export default function MetaPost({
       className={`overflow-hidden rounded-2xl border border-[#e6e4d9] bg-white text-[#171712] ${className}`}
     >
       <header className="flex items-center gap-2.5 px-3.5 py-3">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-lime to-[#8aa83a] p-[2px]">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-rust to-[#f08a62] p-[2px]">
           <span className="flex h-full w-full items-center justify-center rounded-full bg-white text-[10px] font-bold">
             {initials}
           </span>
@@ -46,7 +46,7 @@ export default function MetaPost({
           <div className="text-[11px] text-[#636256]">Sponsored</div>
         </div>
         {showJob ? (
-          <span className="shrink-0 rounded-full bg-[#171712] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-lime">
+          <span className="shrink-0 rounded-full bg-[#171712] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#ff9a97]">
             {JOBS[ad.job].label} · {JOBS[ad.job].short}
           </span>
         ) : (

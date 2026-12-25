@@ -1,236 +1,135 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import {
-  MapPin,
-  Clock,
-  Mail,
-  ArrowRight,
-  Megaphone,
-  Clapperboard,
-  BarChart3,
-} from "lucide-react";
-import { BRAND, TESTIMONIALS } from "@/lib/constants";
+import FeatureCard, { type IconKey } from "@/components/v2/FeatureCard";
+import { Hero, BrandStrip, Button, Section, Container, SectionHead, CTABand, SplitIntro } from "@/components/v2/ui";
+import { FOUNDERS, SOCIALS } from "@/lib/v2";
+import Testimonials from "@/components/v2/Testimonials";
 
 export const metadata: Metadata = {
-  title: { absolute: "About BrandAlly | AI-Enabled Performance Marketing Team" },
+  title: "About BrandAlly: Founder-Led Paid Media Agency",
   description:
-    "The team behind BrandAlly: 21 years of paid media, an anti-agency model where you talk straight to the person running your ads.",
+    "BrandAlly is a founder-led paid media agency. Our founders plan and run Google Ads, Meta Ads and LinkedIn Ads for D2C brands, dog trainers, local businesses and B2B companies.",
   alternates: { canonical: "/about" },
 };
 
-const WHY = [
-  { value: "21 years", label: "Paid media across the team" },
-  { value: "$5M", label: "Dubai agency scaled from scratch" },
-  { value: "$28M", label: "Series A we helped a SaaS raise (Sept 2025)" },
-  { value: "$1M+", label: "Revenue milestones hit for clients" },
-];
-
-const FOCUS = [
-  {
-    Icon: Megaphone,
-    title: "Paid media",
-    desc: "We run and scale Meta and Google ads built around profit, not vanity metrics.",
-  },
-  {
-    Icon: Clapperboard,
-    title: "Creative",
-    desc: "Hooks and ads that sound like your customer, tested fast so the winners scale.",
-  },
-  {
-    Icon: BarChart3,
-    title: "Tracking & reporting",
-    desc: "We rebuild measurement so every dollar traces to a booked job or a sale.",
-  },
-];
-
-const ABOUT_TESTIMONIALS = (
-  TESTIMONIALS as {
-    name: string;
-    role: string;
-    text: string;
-    result?: string;
-    rating: number;
-  }[]
-)
-  .filter((t) => t.result)
-  .slice(0, 4);
+const PERSON_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  about: { "@id": "https://brandally.net/#organization" },
+};
 
 export default function AboutPage() {
   return (
-    <div className="bg-[#faf9f4] text-[#171712]">
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-[#faf9f4]">
-        <div className="absolute inset-0 grid-bg-light grid-bg-fade" />
-        <div className="relative max-w-4xl mx-auto px-6 pt-20 pb-14 md:pt-28 text-center">
-          <span className="inline-flex items-center rounded-full border border-[#e6e4d9] bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#5c7a1e]">
-            About us
-          </span>
-          <h1 className="font-display mt-6 text-4xl md:text-6xl font-bold max-w-3xl mx-auto leading-[1.02]">
-            We run the ads. We{" "}
-            <span className="rounded-xl bg-lime px-2">carry the risk.</span>
-          </h1>
-          <p className="mt-5 text-lg text-[#636256] max-w-2xl mx-auto">
-            BrandAlly is an AI-enabled performance marketing team. You talk
-            straight to the person managing your ads, not a chain of account
-            managers.
-          </p>
-        </div>
-      </section>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_SCHEMA) }} />
+      <Hero
+        pill="BrandAlly LLC · Sheridan, Wyoming"
+        title={<>Senior Paid Media Strategists Who <em>Actually Run</em> Your Accounts</>}
+        sub="BrandAlly is a founder-led paid media agency. Our founders plan and run Google Ads, Meta Ads and LinkedIn Ads for D2C brands, dog trainers, local service businesses and B2B companies across the USA."
+      />
 
-      {/* Story */}
-      <section className="max-w-6xl mx-auto px-6 py-16 md:py-20">
-        <div className="max-w-3xl">
-          <span className="inline-flex items-center rounded-full border border-[#e6e4d9] bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#5c7a1e]">
-            Our story
-          </span>
-          <h2 className="font-display mt-6 text-3xl md:text-4xl font-bold mb-5">
-            Built by operators, not middlemen.
-          </h2>
-          <div className="space-y-4 text-lg text-[#636256] leading-relaxed">
-            <p>
-              Between us we&apos;ve spent 21 years running paid media. We scaled
-              a Dubai marketing agency from scratch to $5M, helped a SaaS
-              company raise a $28M Series A in September 2025, and taken
-              multiple businesses past their first million in revenue.
-            </p>
-            <p>
-              BrandAlly is how we put that work directly in your account. No
-              layers, no hand-offs, no learning your industry on your budget.
-              The person you talk to is the person making the changes.
-            </p>
+      <BrandStrip />
+
+      <Section tone="white">
+        <Container>
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
+            {FOUNDERS.map((f) => (
+              <div key={f.name} className="relative">
+                <div className="absolute -inset-3 rotate-2 rounded-3xl bg-gradient-to-br from-[#fde2e1] to-[#dfeaf6]" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={f.photo} alt="BrandAlly founder" className="relative aspect-square w-full rounded-2xl object-cover shadow-[0_30px_60px_-30px_rgba(43,36,35,0.6)]" />
+                <div className="animate-float absolute -bottom-4 -right-2 rounded-xl bg-white px-4 py-3 shadow-xl">
+                  <p className="text-[10px] uppercase tracking-wider text-stone">Our founders</p>
+                  <p className="font-display text-xl text-coal">Founder-led</p>
+                </div>
+              </div>
+            ))}
+            <div>
+              <SectionHead align="left" eyebrow="Founders" title="Meet our founders" sub="The person you meet on the first call is the person in your ad account." />
+              <p className="-mt-4 text-[15px] leading-relaxed text-stone">{FOUNDERS[0].bio}</p>
+              <ul className="mt-5 space-y-2 text-sm text-coal">
+                <li>+ Plan the strategy and run the account themselves</li>
+                <li>+ Direct on Slack or WhatsApp, no account coordinator</li>
+                <li>+ Judge every campaign on profit and booked calls</li>
+              </ul>
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <Button href="/contact">Book a call with our founders</Button>
+                <a href={FOUNDERS[0].linkedin} target="_blank" rel="noopener noreferrer" className="text-sm text-coal underline">LinkedIn</a>
+              </div>
+            </div>
           </div>
-          <Link
-            href="/contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3 font-semibold text-[#171712] hover:bg-lime-soft transition"
+        </Container>
+      </Section>
+
+      <Section>
+        <Container>
+          <SectionHead eyebrow="Reviews" title="What clients said after working with our founders" />
+          <Testimonials />
+        </Container>
+      </Section>
+
+      <Section tone="white">
+        <Container>
+          <SplitIntro
+            eyebrow="How we work"
+            title="Senior operators, no junior handoffs"
+            boxed="BrandAlly keeps accounts with our founders. Strategy, campaign changes and reporting come from the person who pitched you, on a month-to-month agreement."
           >
-            Book a free profit audit <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </section>
+            <p className="mt-5 max-w-2xl text-sm text-stone">
+              We judge ads on profit and booked calls, and we build the creative and landing pages in-house so the message and the media stay matched.
+            </p>
+          </SplitIntro>
+        </Container>
+      </Section>
 
-      {/* Why us */}
-      <section className="border-y border-[#e6e4d9] bg-white">
-        <div className="max-w-6xl mx-auto px-6 py-16 md:py-20">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-center">
-            We&apos;ve done this at real scale.
-          </h2>
-          <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-5">
-            {WHY.map((s) => (
-              <div
-                key={s.label}
-                className="rounded-2xl border border-[#e6e4d9] bg-[#faf9f4] p-7 text-center"
-              >
-                <div className="font-display text-4xl md:text-5xl font-bold">
-                  {s.value}
-                </div>
-                <div className="mt-2 text-sm text-[#636256]">{s.label}</div>
-              </div>
+      <Section>
+        <Container>
+          <SectionHead eyebrow="Principles" title="Our operating principles" />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { t: "Transparency", d: "Clear reporting on spend, results and what changed." },
+              { t: "Profit-first attribution", d: "Success measured on profit, new customers and booked calls." },
+              { t: "Fast creative iteration", d: "New hooks and offers tested and replaced quickly." },
+              { t: "Direct Slack or WhatsApp", d: "Reach the founders running your account." },
+            ].map((p, i) => (
+              <FeatureCard key={p.t} i={i} icon={(["eye","line","zap","chat"] as IconKey[])[i]} title={p.t} desc={p.d} />
             ))}
           </div>
-        </div>
-      </section>
+        </Container>
+      </Section>
 
-      {/* Focus areas */}
-      <section className="max-w-6xl mx-auto px-6 py-16 md:py-20">
-        <h2 className="font-display text-3xl md:text-4xl font-bold text-center mb-10">
-          What we do all day
-        </h2>
-        <div className="grid md:grid-cols-3 gap-5">
-          {FOCUS.map((area) => (
-            <div
-              key={area.title}
-              className="rounded-2xl border border-[#e6e4d9] bg-white p-7"
-            >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-lime">
-                <area.Icon className="w-5 h-5 text-[#171712]" />
-              </span>
-              <h3 className="font-display mt-4 text-xl font-bold">
-                {area.title}
-              </h3>
-              <p className="mt-2 text-[#636256]">{area.desc}</p>
+      <Section tone="white">
+        <Container>
+          <SectionHead eyebrow="Company" title="BrandAlly at a glance" />
+          <div className="grid gap-4 md:grid-cols-3">
+            <div className="rounded-xl border border-hair bg-white p-6">
+              <p className="text-[10px] uppercase tracking-wider text-rust">Legal entity</p>
+              <p className="mt-2 font-display text-2xl text-coal">BrandAlly LLC</p>
+              <p className="mt-1 text-[13px] text-stone">30 N Gould St, Ste R, Sheridan, WY 82801, United States.</p>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="border-y border-[#e6e4d9] bg-white">
-        <div className="max-w-6xl mx-auto px-6 py-16 md:py-20">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-center mb-10">
-            What clients say
-          </h2>
-          <div className="grid md:grid-cols-2 gap-5">
-            {ABOUT_TESTIMONIALS.map((t) => (
-              <div
-                key={t.name}
-                className="rounded-2xl border border-[#e6e4d9] bg-[#faf9f4] p-8"
-              >
-                <div className="flex gap-1 mb-4">
-                  {Array.from({ length: t.rating }).map((_, i) => (
-                    <span key={i} className="text-[#5c7a1e]">
-                      ★
-                    </span>
-                  ))}
-                </div>
-                <p className="text-lg leading-relaxed text-[#171712]">
-                  &ldquo;{t.text}&rdquo;
-                </p>
-                <div className="mt-5 flex items-center justify-between">
-                  <div>
-                    <div className="font-display font-bold">{t.name}</div>
-                    <div className="text-sm text-[#636256]">{t.role}</div>
-                  </div>
-                  {t.result && (
-                    <span className="rounded-full bg-lime px-3 py-1 text-sm font-semibold text-[#171712]">
-                      {t.result}
-                    </span>
-                  )}
-                </div>
-              </div>
-            ))}
+            <div className="rounded-xl border border-hair bg-white p-6">
+              <p className="text-[10px] uppercase tracking-wider text-rust">Contact</p>
+              <a href="mailto:support@brandally.net" className="mt-2 block font-display text-2xl text-coal">support@brandally.net</a>
+              <p className="mt-1 text-[13px] text-stone">Monday to Friday, 9:00 AM to 5:00 PM EST.</p>
+            </div>
+            <div className="rounded-xl border border-hair bg-white p-6">
+              <p className="text-[10px] uppercase tracking-wider text-rust">Official channels</p>
+              <p className="mt-2 font-display text-2xl text-coal">
+                {SOCIALS.map((s, i) => (
+                  <span key={s.href}>
+                    {i > 0 && ", "}
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-rust">{s.label}</a>
+                  </span>
+                ))}
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
+        </Container>
+      </Section>
 
-      {/* Location */}
-      <section className="max-w-4xl mx-auto px-6 py-16 md:py-20">
-        <h2 className="font-display text-3xl md:text-4xl font-bold text-center mb-10">
-          Where to find us
-        </h2>
-        <div className="grid md:grid-cols-3 gap-5 text-center">
-          {[
-            {
-              Icon: MapPin,
-              title: "Address",
-              body: (
-                <>
-                  {BRAND.address.street}
-                  <br />
-                  {BRAND.address.city}, {BRAND.address.state}{" "}
-                  {BRAND.address.zip}
-                </>
-              ),
-            },
-            { Icon: Clock, title: "Hours", body: BRAND.hours },
-            { Icon: Mail, title: "Email", body: BRAND.email },
-          ].map(({ Icon, title, body }) => (
-            <div
-              key={title}
-              className="rounded-2xl border border-[#e6e4d9] bg-white p-7"
-            >
-              <span className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-lime">
-                <Icon className="w-5 h-5 text-[#171712]" />
-              </span>
-              <h3 className="font-semibold mb-1">{title}</h3>
-              <p className="text-[#636256] text-sm">{body}</p>
-            </div>
-          ))}
-        </div>
-        <p className="text-center text-[#636256]/70 text-sm mt-8">
-          BrandAlly LLC is registered in Wyoming and works with businesses
-          across the USA.
-        </p>
-      </section>
-    </div>
+      <CTABand
+        title={<>Talk to the founders who would <em>run</em> your account</>}
+        sub="Book a free audit with our founders."
+      />
+    </>
   );
 }

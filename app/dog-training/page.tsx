@@ -1,391 +1,154 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import {
-  MapPin,
-  Target,
-  CalendarCheck,
-  TrendingUp,
-  ArrowRight,
-  FileText,
-} from "lucide-react";
-import DogHero from "@/components/dogs/DogHero";
-import DogLeadForm from "@/components/dogs/DogLeadForm";
-// HIDDEN 2026-10-24: import DogAdShowcase from "@/components/dogs/DogAdShowcase";
-import DogTestimonials from "@/components/dogs/DogTestimonials";
+import FeatureCard, { type IconKey } from "@/components/v2/FeatureCard";
+import Link from "next/link";
+import { Hero, BrandStrip, Section, Container, SectionHead, CTABand, StatCard, SplitIntro, DotList, CaseCard } from "@/components/v2/ui";
+import { study } from "@/lib/v2";
+import Faq from "@/components/v2/Faq";
+import Carousel, { SlideImage, SlideVideo, type Slide } from "@/components/v2/Carousel";
+import { SearchAdMock, LandingMock } from "@/components/v2/Mocks";
+import ProofImage from "@/components/v2/ProofImage";
 
 export const metadata: Metadata = {
-  title: "Paid Ads for Dog Board & Train Businesses",
+  title: "Dog Trainer Marketing: Google & Facebook Ads",
   description:
-    "BrandAlly runs Meta and Google ads for dog trainers and board & train facilities. Qualified local dog owners on your calendar, backed by real dog-industry results.",
+    "Dog trainer marketing with Google Ads and Facebook ads for dog trainers, board & train programs and daycare facilities. Tracked to booked consults. 1,240 Google conversions at $11.09 for one facility.",
   alternates: { canonical: "/dog-training" },
 };
 
-const STATS = [
-  { value: "$180K", label: "New revenue in 90 days" },
-  { value: "$26", label: "Cost per new customer" },
-  { value: "90 days", label: "From stuck ads to scaled and profitable" },
-];
-
-const SERVICES = [
-  {
-    icon: MapPin,
-    title: "Local demand, on tap",
-    body: "Meta and Google ads aimed at local pet owners who are actively looking for training, boarding, daycare, or grooming. Not random clicks from people who live too far away to ever show up.",
-  },
-  {
-    icon: Target,
-    title: "Creative that sells the transformation",
-    body: "Dog owners aren't really paying for board & train. They're paying to enjoy walks again, host guests without chaos, and stop feeling embarrassed at the park. Our ads sell that after, not the facility.",
-  },
-  {
-    icon: CalendarCheck,
-    title: "Bookings, not clicks",
-    body: "Clicks don't pay your bills. Booked evaluation calls do. Every campaign is built to put qualified dog owners on your calendar, and we track cost per booked consult (not likes or clicks) so you always know what a new client costs you.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Scale without the chaos",
-    body: "Once your board & train slots are full, the real work starts. We help you build a waitlist, raise your prices with confidence, and expand into puppy programs or day training without adding stress to your operation.",
-  },
-];
-
-const STEPS = [
-  {
-    num: "1",
-    title: "Free growth plan",
-    body: "Tell us about your business. We review your ads (if you're running any), your local market, and your competitors. You get a written plan whether you hire us or not.",
-  },
-  {
-    num: "2",
-    title: "Launch",
-    body: "We build the campaigns, write the ads, and set up tracking down to the booked consult. You approve everything before it goes live.",
-  },
-  {
-    num: "3",
-    title: "Fill and scale",
-    body: "Weekly reporting on what a consult costs and which ads book them. When your board & train fills, we scale what works.",
-  },
-];
-
-const LOCAL_STATS = [
-  { value: "1,240", label: "Google conversions in 10 months" },
-  { value: "$11", label: "Cost per conversion" },
-  { value: "118", label: "Meta training leads at $35 each" },
-];
-
-const BAR_STATS = [
-  { value: "1,240", label: "Booked conversions for one local facility" },
-  { value: "$11", label: "Cost per conversion" },
-  { value: "$0.69", label: "Average cost per click" },
-];
-
-const FAQS = [
-  {
-    q: "What does this cost?",
-    a: "The growth plan is free, and there's no retainer pitch on that call. If you decide to work with us after, we quote a flat monthly fee up front based on your market and goals. Ad accounts stay in your name, so your data and your audiences are always yours.",
-  },
-  {
-    q: "We tried ads before and lost money. Why would this be different?",
-    a: "Usually the money went to clicks nobody tracked. We fix tracking before we spend a dollar, so every booking traces back to the ad that caused it. The facility in our case study came to us in exactly that spot (fragmented campaigns, 80% of budget on people who were already customers) and now books at $11 a conversion.",
-  },
-  {
-    q: "We're a small facility. Is this for us?",
-    a: "If you have capacity for more dogs and a solid program, absolutely. Small facilities often see the fastest turnaround, because three or four extra board & train bookings in a month changes your whole revenue picture.",
-  },
-  {
-    q: "Will this replace our referrals?",
-    a: "No, and it shouldn't. Referral clients are usually your best clients. Paid ads sit alongside your referrals so you're not at the mercy of word of mouth. When referrals slow down (and they always do at some point), your calendar doesn't.",
-  },
-  {
-    q: "What do you need from us?",
-    a: "Real footage and photos of dogs you've worked with (even casual phone videos are great), a rough idea of your current capacity, and someone on your end who answers consult inquiries fast. We take care of everything else.",
-  },
-  {
-    q: "Do you work with dog product brands too?",
-    a: "Yes. The case study above is a dog training products brand we helped generate $180K in 90 days. Whether you sell programs, gear, or courses, if it's in the dog world, we're in.",
-  },
+const FAQ = [
+  { q: "How do dog trainers get more clients?", a: "Show up where local owners search, on Google Search and Maps, and reach nearby owners on Facebook and Instagram. BrandAlly runs both and tracks leads to booked consults." },
+  { q: "Do Google Ads work for dog trainers?", a: "Yes, when tracking records real bookings. For one local facility, Google Ads recorded 1,240 conversions at $11.09 each over 10 months." },
+  { q: "Are Facebook ads good for dog training businesses?", a: "They reach owners before they search. The same facility got 118 Meta training leads at $35.37 per lead." },
+  { q: "How do you filter out price shoppers?", a: "Lead forms ask about the dog, the program and timing, so the trainer calls the right owners first." },
+  { q: "Do you market board & train programs?", a: "Yes. Board & train, day training, private lessons and daycare each get their own offer and landing page." },
 ];
 
 export default function DogTrainingPage() {
+  const slides: Slide[] = [
+    { title: "Board & train video hook", tag: "Video", desc: "Opens on the behavior problem owners want solved.", media: <SlideVideo src="/videos/ads/ad-v1.mp4" poster="/videos/ads/ad-v1-poster.jpg" /> },
+    { title: "Social proof ad", tag: "Static", desc: "Daycare that loves them like you do, with the numbers to back it up.", media: <SlideImage src="/images/dogs/ads/ad-6.jpg" alt="Daycare social proof ad" /> },
+    { title: "Google Search ad", tag: "Search", desc: "Shows for dog training near me and dog trainers.", media: <SearchAdMock query="dog training near me" url="yourfacility.com" h1="Board & Train in 2 Weeks | Book a Free Evaluation" d="Calm walks, reliable recall. Certified trainers. See open spots this month." /> },
+    { title: "Objection killer", tag: "Static", desc: "Nervous about daycare? Watch your dog anytime on live cameras.", media: <SlideImage src="/images/dogs/ads/ad-8.jpg" alt="Live camera daycare ad" /> },
+    { title: "Lobby cam hook", tag: "Video", desc: "He knows exactly where he's going. Real footage, no actors.", media: <SlideVideo src="/videos/ads/ad-v4.mp4" poster="/videos/ads/ad-v4-poster.jpg" /> },
+    { title: "Booking landing page", tag: "Page", desc: "One program, one call to book a consult.", media: <LandingMock title="Board & train for dogs that pull, jump and ignore you" cta="Book a free evaluation" /> },
+    { title: "Boarding angle", tag: "Static", desc: "A getaway they'll love while you're away.", media: <SlideImage src="/images/dogs/ads/ad-7.jpg" alt="Boarding ad" /> },
+    { title: "POV facility tour", tag: "Video", desc: "Max gives the facility tour himself.", media: <SlideVideo src="/videos/ads/ad-v5.mp4" poster="/videos/ads/ad-v5-poster.jpg" /> },
+    { title: "Daycare reel", tag: "Video", desc: "Brain games day. Tired dogs tonight.", media: <SlideVideo src="/videos/ads/ad-v6.mp4" poster="/videos/ads/ad-v6-poster.jpg" /> },
+  ];
+
   return (
-    <div className="bg-[#faf9f4] text-[#171712] pb-20 md:pb-0">
-      {/* Sticky mobile CTA */}
-      <div className="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-[#e6e4d9] bg-[#faf9f4]/95 backdrop-blur px-4 py-3">
-        <a
-          href="#get-started"
-          className="flex items-center justify-center gap-2 rounded-full bg-lime px-6 py-3.5 font-bold text-[#171712]"
-        >
-          Get my free growth plan <ArrowRight className="w-4 h-4" />
-        </a>
-      </div>
-
-      <DogHero />
-
-      {/* Proof strip */}
-      <section className="bg-lime">
-        <div className="max-w-5xl mx-auto px-6 py-12">
-          <p className="text-center text-xs font-semibold uppercase tracking-wider text-[#171712]/60">
-            A real dog training &amp; daycare business we run ads for
-          </p>
-          <div className="mt-6 grid grid-cols-3 gap-4 text-center">
-            {BAR_STATS.map((s) => (
-              <div key={s.label}>
-                <div className="font-display text-3xl md:text-5xl font-bold text-[#171712]">
-                  {s.value}
-                </div>
-                <div className="mt-1 text-sm text-[#171712]/70">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Ad showcase */}
-      {/* HIDDEN 2026-10-24: <DogAdShowcase /> */}
-
-      {/* Main case study: local training & daycare */}
-      <section className="max-w-6xl mx-auto px-6 pb-20 md:pb-28">
-        <div className="rounded-3xl border border-[#e6e4d9] bg-white overflow-hidden grid md:grid-cols-5">
-          <div className="md:col-span-2 relative min-h-64">
-            <Image
-              src="/images/dogs/case-local-2.jpg"
-              alt="Dalmatian on the turf yard at a dog daycare and training facility"
-              fill
-              sizes="(min-width: 768px) 40vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="md:col-span-3 p-8 md:p-12">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#5c7a1e]">
-              Case study · Local dog training &amp; daycare
-            </span>
-            <h2 className="font-display mt-4 text-3xl md:text-4xl font-bold max-w-xl">
-              Invisible on Maps to{" "}
-              <span className="rounded-xl bg-lime px-2">1,240</span>{" "}
-              conversions at $11 each.
-            </h2>
-            <div className="mt-4 max-w-2xl space-y-4 text-lg text-[#636256]">
-              <p>
-                This facility runs its bookings through Gingr, but none of
-                that data reached Google. Campaigns were fragmented, and brand
-                terms ate 80% of the budget catching existing customers who
-                were coming back anyway. New owners searching nearby barely
-                saw them.
-              </p>
-              <p>
-                Tracking came first, so Google could learn what a paying
-                customer looks like. Performance Max put them on Search and
-                Maps at once, and a new search campaign went after what owners
-                actually type (&ldquo;dog training near me&rdquo;). A month
-                later we added Meta with creatives built on real owner
-                frustrations. They took off locally, brand searches climbed,
-                and Meta started driving direct bookings of its own. Ten
-                months in, the two engines feed each other.
-              </p>
-            </div>
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-              {LOCAL_STATS.map((s) => (
-                <div key={s.label}>
-                  <div className="font-display text-2xl font-bold">
-                    {s.value}
-                  </div>
-                  <div className="text-xs uppercase tracking-wider text-[#636256]">
-                    {s.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <a
-              href="/case-studies/dog-local.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#171712] px-6 py-3 font-semibold text-white hover:bg-[#171712]/85 transition"
-            >
-              <FileText className="w-4 h-4" /> Read the case study
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Case study 2: D2C dog products */}
-      <section className="max-w-6xl mx-auto px-6 pb-20 md:pb-28">
-        <div className="rounded-3xl border border-[#e6e4d9] bg-white overflow-hidden grid md:grid-cols-5">
-          <div className="md:col-span-3 p-8 md:p-12">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#5c7a1e]">
-              Case study · Dog training products brand
-            </span>
-            <h2 className="font-display mt-4 text-3xl md:text-4xl font-bold max-w-xl">
-              How we took a dog brand from stuck ads to{" "}
-              <span className="rounded-xl bg-lime px-2">$180K</span> in 90
-              days.
-            </h2>
-            <p className="mt-4 max-w-2xl text-lg text-[#636256]">
-              A dog training products brand came to us frustrated. Meta was
-              bleeding budget with nothing to show for it, and Google
-              hadn&apos;t been touched. We rebuilt their campaigns from
-              scratch, rewrote the ads to match how dog owners actually talk
-              (&ldquo;my dog pulls like crazy on leash,&rdquo; &ldquo;he jumps
-              on every guest&rdquo;), and scaled spend only on what was
-              converting at a healthy cost. Ninety days later: $180K in new
-              revenue at $26 per customer.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-              {STATS.map((s) => (
-                <div key={s.label}>
-                  <div className="font-display text-2xl font-bold">
-                    {s.value}
-                  </div>
-                  <div className="text-xs uppercase tracking-wider text-[#636256]">
-                    {s.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <a
-              href="/case-studies/dog-products.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#171712] px-6 py-3 font-semibold text-white hover:bg-[#171712]/85 transition"
-            >
-              <FileText className="w-4 h-4" /> Read the case study
-            </a>
-          </div>
-          <div className="md:col-span-2 relative min-h-64">
-            <Image
-              src="/images/dogs/case-d2c-2.jpg"
-              alt="Owner walking a golden retriever on a loose leash down a country lane"
-              fill
-              sizes="(min-width: 768px) 40vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <DogTestimonials />
-
-      {/* What we fix */}
-      <section>
-        <div className="max-w-6xl mx-auto px-6 py-20 md:py-28">
-          <h2 className="font-display text-3xl md:text-5xl font-bold text-center">
-            Four reasons great trainers still have empty spots.
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-[#636256]">
-            We fix all four. And since dogs are all we do, you&apos;re not
-            paying an agency to learn your industry on your budget.
-          </p>
-          <div className="mt-12 grid sm:grid-cols-2 gap-5">
-            {SERVICES.map((s) => (
-              <div
-                key={s.title}
-                className="rounded-2xl border border-[#e6e4d9] bg-white p-7 hover:border-lime transition"
-              >
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-lime">
-                  <s.icon className="w-5 h-5 text-[#171712]" />
-                </span>
-                <h3 className="font-display mt-4 text-xl font-bold">
-                  {s.title}
-                </h3>
-                <p className="mt-2 text-[#636256]">{s.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section>
-        <div className="max-w-6xl mx-auto px-6 py-20 md:py-28">
-          <h2 className="font-display text-3xl md:text-5xl font-bold text-center">
-            How it works
-          </h2>
-          <div className="mt-12 grid md:grid-cols-3 gap-5">
-            {STEPS.map((s) => (
-              <div
-                key={s.num}
-                className="rounded-2xl border border-[#e6e4d9] bg-white p-7"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-lime font-display font-bold">
-                  {s.num}
-                </span>
-                <h3 className="font-display mt-4 text-xl font-bold">
-                  {s.title}
-                </h3>
-                <p className="mt-2 text-[#636256]">{s.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Lead form */}
-      <section
-        id="get-started"
-        className="max-w-6xl mx-auto px-6 py-20 md:py-28 scroll-mt-24"
+    <>
+      <Hero
+        pill="Built for dog trainers. Run by dog people."
+        title={<>Dog Trainer Marketing That Books <em>Board &amp; Train</em> and Group Clients</>}
+        sub="BrandAlly runs dog trainer marketing with Google Ads and Facebook ads for dog trainers, board & train programs and daycare facilities in the USA. We track leads to booked consults, so you know what a new client costs."
+        secondary={{ href: "/case-studies/dog-local", label: "See dog training results" }}
       >
-        <div className="grid md:grid-cols-5 gap-10 md:gap-14 items-start">
-          <div className="md:col-span-2">
-            <h2 className="font-display text-3xl md:text-4xl font-bold">
-              Let&apos;s look at your market together.
-            </h2>
-            <p className="mt-4 text-lg text-[#636256]">
-              Share a few details about your business and where you&apos;re at
-              with marketing. We&apos;ll look at your local competition, your
-              current ads (if any), and the demand in your area, then send you
-              a written plan with exactly what we&apos;d do. Completely free.
-            </p>
-            <ul className="mt-6 space-y-3 text-[#636256]">
-              <li className="flex gap-3">
-                <ArrowRight className="w-5 h-5 text-[#5c7a1e] shrink-0 mt-0.5" />
-                No retainer pitch on the first call, just a real conversation
-              </li>
-              <li className="flex gap-3">
-                <ArrowRight className="w-5 h-5 text-[#5c7a1e] shrink-0 mt-0.5" />
-                You&apos;ll hear back within 1 business day
-              </li>
-              <li className="flex gap-3">
-                <ArrowRight className="w-5 h-5 text-[#5c7a1e] shrink-0 mt-0.5" />
-                We only work with dog businesses. That&apos;s a real policy,
-                not a tagline.
-              </li>
-            </ul>
-            <Image
-              src="/images/dogs/form-real-3.jpg"
-              alt="Handler walking a dog at heel in front of a training class"
-              width={1000}
-              height={1250}
-              className="mt-8 hidden md:block rounded-2xl object-cover aspect-[4/5] w-full border border-[#e6e4d9]"
-            />
-          </div>
-          <div className="md:col-span-3 rounded-3xl border border-[#e6e4d9] bg-white p-7 md:p-9">
-            <DogLeadForm />
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="border-t border-[#e6e4d9] bg-white">
-        <div className="max-w-3xl mx-auto px-6 py-20 md:py-24">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-center">
-            Questions we get
-          </h2>
-          <div className="mt-10 space-y-4">
-            {FAQS.map((f) => (
-              <details
-                key={f.q}
-                className="group rounded-2xl border border-[#e6e4d9] bg-[#faf9f4] p-6"
-              >
-                <summary className="cursor-pointer list-none font-display font-semibold flex items-center justify-between gap-4">
-                  {f.q}
-                  <ArrowRight className="w-4 h-4 text-[#5c7a1e] transition group-open:rotate-90" />
-                </summary>
-                <p className="mt-3 text-[#636256]">{f.a}</p>
-              </details>
+        <div className="relative mx-auto mt-12 max-w-4xl">
+          <div className="absolute inset-x-10 top-10 bottom-0 rounded-[2rem] bg-gradient-to-br from-[#fde2e1] via-[#f6f3f0] to-[#dfeaf6]" />
+          <div className="relative flex items-end justify-center gap-3 sm:gap-6 px-2 pt-4">
+            {[
+              { v: "/videos/ads/ad-v5.mp4", p: "/videos/ads/ad-v5-poster.jpg", c: "-rotate-6 translate-y-4", t: "POV facility tour" },
+              { v: "/videos/ads/ad-v1.mp4", p: "/videos/ads/ad-v1-poster.jpg", c: "z-10 scale-110", t: "Training hook" },
+              { v: "/videos/ads/ad-v6.mp4", p: "/videos/ads/ad-v6-poster.jpg", c: "rotate-6 translate-y-4", t: "Daycare reel" },
+            ].map((x) => (
+              <div key={x.v} className={`w-[28%] max-w-[200px] overflow-hidden rounded-[1.4rem] border-[5px] border-coal bg-coal shadow-[0_25px_50px_-20px_rgba(43,36,35,0.6)] ${x.c}`}>
+                <video src={x.v} poster={x.p} muted loop playsInline autoPlay className="aspect-[9/16] w-full object-cover" />
+                <p className="bg-coal py-1 text-center text-[9px] uppercase tracking-wider text-white/70">{x.t}</p>
+              </div>
             ))}
           </div>
+          <div className="animate-float absolute -left-1 top-16 z-20 hidden rounded-xl bg-white p-3 text-left shadow-xl sm:block">
+            <p className="text-[10px] uppercase tracking-wider text-stone">Google Ads · 10 months</p>
+            <p className="font-display text-2xl text-rust">1,240 conversions</p>
+            <p className="text-[11px] text-stone">at $11.09 each</p>
+          </div>
+          <div className="animate-float absolute -right-1 bottom-20 z-20 hidden rounded-xl bg-coal p-3 text-left text-white shadow-xl sm:block" style={{ animationDelay: "1.5s" }}>
+            <p className="text-[10px] uppercase tracking-wider text-white/60">Meta · training leads</p>
+            <p className="font-display text-2xl">0 → 20+ a month</p>
+            <p className="text-[11px] text-white/60">118 leads at $35.37</p>
+          </div>
+          <div className="relative mt-6 flex justify-center gap-2 sm:hidden">
+            <span className="rounded-full bg-white px-3 py-1.5 text-[11px] text-coal shadow">1,240 Google conversions · $11.09</span>
+          </div>
+          <p className="relative mt-4 text-center text-[11px] text-stone">Real ads from dog businesses we run. Logos hidden.</p>
         </div>
-      </section>
-    </div>
+      </Hero>
+
+      <BrandStrip label="Dog businesses we run ads for" only={["Buck's Dog Training", "All Paws Retreat", "Heather's Heroes"]} />
+
+      <Section tone="white" className="overflow-hidden">
+        <Container>
+          <SectionHead eyebrow="Creative & funnel" title="Dog training ad creatives and lead funnels that book consults" sub="Meta lead ads, video hooks and booking pages built for local dog owners. Real ads from dog businesses we run, logos hidden." />
+        </Container>
+        <Carousel slides={slides} />
+      </Section>
+
+      <Section>
+        <Container>
+          <SectionHead eyebrow="How it works" title="Google Ads & Facebook Ads for dog trainers" sub="How to get dog training clients without paying for price shoppers." />
+          <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
+            {[
+              { e: "Google Ads for dog trainers", t: "Show up for local search and Maps", d: "Campaigns on what owners type, such as dog training near me, plus Performance Max across Search and Maps." },
+              { e: "Dog training Facebook ads", t: "Reach owners before they search", d: "Meta ads built on real owner frustrations, sending leads into a short qualification form." },
+              { e: "Offers", t: "Board & train vs puppy and obedience", d: "High-ticket board & train gets its own message and page, separate from group classes and daycare." },
+              { e: "Lead quality", t: "Qualify leads and lift show-up rate", d: "Forms ask about the dog, program and timeline. Fast follow-up and reminders help booked consults show up." },
+            ].map((c, i) => (
+              <FeatureCard key={c.t} i={i} icon={(["search","megaphone","gift","form"] as IconKey[])[i]} eyebrow={c.e} title={c.t} desc={c.d} />
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      <Section tone="white">
+        <Container className="grid items-start gap-10 lg:grid-cols-2">
+          <SplitIntro
+            eyebrow="Dog training marketing results"
+            title="From invisible on Maps to 1,240 Google conversions"
+            boxed="For a local dog training and daycare facility, BrandAlly wired Gingr bookings into Google, launched Performance Max on Search and Maps, and added Meta from November. Google Ads recorded 1,240 conversions at $11.09 each over 10 months."
+          >
+            <DotList
+              items={[
+                { t: "80% of budget had been going to brand terms", d: "Paying to catch existing clients looking up their next booking." },
+                { t: "315,264 local impressions at $0.69 a click", d: "Google Ads, Sep 2025 to Jun 2026." },
+                { t: "118 Meta training leads at $35.37 per lead", d: "Meta, Nov 2025 to Jun 2026." },
+              ]}
+            />
+            <Link href="/case-studies/dog-local" className="mt-6 inline-block text-[13px] text-rust hover:underline">Read the full dog training case study -&gt;</Link>
+          </SplitIntro>
+          <div className="grid grid-cols-2 gap-3">
+            <StatCard value="1,240" label="Google conversions in 10 months" />
+            <StatCard value="$11.09" label="Cost per conversion" />
+            <StatCard value="118" label="Meta training leads" />
+            <StatCard value="$35.37" label="Cost per Meta lead" />
+            <figure className="col-span-2 overflow-hidden rounded-xl border border-hair bg-white p-1.5">
+              <ProofImage src="/images/case-studies/dog-local-google.jpg" alt="Google Ads campaigns, Sep 2025 to Jun 2026" />
+              <figcaption className="px-2 py-1.5 text-[10px] uppercase tracking-wider text-stone">Google Ads, all campaigns, Sep 2025 to Jun 2026. Click to enlarge.</figcaption>
+            </figure>
+          </div>
+        </Container>
+      </Section>
+
+      <Section>
+        <Container>
+          <SectionHead eyebrow="Case studies" title="Dog training case studies" sub="A local training and daycare facility, and a dog training brand selling online. Real dashboards, not screenshots of slides." />
+          <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
+            {["dog-local", "dog-products"].map((x) => <CaseCard key={x} s={study(x)} />)}
+          </div>
+        </Container>
+      </Section>
+
+      <Section tone="white">
+        <Container>
+          <SectionHead eyebrow="FAQs" title="Dog trainer marketing FAQs" />
+          <Faq items={FAQ} />
+        </Container>
+      </Section>
+
+      <CTABand
+        title={<>Want more booked <em>dog training</em> consults?</>}
+        sub="Book a free audit. We show where local owners are slipping past you and what to fix first."
+      />
+    </>
   );
 }

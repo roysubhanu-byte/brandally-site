@@ -27,7 +27,7 @@ export default function PrivacyPolicyPage() {
             <h3 className="text-lg font-semibold text-[#1a1a2e] mb-3">Information You Provide</h3>
             <ul className="list-disc pl-6 space-y-2 text-gray-700">
               <li>Name, email address, phone number, and business information when you contact us or purchase services</li>
-              <li>Payment information (processed securely through Stripe — we do not store your credit card details)</li>
+              <li>Payment information (processed securely through Stripe, we do not store your credit card details)</li>
               <li>Communications you send to us via email or contact forms</li>
             </ul>
           </div>

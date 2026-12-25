@@ -18,8 +18,18 @@
   --color-brand-light: #141416;
   --color-brand-text: #1a1a2e;
 
-  --font-display: var(--font-display), "Space Grotesk", sans-serif;
-  --font-sans: var(--font-sans), "Inter", sans-serif;
+  /* v2 editorial system (Figma: Website Flow v2) */
+  --color-paper: #f6f5f3;
+  --color-paper-2: #efedea;
+  --color-coal: #2b2423;
+  --color-coal-2: #3a3231;
+  --color-rust: #dc4441;
+  --color-rust-dark: #a8302e;
+  --color-stone: #6e6765;
+  --color-hair: #e6e2de;
+
+  --font-display: var(--font-display), "EB Garamond", Georgia, serif;
+  --font-sans: var(--font-sans), "Lato", sans-serif;
 }
 
 html {
@@ -27,17 +37,22 @@ html {
 }
 
 body {
-  font-family: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont,
+  font-family: var(--font-sans), "Lato", -apple-system, BlinkMacSystemFont,
     "Segoe UI", Roboto, sans-serif;
-  background-color: var(--color-ink);
-  color: #ffffff;
+  background-color: var(--color-paper);
+  color: var(--color-coal);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
-h1, h2, h3, .font-display {
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
-  letter-spacing: -0.02em;
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display), "EB Garamond", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
 }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 /* Subtle technical grid backdrop */
 .grid-bg {
@@ -157,3 +172,59 @@ h1, h2, h3, .font-display {
   }
   .animate-step-progress { width: 100%; }
 }
+
+/* v2 carousel: first card lines up with the 72rem container */
+.carousel-pad {
+  padding-inline: max(1rem, calc((100vw - 72rem) / 2 + 1.5rem));
+  scroll-padding-inline: max(1rem, calc((100vw - 72rem) / 2 + 1.5rem));
+}
+
+/* Soft blurred edges on wide screens (CreativeIntel-style): cards dissolve
+   into the page instead of being cut off. Sized to the gutter outside the
+   72rem content column, so they never cover content. */
+.edge-blur {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: max(2.5rem, calc((100vw - 72rem) / 2));
+  pointer-events: none;
+  z-index: 2;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+.edge-blur-left {
+  left: 0;
+  background: linear-gradient(to right, var(--edge-bg, #fff) 15%, transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 30%, transparent);
+  mask-image: linear-gradient(to right, #000 30%, transparent);
+}
+.edge-blur-right {
+  right: 0;
+  background: linear-gradient(to left, var(--edge-bg, #fff) 15%, transparent);
+  -webkit-mask-image: linear-gradient(to left, #000 30%, transparent);
+  mask-image: linear-gradient(to left, #000 30%, transparent);
+}
+@media (max-width: 640px) {
+  .edge-blur { width: 1.25rem; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Gentle reveal as sections scroll in (only when JS has run). */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+html.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+@keyframes float-y { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+.animate-float { animation: float-y 4s ease-in-out infinite; }
+@keyframes draw-line { from { stroke-dashoffset: 600 } to { stroke-dashoffset: 0 } }
+.animate-draw { stroke-dasharray: 600; animation: draw-line 2.4s ease-out forwards; }
+@keyframes pulse-ring { 0% { transform: scale(.8); opacity: .6 } 100% { transform: scale(1.8); opacity: 0 } }
+.animate-pulse-ring { animation: pulse-ring 2.2s ease-out infinite; }
