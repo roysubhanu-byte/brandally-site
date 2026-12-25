@@ -1,4 +1,4 @@
-// JSON-LD helpers for BreadcrumbList and Service structured data.
+// JSON-LD helpers for BreadcrumbList, Service and CollectionPage structured data.
 // Invisible metadata only; nothing here renders visible UI.
 
 const BASE = "https://brandally.net";
@@ -34,5 +34,33 @@ export function serviceSchema(s: { name: string; serviceType: string; descriptio
     url: `${BASE}${s.path}`,
     areaServed: { "@type": "Country", name: "United States" },
     provider: { "@id": "https://brandally.net/#organization" },
+  };
+}
+
+export function collectionPageSchema(c: {
+  name: string;
+  description: string;
+  path: string;
+  items: { name: string; path: string }[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${BASE}${c.path}#collection`,
+    name: c.name,
+    description: c.description,
+    url: `${BASE}${c.path}`,
+    isPartOf: { "@id": `${BASE}/#website` },
+    about: { "@id": `${BASE}/#organization` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: c.items.length,
+      itemListElement: c.items.map((it, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: it.name,
+        url: `${BASE}${it.path}`,
+      })),
+    },
   };
 }

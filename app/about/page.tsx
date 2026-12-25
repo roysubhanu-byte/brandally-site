@@ -1,6 +1,7 @@
 import { JsonLd, breadcrumbSchema } from "@/components/v2/schema";
 import type { Metadata } from "next";
 import FeatureCard, { type IconKey } from "@/components/v2/FeatureCard";
+import Link from "next/link";
 import { Hero, BrandStrip, Button, Section, Container, SectionHead, CTABand, SplitIntro } from "@/components/v2/ui";
 import { FOUNDERS, SOCIALS } from "@/lib/v2";
 import Testimonials from "@/components/v2/Testimonials";
@@ -124,6 +125,26 @@ export default function AboutPage() {
                 ))}
               </p>
             </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section>
+        <Container className="text-center">
+          <p className="text-[10px] uppercase tracking-[0.14em] text-rust">Explore BrandAlly</p>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+            {[
+              { href: "/services", label: "Paid media services" },
+              { href: "/case-studies", label: "Case studies" },
+              { href: "/b2b", label: "B2B SaaS" },
+              { href: "/d2c", label: "D2C ecommerce" },
+              { href: "/local", label: "Local services" },
+              { href: "/dog-training", label: "Dog training" },
+            ].map((l) => (
+              <Link key={l.href} href={l.href} className="rounded-full border border-hair bg-white px-4 py-2 text-[13px] text-coal hover:border-coal hover:text-rust">
+                {l.label}
+              </Link>
+            ))}
           </div>
         </Container>
       </Section>

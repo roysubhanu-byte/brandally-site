@@ -74,6 +74,9 @@ export default function B2BPage() {
               <FeatureCard key={c.t} i={i} icon={(["search","target","crm"] as IconKey[])[i]} eyebrow={c.e} title={c.t} desc={c.d} />
             ))}
           </div>
+          <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] justify-center">
+            <Link href="/services" className="text-rust hover:underline">See all paid media services -&gt;</Link>
+          </p>
         </Container>
       </Section>
 

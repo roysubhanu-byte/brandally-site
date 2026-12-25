@@ -1,6 +1,7 @@
 import { JsonLd, breadcrumbSchema, serviceSchema } from "@/components/v2/schema";
 import type { Metadata } from "next";
 import FeatureCard, { type IconKey } from "@/components/v2/FeatureCard";
+import Link from "next/link";
 import { Hero, Section, Container, SectionHead, CTABand, SplitIntro, NumberedList, cx } from "@/components/v2/ui";
 import Faq from "@/components/v2/Faq";
 
@@ -23,6 +24,7 @@ const CHANNELS = [
       "Best for: businesses with active search demand, including local services and ecommerce.",
     ],
     proof: { v: "$50 → <$10", l: "Cost per brand signup in 3 weeks, Fathom (AI notetaker), 4 markets" },
+    proofHref: "/case-studies/ai-notetaker-saas",
   },
   {
     id: "meta",
@@ -35,6 +37,7 @@ const CHANNELS = [
       "Best for: D2C brands and lead gen businesses that need demand creation.",
     ],
     proof: { v: "$65 → $25", l: "Cost per new customer, sports games brand, first 2 months" },
+    proofHref: "/case-studies/sports-games",
   },
   {
     id: "linkedin",
@@ -47,6 +50,7 @@ const CHANNELS = [
       "Best for: B2B and high-ticket offers selling to specific roles or companies.",
     ],
     proof: { v: "$1M", l: "Closed from a $1.5M pipeline, B2B construction tech, 11 months (Google + ABM)" },
+    proofHref: "/case-studies/construction-tech",
   },
 ];
 
@@ -96,6 +100,9 @@ export default function ServicesPage() {
                   <p className="text-[10px] uppercase tracking-wider text-white/60">Proof from a real account</p>
                   <p className="mt-3 font-display text-5xl">{c.proof.v}</p>
                   <p className="mt-2 text-sm text-white/75">{c.proof.l}</p>
+                  <Link href={c.proofHref} className={cx("mt-4 inline-block text-[13px] hover:underline", i === 1 ? "text-white underline underline-offset-2" : "text-[#ff8a87]")}>
+                    Read case study -&gt;
+                  </Link>
                 </div>
               </div>
             ))}
@@ -137,6 +144,25 @@ export default function ServicesPage() {
       </Section>
 
       <Section>
+        <Container>
+          <SectionHead eyebrow="Industries" title="Who we work with" />
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {[
+              { href: "/b2b", label: "B2B SaaS paid media" },
+              { href: "/d2c", label: "D2C ecommerce paid media" },
+              { href: "/local", label: "Local service paid media" },
+              { href: "/dog-training", label: "Dog training marketing" },
+              { href: "/case-studies", label: "All 13 case studies" },
+            ].map((l) => (
+              <Link key={l.href} href={l.href} className="rounded-xl border border-hair bg-white p-5 text-sm text-rust hover:border-coal hover:underline">
+                {l.label} -&gt;
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      <Section tone="white">
         <Container>
           <SectionHead eyebrow="FAQs" title="Paid media services FAQs" />
           <Faq items={FAQ} />

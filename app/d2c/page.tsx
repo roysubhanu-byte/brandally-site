@@ -1,6 +1,7 @@
 import { JsonLd, breadcrumbSchema, serviceSchema } from "@/components/v2/schema";
 import type { Metadata } from "next";
 import FeatureCard, { type IconKey } from "@/components/v2/FeatureCard";
+import Link from "next/link";
 import { Hero, BrandStrip, Section, Container, SectionHead, CaseCard, CTABand, StatCard, SplitIntro, DotList } from "@/components/v2/ui";
 import Faq from "@/components/v2/Faq";
 import Carousel, { SlideImage, SlideVideo, type Slide } from "@/components/v2/Carousel";
@@ -128,6 +129,9 @@ export default function D2CPage() {
               <figcaption className="px-2 py-1.5 text-[10px] uppercase tracking-wider text-stone">Store dashboard, sports games brand, Nov to Dec 2025: 810 new customers at $25.51</figcaption>
             </figure>
           </div>
+          <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px]">
+            <Link href="/services" className="text-rust hover:underline">See all paid media services -&gt;</Link>
+          </p>
         </Container>
       </Section>
 
@@ -139,6 +143,9 @@ export default function D2CPage() {
               <CaseCard key={s} s={study(s)} />
             ))}
           </div>
+          <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] justify-center">
+            <Link href="/case-studies/streetwear-apparel" className="text-rust hover:underline">Streetwear brand case study -&gt;</Link>
+          </p>
         </Container>
       </Section>
 
