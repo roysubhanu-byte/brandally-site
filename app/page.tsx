@@ -9,9 +9,9 @@ import { AuditVisual, OnboardVisual, ReportVisual } from "@/components/v2/Proces
 import { study } from "@/lib/v2";
 
 export const metadata: Metadata = {
-  title: { absolute: "Paid Media Agency for Google, Meta & LinkedIn Ads | BrandAlly" },
+  title: { absolute: "Paid Media Agency: Google, Meta & LinkedIn Ads | BrandAlly" },
   description:
-    "Founder-led paid media agency running Google Ads, Meta Ads and LinkedIn Ads for D2C brands, dog trainers, local service businesses and B2B companies. Month-to-month, judged on profit and booked calls.",
+    "Founder-led paid media agency running Google Ads, Meta Ads and LinkedIn Ads for D2C brands, dog trainers, local businesses and B2B companies in the USA.",
   alternates: { canonical: "/" },
 };
 

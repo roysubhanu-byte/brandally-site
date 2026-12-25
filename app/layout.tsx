@@ -41,6 +41,11 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "BrandAlly",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "BrandAlly - Founder-Led Paid Media Agency" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og-image.png"],
   },
 };
 

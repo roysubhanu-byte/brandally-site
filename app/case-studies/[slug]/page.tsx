@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema } from "@/components/v2/schema";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,9 +15,24 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const c = caseStudyPage(slug);
   if (!c) return {};
   return {
-    title: `Case Study: ${c.title}`,
-    description: c.lede.slice(0, 155),
+    title: { absolute: c.seoTitle },
+    description: c.metaDescription,
     alternates: { canonical: `/case-studies/${c.slug}` },
+    openGraph: {
+      title: c.seoTitle,
+      description: c.metaDescription,
+      url: `/case-studies/${c.slug}`,
+      type: "article",
+      siteName: "BrandAlly",
+      locale: "en_US",
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "BrandAlly - Founder-Led Paid Media Agency" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: c.seoTitle,
+      description: c.metaDescription,
+      images: ["/og-image.png"],
+    },
   };
 }
 
@@ -41,13 +57,23 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     "@type": "Article",
     headline: c.title,
     description: c.lede,
+    image: "https://brandally.net/og-image.png",
+    datePublished: "2026-12-25",
+    dateModified: "2026-12-26",
+    mainEntityOfPage: `https://brandally.net/case-studies/${c.slug}`,
     author: { "@id": "https://brandally.net/#organization" },
     publisher: { "@id": "https://brandally.net/#organization" },
   };
 
+  const crumbs = breadcrumbSchema([
+    { name: "Case Studies", path: "/case-studies" },
+    { name: c.brand ?? c.facts[0].v, path: `/case-studies/${c.slug}` },
+  ]);
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <JsonLd data={crumbs} />
 
       <section className="bg-paper pt-10 pb-12 sm:pt-14">
         <Container>

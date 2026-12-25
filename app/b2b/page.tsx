@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema, serviceSchema } from "@/components/v2/schema";
 import type { Metadata } from "next";
 import FeatureCard, { type IconKey } from "@/components/v2/FeatureCard";
 import Link from "next/link";
@@ -9,9 +10,9 @@ import { LinkedInMock, SearchAdMock, CrmMock } from "@/components/v2/Mocks";
 import ProofImage from "@/components/v2/ProofImage";
 
 export const metadata: Metadata = {
-  title: "B2B & B2B SaaS Paid Media Agency | Google & LinkedIn Ads",
+  title: "B2B SaaS Paid Media Agency",
   description:
-    "BrandAlly runs LinkedIn Ads, high-intent Google Search and Meta retargeting for B2B and B2B SaaS companies, built around SQLs and pipeline. $1M closed from a $1.5M pipeline for one client.",
+    "BrandAlly runs LinkedIn Ads, high-intent Google Search and Meta retargeting for B2B and B2B SaaS companies, built around SQLs and pipeline, not cheap MQLs.",
   alternates: { canonical: "/b2b" },
 };
 
@@ -31,6 +32,16 @@ export default function B2BPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: "B2B & B2B SaaS", path: "/b2b" }])} />
+      <JsonLd
+        data={serviceSchema({
+          name: "B2B SaaS Paid Media",
+          serviceType: "B2B and B2B SaaS paid media management",
+          description:
+            "BrandAlly runs LinkedIn Ads, high-intent Google Search Ads and Meta retargeting for B2B and B2B SaaS companies. Campaigns are built around SQLs and pipeline, not cheap MQLs.",
+          path: "/b2b",
+        })}
+      />
       <Hero
         crumbs={[{ href: "/", label: "Home" }, { href: "/b2b", label: "B2B & B2B SaaS" }]}
         pill="LinkedIn Ads · High-intent Google Search · Meta Retargeting"

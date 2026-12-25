@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema } from "@/components/v2/schema";
 import type { Metadata } from "next";
 import FeatureCard, { type IconKey } from "@/components/v2/FeatureCard";
 import { Hero, BrandStrip, Button, Section, Container, SectionHead, CTABand, SplitIntro } from "@/components/v2/ui";
@@ -7,7 +8,7 @@ import Testimonials from "@/components/v2/Testimonials";
 export const metadata: Metadata = {
   title: "About BrandAlly: Founder-Led Paid Media Agency",
   description:
-    "BrandAlly is a founder-led paid media agency. Our founders plan and run Google Ads, Meta Ads and LinkedIn Ads for D2C brands, dog trainers, local businesses and B2B companies.",
+    "BrandAlly is a founder-led paid media agency. Our founders plan and run Google Ads, Meta Ads and LinkedIn Ads for D2C, dog training, local and B2B companies.",
   alternates: { canonical: "/about" },
 };
 
@@ -20,6 +21,7 @@ const PERSON_SCHEMA = {
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: "About", path: "/about" }])} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_SCHEMA) }} />
       <Hero
         pill="BrandAlly LLC · Sheridan, Wyoming"
