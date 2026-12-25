@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema } from "@/components/v2/schema";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Section, Container, SectionHead, CTABand, Button, cx } from "@/components/v2/ui";
@@ -31,6 +32,7 @@ export default async function CaseStudiesPage({ searchParams }: { searchParams: 
 
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: "Case Studies", path: "/case-studies" }])} />
       <section className="bg-paper pt-12 sm:pt-16 pb-14">
         <Container className="text-center">
           <h1 className="mx-auto max-w-4xl text-[2.4rem] leading-[1.08] sm:text-6xl text-coal">

@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema } from "@/components/v2/schema";
 import type { Metadata } from "next";
 import FeatureCard, { type IconKey } from "@/components/v2/FeatureCard";
 import { Hero, BrandStrip, Button, Section, Container, SectionHead, CTABand, SplitIntro } from "@/components/v2/ui";
@@ -20,6 +21,7 @@ const PERSON_SCHEMA = {
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: "About", path: "/about" }])} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_SCHEMA) }} />
       <Hero
         pill="BrandAlly LLC · Sheridan, Wyoming"

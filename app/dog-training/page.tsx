@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema, serviceSchema } from "@/components/v2/schema";
 import type { Metadata } from "next";
 import FeatureCard, { type IconKey } from "@/components/v2/FeatureCard";
 import Link from "next/link";
@@ -38,6 +39,16 @@ export default function DogTrainingPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: "Dog Trainers", path: "/dog-training" }])} />
+      <JsonLd
+        data={serviceSchema({
+          name: "Dog Trainer Marketing: Google Ads and Facebook Ads",
+          serviceType: "Dog trainer marketing",
+          description:
+            "BrandAlly runs dog trainer marketing with Google Ads and Facebook ads for dog trainers, board & train programs and daycare facilities in the USA. We track leads to booked consults, so you know what a new client costs.",
+          path: "/dog-training",
+        })}
+      />
       <Hero
         pill="Built for dog trainers. Run by dog people."
         title={<>Dog Trainer Marketing That Books <em>Board &amp; Train</em> and Group Clients</>}

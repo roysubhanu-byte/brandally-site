@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema, serviceSchema } from "@/components/v2/schema";
 import type { Metadata } from "next";
 import FeatureCard, { type IconKey } from "@/components/v2/FeatureCard";
 import { Hero, BrandStrip, Section, Container, SectionHead, CaseCard, CTABand, StatCard, SplitIntro, DotList } from "@/components/v2/ui";
@@ -54,6 +55,16 @@ export default function D2CPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: "D2C & Ecommerce", path: "/d2c" }])} />
+      <JsonLd
+        data={serviceSchema({
+          name: "Ecommerce Marketing for D2C Brands",
+          serviceType: "D2C ecommerce paid media management",
+          description:
+            "BrandAlly is an ecommerce marketing agency that runs Facebook and Instagram ads, plus Google Shopping and Search, for D2C brands. We scale on profit per order and new-customer cost, not the ROAS a platform reports.",
+          path: "/d2c",
+        })}
+      />
       <Hero
         pill="Meta Ads · Google Shopping & Search · In-house creative"
         title={<>Ecommerce Marketing Agency Built for <em>Profitable</em> D2C Scale</>}

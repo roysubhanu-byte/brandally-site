@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema } from "@/components/v2/schema";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -9,6 +10,8 @@ export const metadata: Metadata = {
 
 export default function RefundPolicyPage() {
   return (
+    <>
+    <JsonLd data={breadcrumbSchema([{ name: "Refund and Dispute Policy", path: "/refund-policy" }])} />
     <div className="prose prose-gray bg-white text-brand-text rounded-2xl max-w-3xl mx-4 md:mx-auto my-16 p-8 md:p-12">
       <h1 className="text-3xl font-bold text-[#1a1a2e] mb-2">Refund & Dispute Policy</h1>
       <p className="text-sm text-gray-500 mb-8">Effective Date: March 24, 2026 · Last Updated: March 24, 2026</p>
@@ -78,5 +81,6 @@ export default function RefundPolicyPage() {
         <p>BrandAlly LLC, 30 N Gould St, Ste R, Sheridan, WY 82801</p>
       </div>
     </div>
+    </>
   );
 }
