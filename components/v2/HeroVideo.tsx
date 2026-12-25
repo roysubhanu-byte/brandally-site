@@ -45,7 +45,7 @@ export default function HeroVideo({ src, poster, label, wide = false }: { src: s
         className={wide ? "absolute inset-0 h-full w-full object-cover" : "relative mx-auto h-full w-auto rounded-lg shadow-2xl"}
       />
       {!playing && (
-        <button onClick={start} className={`group absolute inset-0 grid place-items-center ${wide ? "content-end pb-[2%] sm:pb-[7%]" : ""}`} aria-label={`Play: ${label}`}>
+        <button onClick={start} className={`group absolute inset-0 grid place-items-center ${wide ? "justify-items-start pl-[16%]" : ""}`} aria-label={`Play: ${label}`}>
           <span className={`relative grid ${wide ? "h-10 w-10 sm:h-16 sm:w-16" : "h-16 w-16"} place-items-center`}>
             <span className="animate-pulse-ring absolute inset-0 rounded-full bg-rust/50" />
             <span className={`relative grid ${wide ? "h-10 w-10 sm:h-16 sm:w-16" : "h-16 w-16"} place-items-center rounded-full bg-rust text-white shadow-lg transition group-hover:scale-105 ${wide ? "text-base sm:text-2xl" : "text-2xl"}`}>▶</span>
