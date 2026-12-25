@@ -44,13 +44,20 @@ export default function HeroVideo({ src, poster, label, wide = false }: { src: s
         onPlay={() => bg.current?.play()}
         className={wide ? "absolute inset-0 h-full w-full object-cover" : "relative mx-auto h-full w-auto rounded-lg shadow-2xl"}
       />
-      {!playing && (
-        <button onClick={start} className={`group absolute inset-0 grid place-items-center ${wide ? "justify-items-start pl-[16%]" : ""}`} aria-label={`Play: ${label}`}>
-          <span className={`relative grid ${wide ? "h-10 w-10 sm:h-16 sm:w-16" : "h-16 w-16"} place-items-center`}>
+      {!playing && wide && (
+        // The play button and headline are part of the poster image; this ring sits on top of the drawn button.
+        <button onClick={start} className="group absolute inset-0" aria-label={`Play: ${label}`}>
+          <span className="animate-pulse-ring absolute left-[8.1%] top-[73.3%] aspect-square w-[7.3%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-rust/40" />
+          <span className="absolute left-[8.1%] top-[73.3%] aspect-square w-[7.3%] -translate-x-1/2 -translate-y-1/2 rounded-full ring-0 ring-white/70 transition group-hover:ring-4" />
+        </button>
+      )}
+      {!playing && !wide && (
+        <button onClick={start} className="group absolute inset-0 grid place-items-center" aria-label={`Play: ${label}`}>
+          <span className="relative grid h-16 w-16 place-items-center">
             <span className="animate-pulse-ring absolute inset-0 rounded-full bg-rust/50" />
-            <span className={`relative grid ${wide ? "h-10 w-10 sm:h-16 sm:w-16" : "h-16 w-16"} place-items-center rounded-full bg-rust text-white shadow-lg transition group-hover:scale-105 ${wide ? "text-base sm:text-2xl" : "text-2xl"}`}>▶</span>
+            <span className="relative grid h-16 w-16 place-items-center rounded-full bg-rust text-2xl text-white shadow-lg transition group-hover:scale-105">▶</span>
           </span>
-          <span className={`absolute ${wide ? "top-4 hidden sm:block" : "bottom-4"} left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/90 px-3 py-1.5 text-[12px] text-coal shadow`}>
+          <span className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/90 px-3 py-1.5 text-[12px] text-coal shadow">
             {label}
           </span>
         </button>
