@@ -99,6 +99,11 @@ export default function LocalPage() {
               <Link href="/case-studies/facility-services" className="mt-4 inline-block text-[13px] text-rust hover:underline">Read the case study -&gt;</Link>
             </div>
           </div>
+          <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] justify-center">
+            <Link href="/dog-training" className="text-rust hover:underline">Dog training marketing -&gt;</Link>
+            <span aria-hidden="true" className="text-stone">·</span>
+            <Link href="/services" className="text-rust hover:underline">See all paid media services -&gt;</Link>
+          </p>
         </Container>
       </Section>
 

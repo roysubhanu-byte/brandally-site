@@ -146,6 +146,13 @@ export default function DogTrainingPage() {
           <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
             {["dog-local", "dog-products"].map((x) => <CaseCard key={x} s={study(x)} />)}
           </div>
+          <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] justify-center">
+            <Link href="/local" className="text-rust hover:underline">Local service paid media -&gt;</Link>
+            <span aria-hidden="true" className="text-stone">·</span>
+            <Link href="/services" className="text-rust hover:underline">See all paid media services -&gt;</Link>
+            <span aria-hidden="true" className="text-stone">·</span>
+            <Link href="/case-studies" className="text-rust hover:underline">All 13 case studies -&gt;</Link>
+          </p>
         </Container>
       </Section>
 

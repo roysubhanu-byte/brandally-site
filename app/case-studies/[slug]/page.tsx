@@ -197,6 +197,18 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                   <p className="mt-1 text-sm text-coal">{f.v}</p>
                 </div>
               ))}
+              {c.relatedServices.length > 0 && (
+                <div className="border-b border-hair py-3">
+                  <p className="text-[10px] uppercase tracking-[0.14em] text-stone">Related service</p>
+                  <ul className="mt-1 space-y-1">
+                    {c.relatedServices.map((r) => (
+                      <li key={r.href}>
+                        <Link href={r.href} className="text-sm text-rust hover:underline">{r.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <div className="pt-4">
                 <Button href="/contact" className="w-full">Book free audit</Button>
               </div>

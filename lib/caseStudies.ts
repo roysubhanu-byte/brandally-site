@@ -14,6 +14,7 @@ export type CaseStudy = {
   lede: string;
   stats: { v: string; l: string }[];
   facts: { k: string; v: string }[];
+  relatedServices: { label: string; href: string }[]; // contextual links to the matching money pages
   situation: { title: string; body: string };
   broken: { title: string; items: { t: string; d: string }[] };
   method: { title: string; items: { t: string; d: string }[] };
@@ -26,6 +27,10 @@ export type CaseStudy = {
 export const CASE_STUDY_PAGES: CaseStudy[] = [
   {
     slug: "baby-formula",
+    relatedServices: [
+      { label: "D2C ecommerce paid media", href: "/d2c" },
+      { label: "Paid media services", href: "/services" },
+    ],
     seoTitle: "Baby Formula D2C Brand Case Study: 60% More Orders",
     metaDescription:
       "Baby formula D2C brand case study: website orders rose from 179 to 286 a day, up 60% in one month, after waste, tracking and the landing page were fixed.",
@@ -92,6 +97,10 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "sports-games",
+    relatedServices: [
+      { label: "D2C ecommerce paid media", href: "/d2c" },
+      { label: "Paid media services", href: "/services" },
+    ],
     seoTitle: "Sports Games D2C Brand Case Study: New Customers $65 to $25",
     metaDescription:
       "Sports games D2C brand case study: cost per new customer fell from $65 to $25 in the first 2 months, after Meta was rebuilt to find new customers.",
@@ -157,6 +166,10 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "ski-apparel",
+    relatedServices: [
+      { label: "D2C ecommerce paid media", href: "/d2c" },
+      { label: "Paid media services", href: "/services" },
+    ],
     seoTitle: "Ski Apparel D2C Brand Case Study: Meta ROAS 1.79X to 3.41X",
     metaDescription:
       "Ski apparel D2C brand case study: Meta ROAS rose from 1.79X to 3.41X on 10x the spend, after losing ad sets were cut and seasonal budget was pushed.",
@@ -224,6 +237,10 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "dog-products",
+    relatedServices: [
+      { label: "Dog brand paid media", href: "/dog-training" },
+      { label: "D2C ecommerce paid media", href: "/d2c" },
+    ],
     seoTitle: "Dog Products D2C Brand Case Study: Meta ROAS 1.51X to 3.09X",
     metaDescription:
       "Dog products D2C brand case study: Meta ROAS rose from 1.51X to 3.09X with 55% more spend, after losing ad sets were cut and new ads were tested.",
@@ -290,6 +307,10 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "dog-local",
+    relatedServices: [
+      { label: "Dog training marketing", href: "/dog-training" },
+      { label: "Local service paid media", href: "/local" },
+    ],
     seoTitle: "Dog Daycare & Training Facility Case Study: 1,240 Conversions",
     metaDescription:
       "Dog daycare and training facility case study: 1,240 Google conversions at $11.09 each, after booking data, Performance Max on Maps and Meta were rebuilt.",
@@ -354,6 +375,10 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "coaching",
+    relatedServices: [
+      { label: "B2B SaaS paid media", href: "/b2b" },
+      { label: "Paid media services", href: "/services" },
+    ],
     seoTitle: "Nursing Coaching Program Case Study: $1.47M Closed-Won",
     metaDescription:
       "Nursing coaching program case study: $1.47M closed-won from $293K of Meta spend in 6 months, after the audience was split into separate nurse segments.",
@@ -405,6 +430,10 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "fitness-coaching",
+    relatedServices: [
+      { label: "B2B SaaS paid media", href: "/b2b" },
+      { label: "Paid media services", href: "/services" },
+    ],
     seoTitle: "Veteran Fitness Coaching Case Study: Meta DM Leads from $4.53",
     metaDescription:
       "Veteran fitness coaching case study: Meta DM leads from $4.53, after CRM data was cleaned, the offer was rewritten for veterans and Meta was rebuilt.",
@@ -459,6 +488,10 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "construction-tech",
+    relatedServices: [
+      { label: "B2B SaaS paid media", href: "/b2b" },
+      { label: "Paid media services", href: "/services" },
+    ],
     seoTitle: "Construction Tech B2B Case Study: $1M Closed-Won",
     metaDescription:
       "Construction tech B2B case study: $1M closed-won from a $1.5M pipeline in 11 months, from a demand gen and ABM plan the internal team executed.",
@@ -511,6 +544,10 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
 
   {
     slug: "proptech-saas",
+    relatedServices: [
+      { label: "B2B SaaS paid media", href: "/b2b" },
+      { label: "Paid media services", href: "/services" },
+    ],
     seoTitle: "PropTech B2B SaaS Case Study: ARR from $410K to $1.23M",
     metaDescription:
       "PropTech B2B SaaS case study: ARR grew from $410K to $1.23M and MQL-to-demo rose from 13% to 55%, after an inbound rebuild with LinkedIn ABM and Google.",
@@ -565,6 +602,10 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "ai-notetaker-saas",
+    relatedServices: [
+      { label: "B2B SaaS paid media", href: "/b2b" },
+      { label: "Paid media services", href: "/services" },
+    ],
     seoTitle: "AI Notetaker SaaS Case Study: Brand Signups $50 to Under $10",
     metaDescription:
       "AI notetaker SaaS case study: brand signup cost fell from $50 to under $10 in 3 weeks, after brand search was won back from competitors on Google.",
@@ -617,6 +658,10 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "healthcare-saas",
+    relatedServices: [
+      { label: "B2B SaaS paid media", href: "/b2b" },
+      { label: "Paid media services", href: "/services" },
+    ],
     seoTitle: "Healthcare SaaS Case Study: Closed-Won Revenue Up 52%",
     metaDescription:
       "Healthcare SaaS case study: closed-won revenue rose 52% year on year, after budget moved off low-quality Google leads to channels that produced buyers.",
@@ -669,6 +714,10 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "facility-services",
+    relatedServices: [
+      { label: "Local service paid media", href: "/local" },
+      { label: "B2B SaaS paid media", href: "/b2b" },
+    ],
     seoTitle: "Facility Services B2B Case Study: $14.6M Google Ads Pipeline",
     metaDescription:
       "Facility services B2B case study: Google Ads fed a $14.6M pipeline over 18 months, with budget pacing matched to storm, snow and budget seasons.",
@@ -717,6 +766,10 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
   },
   {
     slug: "streetwear-apparel",
+    relatedServices: [
+      { label: "D2C ecommerce paid media", href: "/d2c" },
+      { label: "Paid media services", href: "/services" },
+    ],
     seoTitle: "Streetwear Apparel D2C Case Study: New-Customer Revenue Up 23%",
     metaDescription:
       "Streetwear apparel D2C case study: new-customer revenue rose 23% in one month, after the product feed and Meta catalog campaigns were rebuilt.",
