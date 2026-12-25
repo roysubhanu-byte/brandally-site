@@ -1,0 +1,178 @@
+# BrandAlly
+
+> BrandAlly is a founder-led paid media agency that runs Google Ads, Meta Ads and LinkedIn Ads for D2C brands, dog trainers, local service businesses and B2B companies across the USA. Our founders plan and run each account, engagements are month-to-month, and campaigns are judged on profit, booked calls and pipeline.
+
+This file is the full-text companion to [llms.txt](https://brandally.net/llms.txt). Facts below are taken from brandally.net pages and case studies as published on 2026-12-26. Case studies are described by niche only; client brand names are kept private.
+
+## Entity facts
+
+- Brand name: BrandAlly
+- Legal entity: BrandAlly LLC, registered in Wyoming, USA
+- Registered address: 30 N Gould St, Ste R, Sheridan, WY 82801, United States
+- Service area: businesses across the USA
+- Website: https://brandally.net/
+- Contact email: support@brandally.net
+- Hours: Monday to Friday, 9:00 AM to 5:00 PM EST
+- Team: founder-led. Our founders plan the strategy and run each account themselves. Clients reach them directly on Slack or WhatsApp, with no account coordinator in between.
+- Contracts: month-to-month, no lock-in
+- Pricing: no fixed package. The fee is quoted after a free audit, based on channels and scope.
+- Reviews: rated 4.9/5 from 100+ reviews
+- Free offer: free 30-minute paid media audit at https://brandally.net/contact
+- LinkedIn: https://www.linkedin.com/company/brandally-llc
+- Instagram: https://www.instagram.com/brandally.ai/
+- Facebook: https://www.facebook.com/people/BrandAlly/61591786591261/
+
+## How BrandAlly works
+
+1. Week 1, audit: review accounts, tracking, creative and landing pages.
+2. Week 2, launch: fix tracking, rebuild campaigns, launch creative and pages.
+3. Weekly, improve: adjust bids, budgets, keywords and creative, and report results.
+
+## Services and channels
+
+- [Services](https://brandally.net/services): Google Ads, Meta Ads and LinkedIn Ads management, plus in-house ad creative, landing pages and tracking. Each channel is judged on profit, leads and booked calls.
+  - Google Ads management: Search, Shopping, Performance Max and Maps placements. Keyword and search term control, negative keywords, and conversion tracking tied to sales, leads or bookings. Weekly changes and monthly reporting on cost per conversion and booked results. Best for businesses with active search demand, including local services and ecommerce.
+  - Meta Ads management and creative testing: Facebook and Instagram campaigns for D2C and lead generation. In-house static, UGC and offer creative, weekly hook testing, Meta Pixel and Conversions API tracking. Weekly creative and cost reporting on purchases, leads and new customers. Best for D2C brands and lead gen businesses that need demand creation.
+  - LinkedIn Ads for B2B and high-ticket: sponsored content and lead gen forms aimed at job titles, industries and companies. Audience and offer testing, landing pages, and lead quality review with the client's sales team. Reporting on cost per lead and qualified pipeline, with CRM stages synced back. Best for B2B and high-ticket offers selling to specific roles or companies.
+- Tracking and pages included: Google Tag Manager (clean event setup for forms, calls and purchases), Meta Conversions API (server-side events so Meta sees more real conversions), GA4 (channel reporting tied to leads and sales), and call tracking (calls linked back to the campaign that drove them).
+
+## Industries
+
+- [Dog trainer marketing](https://brandally.net/dog-training): BrandAlly runs dog trainer marketing with Google Ads and Facebook ads for dog trainers, board & train programs and daycare facilities in the USA. Leads are tracked to booked consults, so the trainer knows what a new client costs.
+  - Google Ads for dog trainers: campaigns on what owners type, such as "dog training near me", plus Performance Max across Search and Maps.
+  - Dog training Facebook ads: Meta ads built on real owner frustrations, sending leads into a short qualification form, to reach owners before they search.
+  - Offers: high-ticket board & train gets its own message and page, separate from group classes and daycare. Board & train, day training, private lessons and daycare each get their own offer and landing page.
+  - Lead quality: forms ask about the dog, the program and the timeline, so the trainer calls the right owners first. Fast follow-up and reminders help booked consults show up.
+  - Proof: for a local dog training and daycare facility, BrandAlly wired Gingr booking data into Google, launched Performance Max on Search and Maps, and added Meta from November. Google Ads recorded 1,240 conversions at $11.09 each over 10 months (Sep 2025 to Jun 2026), with 315,264 local impressions at $0.69 a click. Before the rebuild, 80% of the budget had been going to brand terms. Meta added 118 training leads at $35.37 per lead (Nov 2025 to Jun 2026). See [local dog training and daycare case study](https://brandally.net/case-studies/dog-local).
+- [Ecommerce marketing for D2C brands](https://brandally.net/d2c): BrandAlly is an ecommerce marketing agency that runs Facebook and Instagram ads, plus Google Shopping and Search, for D2C brands. Campaigns are scaled on profit per order and new-customer cost, not the ROAS a platform reports.
+- [Local service businesses](https://brandally.net/local): BrandAlly is a local marketing agency that runs Google Ads and Meta ads for local service businesses in the USA. Campaigns target the areas each business serves and track calls and forms to booked jobs. Wasted spend is reduced with geo-targeting, negative keywords, lead qualification and call tracking. In-house single-service landing pages are built to drive calls and forms.
+- [B2B and B2B SaaS paid media](https://brandally.net/b2b): BrandAlly runs LinkedIn Ads, high-intent Google Search Ads and Meta retargeting for B2B and B2B SaaS companies. Campaigns are built around SQLs and pipeline, not cheap MQLs. Demo and trial form fills are captured with the ad source, then lifecycle stages such as SQL and closed-won are imported back into Google Ads and LinkedIn Ads as offline conversions.
+
+## Frequently asked questions
+
+### About BrandAlly
+
+- Q: What does a paid media agency do?
+  A: A paid media agency plans, runs and improves paid ads on platforms such as Google, Meta and LinkedIn. BrandAlly also builds the ad creative and landing pages, and reports on profit and booked calls.
+- Q: Which ad platforms does BrandAlly manage?
+  A: Google Ads (Search, Shopping, Performance Max, Maps), Meta Ads (Facebook and Instagram) and LinkedIn Ads.
+- Q: Who will run my ad account?
+  A: Our founders run accounts directly. You won't be handed to a junior buyer after the sale.
+- Q: Do you require long contracts?
+  A: No. Engagements are month-to-month with no lock-in.
+- Q: What happens in the free audit?
+  A: We review your ad accounts, tracking and landing pages, and show where spend is wasted and what to fix first. It's free, with no obligation.
+- Q: How much does it cost?
+  A: There's no fixed package. We quote a fee after the audit, based on channels and scope.
+
+### Dog trainer marketing
+
+- Q: How do dog trainers get more clients?
+  A: Show up where local owners search, on Google Search and Maps, and reach nearby owners on Facebook and Instagram. BrandAlly runs both and tracks leads to booked consults.
+- Q: Do Google Ads work for dog trainers?
+  A: Yes, when tracking records real bookings. For one local facility, Google Ads recorded 1,240 conversions at $11.09 each over 10 months.
+- Q: Are Facebook ads good for dog training businesses?
+  A: They reach owners before they search. The same facility got 118 Meta training leads at $35.37 per lead.
+- Q: How do you filter out price shoppers?
+  A: Lead forms ask about the dog, the program and timing, so the trainer calls the right owners first.
+- Q: Do you market board & train programs?
+  A: Yes. Board & train, day training, private lessons and daycare each get their own offer and landing page.
+
+### D2C ecommerce
+
+- Q: What does an ecommerce marketing agency do?
+  A: It runs paid acquisition for online stores. BrandAlly manages Meta Ads and Google Shopping and Search for D2C brands, builds the creative, and reports on profit per order.
+- Q: Do Facebook ads still work for ecommerce?
+  A: Yes, when creative is tested often and results are judged on new customers and margin. Our sports games client went from $65 to $25 per new customer in 2 months.
+- Q: Should a Shopify brand run Google Ads too?
+  A: Often yes. Google Shopping and Search catch shoppers already looking for the product, including demand that Meta creates. Our ski apparel client added Google search and Meta ROAS still went from 1.79X to 3.41X in 100 days.
+- Q: How do you measure success for D2C?
+  A: MER, new-customer CAC, contribution margin and profit per order. Not the ROAS a platform reports on its own.
+- Q: Are there long contracts?
+  A: No. Month-to-month, no lock-in.
+
+### Local service businesses
+
+- Q: Do Google Ads work for local businesses?
+  A: Yes, when campaigns target the right service areas and track calls and bookings. One local facility we work with recorded 1,240 Google conversions at $11.09 each over 10 months.
+- Q: What does a local marketing agency do?
+  A: It brings local customers to a business through channels such as Google Search, Maps and Meta, and tracks which ads produce calls and bookings.
+- Q: How do you stop wasted spend on junk leads?
+  A: Geo-targeting, negative keywords, lead qualification and call tracking. In the case above, 80% of the budget had been going to brand terms before we rebuilt it.
+- Q: Do you build landing pages for local services?
+  A: Yes. In-house single-service landing pages built to drive calls and forms.
+- Q: Are there long contracts?
+  A: No. Month-to-month, no lock-in.
+
+### B2B and B2B SaaS
+
+- Q: How should a B2B SaaS company split budget between LinkedIn Ads and Google Ads?
+  A: Start with where your buyers are. Google Search captures people already looking for your category or comparing competitors, while LinkedIn reaches specific roles and accounts before they search. BrandAlly sets the split after reviewing your search demand, deal size and sales cycle in the free audit.
+- Q: What is the minimum monthly ad spend for B2B SaaS ads?
+  A: There's no single minimum. It depends on your cost per click, target accounts and how many SQLs you need each month. For reference, our construction tech client produced 72 SQLs from $50K over 11 months.
+- Q: How does HubSpot or Salesforce pipeline tracking work?
+  A: Demo and trial form fills are captured with the ad source, then lifecycle stages such as SQL and closed-won are imported back into Google Ads and LinkedIn Ads as offline conversions. Campaigns are then judged on SQLs and pipeline, not just form fills.
+- Q: How fast can B2B campaigns launch?
+  A: We audit the account and tracking in week 1 and launch in week 2, then improve weekly.
+
+### Paid media services
+
+- Q: What paid media services does BrandAlly offer?
+  A: Google Ads management, Meta Ads management, LinkedIn Ads management, plus in-house ad creative, landing pages and conversion tracking.
+- Q: How much does paid media management cost?
+  A: There's no fixed package. We quote a fee after the free audit, based on channels and scope.
+- Q: Do you require long-term contracts?
+  A: No. Engagements are month-to-month.
+- Q: Can you fix tracking before running ads?
+  A: Yes. Tracking is checked and fixed in the first week, before scaling spend.
+
+### Free audit
+
+- Q: Is the audit really free?
+  A: Yes. The paid media audit is free, with no obligation.
+- Q: What should I prepare before the call?
+  A: Access to your ad accounts helps, but it isn't required to start the conversation.
+- Q: Who will I speak with?
+  A: One of our founders.
+
+## Case studies
+
+All 13 case studies are listed at [Case studies](https://brandally.net/case-studies).
+
+### Dog training and local services
+
+- [Local dog training and daycare](https://brandally.net/case-studies/dog-local): Local dog training and daycare facility, Google Ads (Performance Max, Search) and Meta Ads, Sep 2025 to Jun 2026. Competitors outranked the facility on the map. BrandAlly wired Gingr booking data into Google, launched Performance Max on Search and Maps, then layered Meta from November. Google Ads recorded 1,240.31 conversions at $11.09 each on $13,750.71 of spend (Sep 1, 2025 to Jun 30, 2026). Meta added 118 training form submissions at $35.37 each on $4,174.17 (Nov 1, 2025 to Jun 30, 2026). Related: dog training marketing, local service paid media.
+- [B2B facility services](https://brandally.net/case-studies/facility-services): B2B commercial facility services, Google Ads and conversion-focused landing pages, Nov 2024 to Jan 2026. Facility services demand moves with storm season, snow season and budget season, so budget pacing was matched to that calendar with seasonal campaigns for each service line. HubSpot shows 130 new opportunities worth $14,654,930 from Nov 1, 2024 to Jan 22, 2026. Related: local service paid media, B2B paid media.
+
+### D2C ecommerce
+
+- [US baby brand](https://brandally.net/case-studies/baby-formula): US baby brand sold online and in retail, D2C baby products and formula, Meta Ads and a Shopify landing page, Jun to Aug 2026. Waste and tracking were fixed first, every campaign got one job, the offer was rewritten for each type of parent, and the landing page was rebuilt. A $13,134 zero-sale Meta traffic campaign was cut in week one. July to August, website orders went from 179 a day to 286 while visitors fell 6%. Add-to-cart rose from 6.15% to 9.02% and store conversion from 1.64% to 2.79%.
+- [D2C sports simulation games](https://brandally.net/case-studies/sports-games): US games brand, 60 years old, Meta Ads, Sep to Dec 2025. Loyal fans kept buying, but 9 in 10 orders came from repeat buyers, so Meta was given one job: find new customers. Cost per new customer fell from $65 to $25 (down 61%) and new customers rose from 330 to 810 in 2 months, on about the same spend (about $21.5K before, $20.7K after).
+- [D2C ski apparel and home goods](https://brandally.net/case-studies/ski-apparel): US ski brand selling gifts and home goods, Meta Ads and Google Search, May to Dec 2025. Meta was stuck at 1.79X on about $1.5K a month, with half the ad sets selling nothing. Losing ad sets were cut and spend was pushed when ski season started. Meta ROAS rose from 1.79X to 3.41X in 100 days, and Meta spend grew from $1.5K to $14.5K a month. Result: $240K in order sales on $62.8K total ad spend, a $35 blended CAC and $69K contribution profit (31% margin). Shopify sales were $249K from Sep 1 to Dec 11.
+- [D2C dog training products](https://brandally.net/case-studies/dog-products): US dog training brand selling no-pull tools and training programs, Meta Ads, Jul to Dec 2025. Meta was stuck at 1.51X, with one ad set carrying the account and two losing money. The losers were cut, more ads that sell were built, and spend rose only while cost per sale kept falling. Meta ROAS rose from 1.51X to 3.09X quarter on quarter, and cost per purchase fell from $37 to $19.39. Result: $52.7K of Meta spend, a $26 blended CAC and $35K contribution profit at a 24% margin. Shopify recorded $182,518 in sales for Oct 1 to Dec 30, 2025.
+- [D2C streetwear apparel](https://brandally.net/case-studies/streetwear-apparel): Streetwear apparel brand on Shopify, Meta catalog ads, Google Ads, Klaviyo and Omnisend, Apr to Jul 2026. Feed errors were capping catalog performance, so the Shopify-to-Meta product feed was cleaned, acquisition and retention campaigns were separated, and email flows were added. First-time customer sales reached $122,235 for Jun 1 to Jul 11, 2026, up 23% on the period before, with no new creative spend.
+
+### Coaching and high-ticket
+
+- [High-ticket nurse coaching](https://brandally.net/case-studies/coaching): Nurse coaching certification program, high-ticket education, Meta Ads and persona-matched landing pages, Jan to Jun 2026. The audience was split into separate nurse segments instead of treating nurses as one audience. $292,703 of Meta spend over six months. HubSpot shows 2,855 advisor calls booked, 891 completed and 353 closed-won deals worth $1,477,096. That is $829 per customer against a $4,184 average order, and 5.05x closed-won revenue to Meta spend.
+- [Fitness coaching for veterans](https://brandally.net/case-studies/fitness-coaching): Online fitness coaching for military veterans, Meta Ads, Jan to Jun 2026. CRM data was cleaned, the offer was rewritten for veterans, and Meta was rebuilt around them. The "New DM ads" campaign brought 136 Meta DM conversations at $4.53 each, and "Female Banners" brought 656 at $6.88. Together: 792 conversations for $5,126, or $6.47 each (Meta-reported, Jan 1 to Jun 22, 2026). 1,270 ads were tested to find the winners.
+
+### B2B and B2B SaaS
+
+- [B2B construction tech consulting](https://brandally.net/case-studies/construction-tech): Construction tech consulting firm, Google Ads and an ABM targeting layer, Jan to Dec 2025. BrandAlly designed the demand gen and ABM plan (channel mix, campaign structure and budget), and the internal team executed it. HubSpot for Jan 1 to Dec 17, 2025: 1,317 contacts, 64 MQLs, 72 SQLs, 58 deals created worth $1,567,173, and 32 closed-won deals worth $1,080,684. The 72 SQLs came from about $50K of Google Ads spend.
+- [B2B SaaS for property managers](https://brandally.net/case-studies/proptech-saas): PropTech B2B SaaS for property managers, LinkedIn Ads (ABM) and Google Search, 2024 to Q1 2026. In 2024, only 13 of every 100 marketing leads booked a demo. After an inbound rebuild, MQL-to-demo climbed from 13% to 55% and held through Q1 2026. ARR grew from $410K to $1.23M in 12 months, about 23% above target. Closed-won revenue rose 264% year on year in HubSpot. The LinkedIn ABM layer engaged target accounts representing $4.92M in open pipeline on $21K of spend over seven months.
+- [B2B SaaS AI notetaker](https://brandally.net/case-studies/ai-notetaker-saas): AI notetaker B2B SaaS, meeting intelligence, Google Search (brand and non-brand), US, UK, Canada and Australia. People searching for the product by name were landing on competitors. Within three weeks of winning back brand search, brand impression share sat at 80 to 90% in every market and cost per signup on brand fell from $50 to under $10. Non-brand then hit conversion rates up to 6%, and cost per signup on non-brand fell from $210 to $80 within two months.
+- [Healthcare SaaS](https://brandally.net/case-studies/healthcare-saas): Healthcare SaaS, Meta Ads, Google Ads, LinkedIn Ads and a webinar funnel, 2024 to 2025. Budget moved off low-quality Google leads to channels that produced buyers. HubSpot shows 653 deals created and 275 closed-won worth $259,503 in 2025 (Jan 1 to Nov 30), against 497 created and 186 closed-won worth $170,508 the year before, a 52% rise in closed-won revenue. The LinkedIn layer influenced $135,561 in pipeline on $6,832 of spend. The company was acquired in October 2025.
+
+## Company
+
+- [Home](https://brandally.net/): Paid media agency for Google, Meta and LinkedIn Ads, run by our founders.
+- [About](https://brandally.net/about): Founder-led team, operating principles, legal entity and contact details.
+- [Contact](https://brandally.net/contact): Free 30-minute paid media audit request and contact details.
+
+## Optional
+
+- [Terms and Conditions](https://brandally.net/terms)
+- [Privacy Policy](https://brandally.net/privacy)
+- [Refund Policy](https://brandally.net/refund-policy)
+- [Cancellation Policy](https://brandally.net/cancellation-policy)
