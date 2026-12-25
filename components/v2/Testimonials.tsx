@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { TESTIMONIALS, LINKEDIN, type Testimonial } from "@/lib/testimonials";
+import { TESTIMONIALS, type Testimonial } from "@/lib/testimonials";
 
 function Quote({ text }: { text: string }) {
   const parts = text.split("{AGENCY}");
@@ -23,6 +23,8 @@ function Quote({ text }: { text: string }) {
 
 function Card({ t }: { t: Testimonial }) {
   const [open, setOpen] = useState(false);
+  const long = t.quote.length > 260;
+  const clamp = long ? "line-clamp-6" : t.truncated ? "line-clamp-3" : "";
   return (
     <figure className="flex flex-col rounded-xl border border-hair border-t-2 border-t-rust bg-white p-5">
       <figcaption className="flex items-center gap-3">
@@ -33,21 +35,15 @@ function Card({ t }: { t: Testimonial }) {
           <p className="text-[10.5px] uppercase leading-snug tracking-wider text-stone">{t.role}</p>
         </div>
       </figcaption>
-      <blockquote className={`mt-4 text-[14px] leading-relaxed text-coal ${!open && t.quote.length > 260 ? "line-clamp-6" : ""}`}>
+      <blockquote className={`mt-4 text-[14px] leading-relaxed text-coal ${!open ? clamp : ""}`}>
         &ldquo;<Quote text={t.quote} />
         {t.truncated ? "…" : ""}&rdquo;
       </blockquote>
-      {(t.quote.length > 260 || t.truncated) && (
+      {clamp && (
         <div className="mt-auto pt-4">
-          {t.quote.length > 260 ? (
-            <button onClick={() => setOpen(!open)} className="text-[11px] uppercase tracking-wider text-rust underline">
-              {open ? "Less" : "Read more"}
-            </button>
-          ) : (
-            <a href={LINKEDIN[t.about]} target="_blank" rel="noopener noreferrer" className="text-[11px] uppercase tracking-wider text-rust underline">
-              Full text
-            </a>
-          )}
+          <button onClick={() => setOpen(!open)} className="text-[11px] uppercase tracking-wider text-rust underline">
+            {open ? "Less" : "Read more"}
+          </button>
         </div>
       )}
     </figure>
