@@ -1,23 +1,32 @@
 import type { MetadataRoute } from "next";
+import { CASE_STUDY_PAGES } from "@/lib/caseStudies";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://brandally.net";
 
-  return [
-    { url: base, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
-    { url: `${base}/local`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/d2c`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/services`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/case-studies`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/b2b`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/case-studies/dog-local`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/dog-training`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/contact`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/terms`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
-    { url: `${base}/privacy`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
-    { url: `${base}/refund-policy`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
-    { url: `${base}/cancellation-policy`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
-    { url: `${base}/promotions-terms`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
+  const core: MetadataRoute.Sitemap = [
+    { url: base, changeFrequency: "monthly", priority: 1 },
+    { url: `${base}/d2c`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/dog-training`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/local`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/b2b`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/services`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/case-studies`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/about`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/contact`, changeFrequency: "monthly", priority: 0.8 },
   ];
+
+  const cases: MetadataRoute.Sitemap = CASE_STUDY_PAGES.map((c) => ({
+    url: `${base}/case-studies/${c.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  const legal: MetadataRoute.Sitemap = ["terms", "privacy", "refund-policy", "cancellation-policy", "promotions-terms"].map((p) => ({
+    url: `${base}/${p}`,
+    changeFrequency: "yearly",
+    priority: 0.3,
+  }));
+
+  return [...core, ...cases, ...legal];
 }

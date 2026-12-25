@@ -1,6 +1,25 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    // Old case study PDFs now point to the matching HTML case study pages.
+    // The PDF files stay in public/case-studies and are not deleted.
+    const pdfSlugs = [
+      "dog-local",
+      "baby-formula",
+      "sports-games",
+      "ski-apparel",
+      "dog-products",
+      "coaching",
+      "fitness-coaching",
+      "construction-tech",
+    ];
+    return pdfSlugs.map((slug) => ({
+      source: `/case-studies/${slug}.pdf`,
+      destination: `/case-studies/${slug}`,
+      statusCode: 301 as const,
+    }));
+  },
   async headers() {
     return [
       {
