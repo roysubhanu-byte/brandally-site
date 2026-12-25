@@ -39,7 +39,7 @@ export default function PortfolioTable({ studies }: { studies: Study[] }) {
                 <span className="grid h-10 w-20 shrink-0 place-items-center">
                   {s.logo && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={s.logo} alt="" className="max-h-9 max-w-[80px] object-contain brightness-0 opacity-80" />
+                    <img src={s.logo} alt={`${s.brand ?? s.client} logo`} className="max-h-9 max-w-[80px] object-contain brightness-0 opacity-80" />
                   )}
                 </span>
                 <div className="min-w-0">

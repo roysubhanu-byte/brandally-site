@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema } from "@/components/v2/schema";
 import type { Metadata } from "next";
 import { Section, Container, SectionHead, Eyebrow, RatingBadge, BrandStrip } from "@/components/v2/ui";
 import Faq from "@/components/v2/Faq";
@@ -19,6 +20,7 @@ const FAQ = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: "Contact", path: "/contact" }])} />
       <section className="bg-paper py-12 sm:py-16">
         <Container className="grid items-start gap-10 lg:grid-cols-2">
           <div>

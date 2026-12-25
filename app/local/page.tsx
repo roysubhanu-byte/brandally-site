@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema, serviceSchema } from "@/components/v2/schema";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Hero, BrandStrip, Section, Container, SectionHead, CTABand, SplitIntro, NumberedList } from "@/components/v2/ui";
@@ -31,6 +32,16 @@ export default function LocalPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: "Local Businesses", path: "/local" }])} />
+      <JsonLd
+        data={serviceSchema({
+          name: "Local Business Marketing: Google Ads and Meta Ads",
+          serviceType: "Local business paid media management",
+          description:
+            "BrandAlly is a local marketing agency that runs Google Ads and Meta ads for local service businesses in the USA. We target the areas you serve and track calls and forms to booked jobs.",
+          path: "/local",
+        })}
+      />
       <Hero
         pill="Google Search · Google Maps · Meta Local"
         title={<>Google Ads &amp; Paid Lead Generation for <em>Local Service</em> Businesses</>}

@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema, serviceSchema } from "@/components/v2/schema";
 import type { Metadata } from "next";
 import FeatureCard, { type IconKey } from "@/components/v2/FeatureCard";
 import { Hero, Section, Container, SectionHead, CTABand, SplitIntro, NumberedList, cx } from "@/components/v2/ui";
@@ -59,6 +60,16 @@ const FAQ = [
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: "Services", path: "/services" }])} />
+      <JsonLd
+        data={serviceSchema({
+          name: "Google Ads, Meta Ads and LinkedIn Ads Management",
+          serviceType: "Paid media management",
+          description:
+            "BrandAlly manages Google Ads, Meta Ads and LinkedIn Ads, and builds the ad creative, landing pages and tracking behind them. Each channel is judged on profit, leads and booked calls.",
+          path: "/services",
+        })}
+      />
       <Hero
         pill="One founder-led team across search, social and B2B"
         title={<>Google Ads, Meta Ads &amp; <em>LinkedIn Ads</em> Management</>}

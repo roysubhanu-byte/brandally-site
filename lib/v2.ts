@@ -308,6 +308,6 @@ export const BRANDS: Brand[] = [
 
 export const REVIEWS = {
   rating: "4.9",
-  count: 210,
+  count: "100+",
   faces: ["/images/people/jeremy-kins.jpg", "/images/people/vivek.jpg", "/images/people/isaac-twidale.jpg", "/images/people/kalpana.jpg", "/images/people/santosh.jpg"],
 };
