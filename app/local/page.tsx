@@ -6,7 +6,7 @@ import Carousel, { SlideImage, type Slide } from "@/components/v2/Carousel";
 import { SearchAdMock, MapsMock, LandingMock, CallTrackMock } from "@/components/v2/Mocks";
 
 export const metadata: Metadata = {
-  title: "Google Ads & Local Marketing Agency for Service Businesses",
+  title: "Local Marketing Agency for Google Ads & Meta",
   description:
     "BrandAlly runs Google Ads and Meta ads for local service businesses in the USA. Geo-targeted Search, Maps and Meta campaigns tracked to booked calls and jobs.",
   alternates: { canonical: "/local" },

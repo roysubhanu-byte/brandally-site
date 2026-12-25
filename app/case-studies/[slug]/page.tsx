@@ -14,9 +14,24 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const c = caseStudyPage(slug);
   if (!c) return {};
   return {
-    title: `Case Study: ${c.title}`,
-    description: c.lede.slice(0, 155),
+    title: { absolute: c.seoTitle },
+    description: c.metaDescription,
     alternates: { canonical: `/case-studies/${c.slug}` },
+    openGraph: {
+      title: c.seoTitle,
+      description: c.metaDescription,
+      url: `/case-studies/${c.slug}`,
+      type: "article",
+      siteName: "BrandAlly",
+      locale: "en_US",
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "BrandAlly - Founder-Led Paid Media Agency" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: c.seoTitle,
+      description: c.metaDescription,
+      images: ["/og-image.png"],
+    },
   };
 }
 

@@ -8,7 +8,7 @@ import Testimonials from "@/components/v2/Testimonials";
 export const metadata: Metadata = {
   title: "Paid Media Case Studies & Client Results",
   description:
-    "BrandAlly case studies for D2C brands, dog trainers, local businesses and B2B companies, with the starting problem, what we changed and the results from client dashboards.",
+    "BrandAlly paid media case studies for D2C brands, dog trainers, local businesses and B2B companies: the starting problem, what we changed and the results.",
   alternates: { canonical: "/case-studies" },
 };
 
