@@ -51,18 +51,12 @@ function Card({ t }: { t: Testimonial }) {
 }
 
 export default function Testimonials({ limit }: { limit?: number }) {
-  // Moving row of every review (limit kept for API compatibility; a marquee needs the full set
-  // to fill wide screens). Pauses on hover so people can read; reduced-motion users get a scroll row.
-  void limit;
-  const list = TESTIMONIALS;
+  const shown = TESTIMONIALS;
+  const list = limit ? shown.slice(0, limit) : shown;
   return (
-    <div className="review-marquee group relative -mx-4 overflow-hidden px-4 py-3 sm:mx-0" style={{ maskImage: "linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent)", WebkitMaskImage: "linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent)" }}>
-      <div data-no-reveal className="review-track flex w-max items-start gap-4">
-        {[...list, ...list].map((t, i) => (
-          <div key={`${t.name}-${i}`} className="w-[300px] shrink-0 sm:w-[380px]" aria-hidden={i >= list.length || undefined}>
-            <Card t={t} />
-          </div>
-        ))}
+    <div>
+      <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {list.map((t) => <Card key={t.name} t={t} />)}
       </div>
     </div>
   );

@@ -148,42 +148,18 @@ function BrandMark({ b }: { b: (typeof BRANDS)[number] }) {
 
 export function BrandStrip({ label = "Brands our team has worked with", only }: { label?: string; only?: string[] }) {
   const list = only ? BRANDS.filter((b) => only.includes(b.name)) : BRANDS;
-  // Two rows sliding in opposite directions (one row for short lists). Each set is padded to
-  // at least 10 logos so wide screens never show a gap, then doubled for a seamless loop.
-  const half = Math.ceil(list.length / 2);
-  const rows = list.length >= 12 ? [list.slice(0, half), list.slice(half)] : [list];
-  const pad = (r: typeof list) => {
-    const out = [...r];
-    while (out.length < 10) out.push(...r);
-    return out;
-  };
   return (
-    <section className="overflow-hidden border-y border-hair bg-paper-2/60 py-12 sm:py-14">
+    <section className="border-y border-hair bg-paper-2/60 py-12 sm:py-14">
       <Container>
         <p className="text-center text-xs uppercase tracking-[0.14em] text-coal">{label}</p>
-      </Container>
-      <div
-        className="logo-marquee mt-8 space-y-6"
-        style={{ maskImage: "linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)", WebkitMaskImage: "linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)" }}
-      >
-        {rows.map((r, ri) => {
-          const set = pad(r);
-          return (
-            <div key={ri} data-no-reveal className={cx("logo-track flex w-max items-center", ri === 1 && "logo-track-rev")}>
-              {[...set, ...set].map((b, i) => (
-                <div
-                  key={`${b.name}-${i}`}
-                  title={b.name}
-                  aria-hidden={i >= set.length || undefined}
-                  className="group/logo flex h-14 w-[150px] shrink-0 items-center justify-center px-4 transition duration-300 hover:scale-105 sm:h-16 sm:w-[200px] sm:px-6"
-                >
-                  <BrandMark b={b} />
-                </div>
-              ))}
+        <div className="mt-8 flex flex-wrap justify-center gap-y-8">
+          {list.map((b) => (
+            <div key={b.name} title={b.name} className="group/logo flex h-16 w-1/2 items-center justify-center px-4 sm:w-1/3 lg:w-1/6 transition duration-300 hover:scale-105">
+              <BrandMark b={b} />
             </div>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      </Container>
     </section>
   );
 }

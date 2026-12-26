@@ -261,28 +261,8 @@ main figure.rounded-xl {
   footer a:hover { color: var(--color-rust); }
 }
 
-/* reviews: slow endless row, pauses while hovered or focused */
-@keyframes review-marquee { to { transform: translateX(calc(-50% - 8px)); } }
-.review-track { animation: review-marquee 90s linear infinite; will-change: transform; }
-/* pause only on real mouse hover; on phones a tap makes :hover stick and froze the row */
-@media (hover: hover) and (pointer: fine) {
-  .review-marquee:hover .review-track { animation-play-state: paused; }
-}
-@media (max-width: 640px) { .review-track { animation-duration: 60s; } }
-@media (prefers-reduced-motion: reduce) {
-  .review-track { animation: none; }
-  .review-marquee { overflow-x: auto; }
-}
-
 /* before/after bars grow in when the card reveals */
 html.js [data-r] .ba-bar { transform: scaleX(0); }
 .ba-bar { transform-origin: left center; transition: transform 1.2s cubic-bezier(0.22,1,0.36,1); }
 html.js [data-r].is-in .ba-bar { transform: scaleX(1); }
 
-/* brand logos: two rows sliding in opposite directions, never paused on phones */
-@keyframes logo-marquee { to { transform: translateX(-50%); } }
-.logo-track { animation: logo-marquee 55s linear infinite; will-change: transform; }
-.logo-track-rev { animation-direction: reverse; animation-duration: 65s; }
-@media (max-width: 640px) { .logo-track { animation-duration: 40s; } .logo-track-rev { animation-duration: 48s; } }
-@media (hover: hover) and (pointer: fine) { .logo-marquee:hover .logo-track { animation-play-state: paused; } }
-@media (prefers-reduced-motion: reduce) { .logo-track { animation: none; } .logo-marquee { overflow-x: auto; } }
