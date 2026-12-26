@@ -61,13 +61,15 @@ const WHY_V: Record<string, () => React.JSX.Element> = {
 export default function Home() {
   return (
     <>
+      {/* the video cover is the largest thing on screen: fetch it first (React hoists this into <head>) */}
+      <link rel="preload" as="image" href="/videos/home/vsl-cover-v3.webp" fetchPriority="high" />
       <Hero
         title={<>Paid Media Agency for <em>Google, Meta</em> &amp; LinkedIn Ads</>}
         sub="BrandAlly is a paid media agency that runs Google Ads, Meta Ads and LinkedIn Ads for D2C brands, dog trainers, local service businesses and B2B companies across the USA. The founders plan and run your account, and every campaign is judged on profit and booked calls."
         secondary={{ href: "/case-studies", label: "See case studies" }}
       >
         <div className="mx-auto mt-12 max-w-4xl rounded-2xl bg-white p-2 shadow-[0_20px_50px_-30px_rgba(43,36,35,0.5)]">
-          <HeroVideo wide src="/videos/home/vsl-v2.mp4" poster="/videos/home/vsl-cover-v3.jpg" label="Watch: how BrandAlly works (1:55)" />
+          <HeroVideo wide src="/videos/home/vsl-v2.mp4" poster="/videos/home/vsl-cover-v3.webp" label="Watch: how BrandAlly works (1:55)" />
         </div>
       </Hero>
 

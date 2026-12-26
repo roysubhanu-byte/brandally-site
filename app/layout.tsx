@@ -94,10 +94,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         <script
-          async
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-PT4JC7VL"
-        />
-        <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}

@@ -7,7 +7,9 @@ const CLARITY_ID = "weurnbaqoe";
 export default function Tracking() {
   return (
     <>
-      <Script id="meta-pixel" strategy="afterInteractive">
+      {/* Google Tag Manager: loads after the page finishes so it doesn't slow the first paint on phones */}
+      <Script id="gtm" src="https://www.googletagmanager.com/gtm.js?id=GTM-PT4JC7VL" strategy="lazyOnload" />
+      <Script id="meta-pixel" strategy="lazyOnload">
         {`!function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -29,7 +31,7 @@ fbq('track', 'PageView');`}
           src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
         />
       </noscript>
-      <Script id="ms-clarity" strategy="afterInteractive">
+      <Script id="ms-clarity" strategy="lazyOnload">
         {`(function(c,l,a,r,i,t,y){
 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
 t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
