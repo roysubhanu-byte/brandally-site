@@ -96,19 +96,21 @@ export default function Home() {
             </div>
             <div className="absolute -bottom-6 rounded-xl bg-white px-5 py-3.5 shadow-[0_18px_40px_-18px_rgba(43,36,35,0.45)] ring-1 ring-hair -left-1 sm:-left-8">
               <p className="font-display text-xl leading-tight text-coal">Founder, BrandAlly</p>
-              <p className="mt-0.5 text-[12px] text-stone">Meta &amp; paid social · <a href={FOUNDERS[0].linkedin} target="_blank" rel="noopener noreferrer" className="text-rust hover:underline">LinkedIn</a></p>
+              <p className="mt-0.5 text-[12px] text-stone">Ex-GetMyUni (CollegeDekho) · <a href={FOUNDERS[0].linkedin} target="_blank" rel="noopener noreferrer" className="text-rust hover:underline">LinkedIn</a></p>
             </div>
           </div>
           <div>
-            <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-coal"><span className="text-rust">/</span> Founder-led</p>
-            <h2 className="mt-3 text-[2.2rem] leading-[1.08] text-coal sm:text-5xl">The person on your first call runs your ads</h2>
-            <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-stone">No hand-off to a junior buyer after the pitch. Our founders plan the strategy, make the changes and report the numbers.</p>
-            <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-stone">{FOUNDERS[0].bio}</p>
+            <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-coal"><span className="text-rust">/</span> Meet the founder</p>
+            <h2 className="mt-3 text-[2.2rem] leading-[1.08] text-coal sm:text-5xl">I scale ad spend without letting CAC run away</h2>
+            <p className="mt-4 max-w-xl font-display text-xl leading-snug text-coal sm:text-2xl">Ran performance marketing at GetMyUni (CollegeDekho), then senior media buying for US D2C and lead gen brands.</p>
+            <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-stone">Most accounts I audit have the same problem. Spend goes up, and the cost of every new customer goes up with it. So I don&apos;t scale by raising budgets and hoping.</p>
+            <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-stone">Every week we launch new hooks against the current best ad. A new ad only wins if it beats that ad on new-customer cost and margin (not just CTR). Then we rebuild the winner into new formats, offers and lengths, so a fresh ad is ready before the old one gets tired.</p>
+            <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-stone">Spend only goes up while new-customer CAC and margin hold. If they slip, we stop, fix the creative and test again. It&apos;s the same system that took a sports games brand from $65 to $25 per new customer in 2 months.</p>
             <div className="mt-8 grid grid-cols-3 border-y border-hair">
               {[
-                { v: "179 → 286", l: "Orders a day, baby brand" },
-                { v: "$65 → $25", l: "Cost per new customer" },
-                { v: "1.79X → 3.41X", l: "Meta ROAS, ski brand" },
+                { v: "1,270", l: "Ads tested for a fitness coaching brand" },
+                { v: "$65 → $25", l: "Cost per new customer, sports games" },
+                { v: "1.79X → 3.41X", l: "Meta ROAS in 100 days, ski brand" },
               ].map((x, i) => (
                 <div key={x.l} className={cx("py-5 pr-3", i > 0 && "border-l border-hair pl-4 sm:pl-6")}>
                   <p className="font-display text-[1.3rem] leading-none text-rust sm:text-[1.75rem] lg:whitespace-nowrap">{x.v}</p>
@@ -117,7 +119,7 @@ export default function Home() {
               ))}
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Button href="/contact">Book a call with our founders</Button>
+              <Button href="/contact">Book a call with me</Button>
               <Link href="/about" className="text-sm text-coal underline">About BrandAlly</Link>
             </div>
           </div>
