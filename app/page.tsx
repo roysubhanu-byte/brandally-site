@@ -17,11 +17,11 @@ export const metadata: Metadata = {
 };
 
 const WHY = [
-  { t: "Strategy built by our founders.", d: "Our founders pitch you and run your account. No junior media buyers.", dark: true, v: "platforms" },
+  { t: "Strategy built by our founders.", d: "Our founders pitch you and run your account. No junior media buyers.", v: "platforms" },
   { t: "You meet the founders running your account before launch.", d: "The person you talk to on the first call is the person working on your ads.", v: "founders" },
-  { t: "Ads and landing pages built by our own creative team.", d: "Hooks, scripts, design, video, and landing pages, all built in-house.", dark: true, v: "creative" },
+  { t: "Ads and landing pages built by our own creative team.", d: "Hooks, scripts, design, video, and landing pages, all built in-house.", v: "creative" },
   { t: "Month-to-month agreements. Leave with 30 days notice.", d: "No lock-in. Stay only while the numbers work for you.", v: "m2m" },
-  { t: "Direct Slack or WhatsApp access.", d: "Talk to our founders, not an account coordinator.", dark: true, v: "chat" },
+  { t: "Direct Slack or WhatsApp access.", d: "Talk to our founders, not an account coordinator.", v: "chat" },
   { t: "Profit and booked revenue, not vanity metrics.", d: "D2C: profit per order. Local and dog training: booked consults and jobs.", v: "proof" },
 ];
 
@@ -75,12 +75,15 @@ export default function Home() {
       <Section>
         <Container>
           <SectionHead eyebrow="Why us" title="Why BrandAlly is different" sub="Founder-led. In-house creative. No lock-in contracts." />
-          <div className="grid gap-4 md:grid-cols-3">
-            {WHY.map((w) => (
-              <div key={w.t} className={cx("group flex flex-col rounded-xl border p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgba(43,36,35,0.45)]", w.dark ? "border-coal bg-coal text-white" : "border-hair bg-white")}>
-                <h3 className="text-[22px] leading-snug">{w.t}</h3>
-                <p className={cx("mt-2 text-sm", w.dark ? "text-white/65" : "text-stone")}>{w.d}</p>
-                <div className="mt-auto">{(() => { const V = WHY_V[w.v]; return <V />; })()}</div>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {WHY.map((w, i) => (
+              <div key={w.t} className="group flex flex-col rounded-2xl bg-white p-3 shadow-[0_1px_2px_rgba(43,36,35,0.05)] ring-1 ring-hair transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-28px_rgba(43,36,35,0.4)]">
+                {(() => { const V = WHY_V[w.v]; return <V />; })()}
+                <div className="px-3 pb-4 pt-5">
+                  <p className="text-[11px] font-bold tracking-[0.14em] text-rust">0{i + 1}</p>
+                  <h3 className="mt-2 text-[21px] leading-[1.25] text-coal">{w.t}</h3>
+                  <p className="mt-2 text-[14px] leading-relaxed text-stone">{w.d}</p>
+                </div>
               </div>
             ))}
           </div>
