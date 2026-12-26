@@ -232,6 +232,9 @@ html.js [data-r]:has(> video, > img, video, iframe).is-in { transform: none; }
   html.js [data-r] { opacity: 1; transform: none; filter: none; transition: none; }
 }
 
+/* before hydration: keep sections hidden so the hero never flashes, then animates */
+html.r-pending main section { opacity: 0; }
+
 /* soft dot pattern behind the founder section */
 .bg-dots {
   background-image: radial-gradient(rgba(43, 36, 35, 0.09) 1px, transparent 1.2px);

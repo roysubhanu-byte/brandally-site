@@ -42,7 +42,7 @@ export const FOUNDERS = [
     initials: "S",
     tone: "from-[#dc4441] to-[#f29a6b]",
     photo: "/images/subhanu.jpg",
-    bio: "Runs Meta and paid social. Led performance marketing at GetMyUni (CollegeDekho), then senior media buying for US D2C and lead gen brands.",
+    bio: "Runs Meta and paid social. 1,000+ ad accounts managed over 12 years in paid media.",
     linkedin: "https://www.linkedin.com/in/roy-subhanu/",
   },
 ];

@@ -41,12 +41,24 @@ export default function RevealRoot() {
       const list: HTMLElement[] = [];
       blocks(sec, list);
       const fresh = list.filter((el) => !el.closest("[data-r]") && !el.classList.contains("is-in"));
-      fresh.forEach((el, i) => {
-        el.setAttribute("data-r", "");
-        el.style.setProperty("--r-delay", `${Math.min(i, 8) * 90}ms`);
+      // stagger within each parent: blocks of a section step 90ms, big grids (logos, cards) ripple at 55ms
+      const byParent = new Map<Element | null, HTMLElement[]>();
+      fresh.forEach((el) => {
+        const k = el.parentElement;
+        byParent.set(k, [...(byParent.get(k) ?? []), el]);
+      });
+      let base = 0;
+      byParent.forEach((items) => {
+        const step = items.length > 6 ? 55 : 90;
+        items.forEach((el, i) => {
+          el.setAttribute("data-r", "");
+          el.style.setProperty("--r-delay", `${Math.min(base + i * step, 1400)}ms`);
+        });
+        base = Math.min(base + 90, 360);
       });
       if (fresh.length) groups.push(fresh);
     });
+    html.classList.remove("r-pending");
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
