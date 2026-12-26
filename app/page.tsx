@@ -96,13 +96,13 @@ export default function Home() {
             </div>
             <div className="absolute -bottom-6 rounded-xl bg-white px-5 py-3.5 shadow-[0_18px_40px_-18px_rgba(43,36,35,0.45)] ring-1 ring-hair -left-1 sm:-left-8">
               <p className="font-display text-xl leading-tight text-coal">Founder, BrandAlly</p>
-              <p className="mt-0.5 text-[12px] text-stone">Ex-GetMyUni (CollegeDekho) · <a href={FOUNDERS[0].linkedin} target="_blank" rel="noopener noreferrer" className="text-rust hover:underline">LinkedIn</a></p>
+              <p className="mt-0.5 text-[12px] text-stone">12 years in paid media · <a href={FOUNDERS[0].linkedin} target="_blank" rel="noopener noreferrer" className="text-rust hover:underline">LinkedIn</a></p>
             </div>
           </div>
           <div>
             <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-coal"><span className="text-rust">/</span> Meet the founder</p>
             <h2 className="mt-3 text-[2.2rem] leading-[1.08] text-coal sm:text-5xl">I scale ad spend without letting CAC run away</h2>
-            <p className="mt-4 max-w-xl font-display text-xl leading-snug text-coal sm:text-2xl">Ran performance marketing at GetMyUni (CollegeDekho), then senior media buying for US D2C and lead gen brands.</p>
+            <p className="mt-4 max-w-xl font-display text-xl leading-snug text-coal sm:text-2xl">1,000+ ad accounts managed over 12 years in paid media.</p>
             <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-stone">Most accounts I audit have the same problem. Spend goes up, and the cost of every new customer goes up with it. So I don&apos;t scale by raising budgets and hoping.</p>
             <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-stone">Every week we launch new hooks against the current best ad. A new ad only wins if it beats that ad on new-customer cost and margin (not just CTR). Then we rebuild the winner into new formats, offers and lengths, so a fresh ad is ready before the old one gets tired.</p>
             <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-stone">Spend only goes up while new-customer CAC and margin hold. If they slip, we stop, fix the creative and test again. It&apos;s the same system that took a sports games brand from $65 to $25 per new customer in 2 months.</p>
