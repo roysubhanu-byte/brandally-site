@@ -229,9 +229,9 @@ export function Hero({
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Button href={primary.href}>{primary.label}</Button>
           {secondary && (
-            <Button href={secondary.href} variant="outline">
+            <span className="hidden sm:inline-flex"><Button href={secondary.href} variant="outline">
               {secondary.label}
-            </Button>
+            </Button></span>
           )}
         </div>
         {children}

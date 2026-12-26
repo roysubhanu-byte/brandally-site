@@ -13,6 +13,8 @@ const SKIP = "nav, header, footer, script, style, [data-no-reveal]";
 function blocks(root: Element, out: HTMLElement[], depth = 0) {
   for (const el of Array.from(root.children) as HTMLElement[]) {
     if (el.matches(SKIP)) continue;
+    // phone carousels: cards sit off to the side, so never hide them
+    if (el.matches("[data-snap]") && window.innerWidth < 768) continue;
     const isGrid = /(^|\s)(grid|flex)(\s|$)/.test(el.className?.toString?.() ?? "") && el.children.length > 1;
     if (isGrid && depth < 4) {
       // cards and columns stagger individually

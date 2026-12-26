@@ -5,6 +5,7 @@ import { Hero, BrandStrip, Section, Container, SectionHead, CaseCard, CTABand, B
 import Faq from "@/components/v2/Faq";
 import Testimonials from "@/components/v2/Testimonials";
 import HeroVideo from "@/components/v2/HeroVideo";
+import SnapRow from "@/components/v2/SnapRow";
 import { FounderLed, MeetFounders, InHouseCreative, MonthToMonth, DirectChat, ProfitBars } from "@/components/v2/WhyVisuals";
 import { AuditVisual, OnboardVisual, ReportVisual } from "@/components/v2/ProcessVisuals";
 import { study } from "@/lib/v2";
@@ -75,7 +76,7 @@ export default function Home() {
       <Section>
         <Container>
           <SectionHead eyebrow="Why us" title="Why BrandAlly is different" sub="Founder-led. In-house creative. No lock-in contracts." />
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <SnapRow className="md:grid-cols-2 md:gap-5 lg:grid-cols-3">
             {WHY.map((w, i) => (
               <div key={w.t} className="group flex flex-col rounded-2xl bg-white p-3 shadow-[0_1px_2px_rgba(43,36,35,0.05)] ring-1 ring-hair transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-28px_rgba(43,36,35,0.4)]">
                 {(() => { const V = WHY_V[w.v]; return <V />; })()}
@@ -86,7 +87,7 @@ export default function Home() {
                 </div>
               </div>
             ))}
-          </div>
+          </SnapRow>
         </Container>
       </Section>
 
