@@ -264,7 +264,11 @@ main figure.rounded-xl {
 /* reviews: slow endless row, pauses while hovered or focused */
 @keyframes review-marquee { to { transform: translateX(calc(-50% - 8px)); } }
 .review-track { animation: review-marquee 90s linear infinite; will-change: transform; }
-.review-marquee:hover .review-track, .review-marquee:focus-within .review-track { animation-play-state: paused; }
+/* pause only on real mouse hover; on phones a tap makes :hover stick and froze the row */
+@media (hover: hover) and (pointer: fine) {
+  .review-marquee:hover .review-track { animation-play-state: paused; }
+}
+@media (max-width: 640px) { .review-track { animation-duration: 60s; } }
 @media (prefers-reduced-motion: reduce) {
   .review-track { animation: none; }
   .review-marquee { overflow-x: auto; }
