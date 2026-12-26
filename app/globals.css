@@ -208,32 +208,18 @@ h1, h2, h3, h4, .font-display {
   .edge-blur { width: 1.25rem; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
-/* Entrance motion (see RevealRoot): blur + fade-up, staggered per section. */
+/* Entrance motion (see RevealRoot): light fade-up, GPU-cheap (opacity + transform only, no blur).
+   Anything already on screen at load is never hidden, so the page paints instantly. */
 html.js [data-r] {
   opacity: 0;
-  transform: translateY(28px);
-  filter: blur(8px);
-  transition:
-    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(20px);
+  transition: opacity .7s cubic-bezier(0.16, 1, 0.3, 1), transform .7s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--r-delay, 0ms);
-  will-change: opacity, transform, filter;
 }
-html.js [data-r].is-in {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-/* media blocks settle in with a slight scale instead */
-html.js [data-r]:has(> video, > img, video, iframe) { transform: translateY(28px) scale(0.97); }
-html.js [data-r]:has(> video, > img, video, iframe).is-in { transform: none; }
+html.js [data-r].is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  html.js [data-r] { opacity: 1; transform: none; filter: none; transition: none; }
+  html.js [data-r] { opacity: 1; transform: none; transition: none; }
 }
-
-/* before hydration: keep sections hidden so the hero never flashes, then animates */
-html.r-pending main section { opacity: 0; }
 
 /* soft dot pattern behind the founder section */
 .bg-dots {
@@ -277,7 +263,7 @@ main figure.rounded-xl {
 
 /* reviews: slow endless row, pauses while hovered or focused */
 @keyframes review-marquee { to { transform: translateX(calc(-50% - 8px)); } }
-.review-track { animation: review-marquee 90s linear infinite; }
+.review-track { animation: review-marquee 90s linear infinite; will-change: transform; }
 .review-marquee:hover .review-track, .review-marquee:focus-within .review-track { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .review-track { animation: none; }

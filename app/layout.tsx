@@ -105,11 +105,6 @@ gtag('js', new Date());`,
           }}
         />
         <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('js','r-pending');setTimeout(function(){d.classList.remove('r-pending')},2500)}catch(e){}})();`,
-          }}
-        />
-        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_SCHEMA) }}
         />

@@ -35,12 +35,14 @@ export default function RevealRoot() {
     const html = document.documentElement;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     html.classList.add("js");
-    const sections = Array.from(document.querySelectorAll("main section"));
+    // the hero (first section) is never animated: it must paint instantly
+    const sections = Array.from(document.querySelectorAll("main section")).slice(1);
+    const fold = window.innerHeight;
     const groups: HTMLElement[][] = [];
     sections.forEach((sec) => {
       const list: HTMLElement[] = [];
       blocks(sec, list);
-      const fresh = list.filter((el) => !el.closest("[data-r]") && !el.classList.contains("is-in"));
+      const fresh = list.filter((el) => !el.closest("[data-r]") && !el.classList.contains("is-in") && el.getBoundingClientRect().top > fold);
       // stagger within each parent: blocks of a section step 90ms, big grids (logos, cards) ripple at 55ms
       const byParent = new Map<Element | null, HTMLElement[]>();
       fresh.forEach((el) => {
@@ -58,7 +60,6 @@ export default function RevealRoot() {
       });
       if (fresh.length) groups.push(fresh);
     });
-    html.classList.remove("r-pending");
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {

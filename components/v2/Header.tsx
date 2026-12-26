@@ -31,8 +31,8 @@ export default function Header() {
           background: pill ? "linear-gradient(rgba(255,255,255,0.94), rgba(250,249,247,0.88))" : "linear-gradient(rgba(246,245,243,0.7), rgba(246,245,243,0.45))",
           border: `1px solid ${pill ? "rgba(43,36,35,0.08)" : "rgba(43,36,35,0)"}`,
           boxShadow: pill ? "inset 0 1px 0 rgba(255,255,255,0.8), 0 14px 36px -14px rgba(43,36,35,0.28), 0 2px 6px rgba(43,36,35,0.05)" : "inset 0 1px 0 rgba(255,255,255,0.5)",
-          backdropFilter: "saturate(220%) blur(36px)",
-          WebkitBackdropFilter: "saturate(220%) blur(36px)",
+          backdropFilter: "saturate(160%) blur(14px)",
+          WebkitBackdropFilter: "saturate(160%) blur(14px)",
           transform: "translate3d(0,0,0)",
           transition: t,
         }}

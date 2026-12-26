@@ -62,7 +62,7 @@ export function MeetFounders() {
 }
 
 export function InHouseCreative() {
-  const imgs = ["/images/d2c-ads/ad-05.jpg", "/images/d2c-ads/ad-02.jpg", "/images/d2c-ads/ad-07.png"];
+  const imgs = ["/images/d2c-ads/ad-05.jpg", "/images/d2c-ads/ad-02.jpg", "/images/d2c-ads/ad-07.jpg"];
   return (
     <div className={tray}>
       {imgs.map((src, i) => (
