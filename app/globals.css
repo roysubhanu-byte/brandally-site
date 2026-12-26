@@ -240,3 +240,36 @@ html.r-pending main section { opacity: 0; }
   background-image: radial-gradient(rgba(43, 36, 35, 0.09) 1px, transparent 1.2px);
   background-size: 22px 22px;
 }
+
+/* ---------- Hover system: everything you can look at reacts ---------- */
+html.js [data-r].r-done { transition: transform .35s cubic-bezier(0.22,1,0.36,1), box-shadow .35s ease, border-color .25s ease; transition-delay: 0s; will-change: auto; }
+
+/* cards and tiles (any bordered card in the page, not cards nested inside cards) */
+main :is(.rounded-xl, .rounded-2xl).border:not(:is(.rounded-xl, .rounded-2xl).border :is(.rounded-xl, .rounded-2xl).border),
+main figure.rounded-xl {
+  transition: transform .35s cubic-bezier(0.22,1,0.36,1), box-shadow .35s ease, border-color .25s ease;
+}
+@media (hover: hover) {
+  html main :is(.rounded-xl, .rounded-2xl).border:not(:is(.rounded-xl, .rounded-2xl).border :is(.rounded-xl, .rounded-2xl).border):hover,
+  html main figure.rounded-xl:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 44px -26px rgba(43,36,35,0.42);
+    border-color: rgba(43,36,35,0.22);
+  }
+  /* images inside cards zoom gently */
+  main :is(.rounded-xl, .rounded-2xl) img { transition: transform .6s cubic-bezier(0.22,1,0.36,1); }
+  main :is(.rounded-xl, .rounded-2xl):hover > div > img,
+  main :is(.rounded-xl, .rounded-2xl):hover > img { transform: scale(1.03); }
+  /* buttons lift */
+  main a[class*="rounded"][class*="bg-coal"]:hover,
+  main a[class*="rounded"][class*="bg-rust"]:hover,
+  main a[class*="rounded"][class*="border-coal"]:hover,
+  header a[href="/contact"]:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(43,36,35,0.45); }
+  main a[class*="rounded"][class*="bg-coal"], main a[class*="rounded"][class*="bg-rust"], main a[class*="rounded"][class*="border-coal"] { transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease, color .25s ease; }
+  /* text links get a sliding underline */
+  header nav a { position: relative; }
+  header nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px; background: var(--color-rust); transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(0.22,1,0.36,1); }
+  header nav a:hover::after { transform: scaleX(1); }
+  footer a { transition: color .2s ease; }
+  footer a:hover { color: var(--color-rust); }
+}

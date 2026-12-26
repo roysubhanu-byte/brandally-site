@@ -63,8 +63,12 @@ export default function RevealRoot() {
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            e.target.classList.add("is-in");
-            io.unobserve(e.target);
+            const el = e.target as HTMLElement;
+            el.classList.add("is-in");
+            io.unobserve(el);
+            // once the entrance is done, hand the element back to normal snappy hover transitions
+            const d = parseInt(el.style.getPropertyValue("--r-delay")) || 0;
+            setTimeout(() => el.classList.add("r-done"), d + 950);
           }
         });
       },
@@ -72,7 +76,7 @@ export default function RevealRoot() {
     );
     groups.flat().forEach((el) => io.observe(el));
     const all = groups.flat();
-    const t = setTimeout(() => all.forEach((el) => el.classList.add("is-in")), 6000);
+    const t = setTimeout(() => all.forEach((el) => { el.classList.add("is-in"); setTimeout(() => el.classList.add("r-done"), 2400); }), 6000);
     return () => {
       io.disconnect();
       clearTimeout(t);
