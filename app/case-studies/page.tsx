@@ -6,7 +6,7 @@ import { Section, Container, SectionHead, CTABand, Button, cx } from "@/componen
 import PortfolioTable from "@/components/v2/PortfolioTable";
 import { STUDIES, study, type Segment } from "@/lib/v2";
 import Testimonials from "@/components/v2/Testimonials";
-import BeforeAfter from "@/components/v2/BeforeAfter";
+import BeforeAfter, { lift } from "@/components/v2/BeforeAfter";
 
 export const metadata: Metadata = {
   title: "Paid Media Case Studies & Client Results",
@@ -73,23 +73,44 @@ export default async function CaseStudiesPage({ searchParams }: { searchParams: 
 
           {showFeatured && (
             <div className="mt-10 grid items-stretch gap-5 text-left lg:grid-cols-[1.3fr_1fr]">
-              <div className="rounded-2xl bg-coal p-7 text-white sm:p-9">
-                {featured.logo && (
-                  <span className="mb-5 inline-flex h-10 items-center rounded-lg bg-white px-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={featured.logo} alt={featured.brand} className="h-6 w-auto max-w-[140px] object-contain brightness-0" />
-                  </span>
+              <div className="relative flex flex-col overflow-hidden rounded-2xl bg-coal p-7 text-white sm:p-9">
+                <div aria-hidden="true" data-no-reveal className="pointer-events-none absolute -right-32 -top-32 h-96 w-96" style={{ background: "radial-gradient(closest-side, rgba(220,68,65,0.22), rgba(220,68,65,0))" }} />
+                <div className="relative flex items-center justify-between gap-4">
+                  {featured.logo && (
+                    <span className="inline-flex h-10 items-center rounded-lg bg-white px-3">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={featured.logo} alt={featured.brand} className="h-6 w-auto max-w-[140px] object-contain brightness-0" />
+                    </span>
+                  )}
+                  <span className="rounded-full border border-white/15 px-3 py-1 text-[10px] uppercase tracking-wider text-white/60">Featured</span>
+                </div>
+                <p className="relative mt-6 text-[10px] uppercase tracking-wider text-[#ff8a87]">{featured.tagline}</p>
+                <h2 className="relative mt-3 text-3xl leading-tight sm:text-4xl">{featured.title}</h2>
+                <p className="relative mt-3 text-sm leading-relaxed text-white/65">{featured.blurb}</p>
+                {featured.compare && featured.compare.rows.some((r) => lift(r)) ? (
+                  <div className="relative mt-7 grid grid-cols-3 gap-2 sm:gap-3">
+                    {featured.compare.rows.filter((r) => lift(r)).slice(0, 3).map((r) => (
+                      <div key={r.label} className="rounded-xl bg-white/[0.06] p-3 sm:p-4 ring-1 ring-inset ring-white/10">
+                        <p className="font-display text-2xl leading-none text-white sm:text-3xl">{lift(r)}</p>
+                        <p className="mt-2 text-[11px] leading-snug text-white/55">{r.label}</p>
+                        <p className="mt-1 text-[11px] tabular-nums text-white/80">{r.before} → {r.after}</p>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="relative mt-7 inline-block self-start rounded-xl bg-white/[0.06] p-4 ring-1 ring-inset ring-white/10">
+                    <p className="font-display text-3xl">{featured.accent}</p>
+                    <p className="text-[11px] text-white/55">{featured.accentLabel}</p>
+                  </div>
                 )}
-                <p className="text-[10px] uppercase tracking-wider text-rust">Featured · {featured.tagline}</p>
-                <h2 className="mt-3 text-3xl leading-tight sm:text-4xl">{featured.title}</h2>
-                <p className="mt-3 text-sm text-white/65">{featured.blurb}</p>
-                <div className="mt-6 inline-block rounded-lg border border-white/15 p-4">
-                  <p className="font-display text-3xl">{featured.accent}</p>
-                  <p className="text-[11px] text-white/55">{featured.accentLabel}</p>
-                </div>
-                <div>
-                  <Link href={featured.href} className="mt-6 inline-block text-[13px] text-[#ff8a87] hover:underline">Read full case study -&gt;</Link>
-                </div>
+                <div className="relative mt-auto pt-8"><div className="flex flex-wrap items-center gap-4 border-t border-white/10 pt-6">
+                  <a href={featured.img} target="_blank" rel="noopener noreferrer" className="group/shot flex items-center gap-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={featured.img} alt="Dashboard screenshot" className="h-14 w-20 rounded-md object-cover object-left-top ring-1 ring-white/20 transition group-hover/shot:ring-white/60" />
+                    <span className="text-[12px] leading-snug text-white/60 group-hover/shot:text-white">Real dashboard<br />screenshot</span>
+                  </a>
+                  <Link href={featured.href} className="ml-auto rounded-full bg-white px-5 py-2.5 text-[12px] font-bold text-coal transition hover:bg-paper">Read full case study</Link>
+                </div></div>
               </div>
               {featured.compare ? (
                 <div className="rounded-2xl bg-white p-2"><BeforeAfter c={featured.compare} /></div>

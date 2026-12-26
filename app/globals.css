@@ -256,6 +256,7 @@ main figure.rounded-xl {
     box-shadow: 0 22px 44px -26px rgba(43,36,35,0.42);
     border-color: rgba(43,36,35,0.22);
   }
+  html main figure.rounded-xl.border-t-rust:hover { border-top-color: var(--color-rust); }
   /* images inside cards zoom gently */
   main :is(.rounded-xl, .rounded-2xl) img { transition: transform .6s cubic-bezier(0.22,1,0.36,1); }
   main :is(.rounded-xl, .rounded-2xl):hover > div > img,
@@ -273,3 +274,17 @@ main figure.rounded-xl {
   footer a { transition: color .2s ease; }
   footer a:hover { color: var(--color-rust); }
 }
+
+/* reviews: slow endless row, pauses while hovered or focused */
+@keyframes review-marquee { to { transform: translateX(calc(-50% - 8px)); } }
+.review-track { animation: review-marquee 90s linear infinite; }
+.review-marquee:hover .review-track, .review-marquee:focus-within .review-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .review-track { animation: none; }
+  .review-marquee { overflow-x: auto; }
+}
+
+/* before/after bars grow in when the card reveals */
+html.js [data-r] .ba-bar { transform: scaleX(0); }
+.ba-bar { transform-origin: left center; transition: transform 1.2s cubic-bezier(0.22,1,0.36,1); }
+html.js [data-r].is-in .ba-bar { transform: scaleX(1); }
