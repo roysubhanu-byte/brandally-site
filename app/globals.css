@@ -278,3 +278,11 @@ main figure.rounded-xl {
 html.js [data-r] .ba-bar { transform: scaleX(0); }
 .ba-bar { transform-origin: left center; transition: transform 1.2s cubic-bezier(0.22,1,0.36,1); }
 html.js [data-r].is-in .ba-bar { transform: scaleX(1); }
+
+/* brand logos: two rows sliding in opposite directions, never paused on phones */
+@keyframes logo-marquee { to { transform: translateX(-50%); } }
+.logo-track { animation: logo-marquee 55s linear infinite; will-change: transform; }
+.logo-track-rev { animation-direction: reverse; animation-duration: 65s; }
+@media (max-width: 640px) { .logo-track { animation-duration: 40s; } .logo-track-rev { animation-duration: 48s; } }
+@media (hover: hover) and (pointer: fine) { .logo-marquee:hover .logo-track { animation-play-state: paused; } }
+@media (prefers-reduced-motion: reduce) { .logo-track { animation: none; } .logo-marquee { overflow-x: auto; } }
