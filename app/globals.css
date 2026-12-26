@@ -208,23 +208,32 @@ h1, h2, h3, h4, .font-display {
   .edge-blur { width: 1.25rem; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
-/* Gentle reveal as sections scroll in (only when JS has run). */
-html.js [data-reveal] {
+/* Entrance motion (see RevealRoot): blur + fade-up, staggered per section. */
+html.js [data-r] {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(28px);
+  filter: blur(8px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--r-delay, 0ms);
+  will-change: opacity, transform, filter;
 }
-html.js [data-reveal].is-in {
+html.js [data-r].is-in {
   opacity: 1;
   transform: none;
+  filter: none;
 }
+/* media blocks settle in with a slight scale instead */
+html.js [data-r]:has(> video, > img, video, iframe) { transform: translateY(28px) scale(0.97); }
+html.js [data-r]:has(> video, > img, video, iframe).is-in { transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  html.js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  html.js [data-r] { opacity: 1; transform: none; filter: none; transition: none; }
 }
 
-@keyframes float-y { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
-.animate-float { animation: float-y 4s ease-in-out infinite; }
-@keyframes draw-line { from { stroke-dashoffset: 600 } to { stroke-dashoffset: 0 } }
-.animate-draw { stroke-dasharray: 600; animation: draw-line 2.4s ease-out forwards; }
-@keyframes pulse-ring { 0% { transform: scale(.8); opacity: .6 } 100% { transform: scale(1.8); opacity: 0 } }
-.animate-pulse-ring { animation: pulse-ring 2.2s ease-out infinite; }
+/* soft dot pattern behind the founder section */
+.bg-dots {
+  background-image: radial-gradient(rgba(43, 36, 35, 0.09) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}

@@ -1,3 +1,4 @@
+import { FOUNDERS } from "@/lib/v2";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Hero, BrandStrip, Section, Container, SectionHead, CaseCard, CTABand, Button, cx } from "@/components/v2/ui";
@@ -60,7 +61,6 @@ export default function Home() {
   return (
     <>
       <Hero
-        pill="Founder-led · Month-to-month · Google Ads, Meta Ads & LinkedIn Ads"
         title={<>Paid Media Agency for <em>Google, Meta</em> &amp; LinkedIn Ads</>}
         sub="BrandAlly is a paid media agency that runs Google Ads, Meta Ads and LinkedIn Ads for D2C brands, dog trainers, local service businesses and B2B companies across the USA. The founders plan and run your account, and every campaign is judged on profit and booked calls."
         secondary={{ href: "/case-studies", label: "See case studies" }}
@@ -87,31 +87,42 @@ export default function Home() {
         </Container>
       </Section>
 
-      <Section tone="white">
-        <Container className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="relative mx-auto w-full max-w-md">
-            <div className="absolute -inset-3 -rotate-2 rounded-3xl bg-gradient-to-br from-[#fde2e1] to-[#dfeaf6]" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/subhanu.jpg" alt="BrandAlly founder" loading="lazy" className="relative aspect-square w-full rounded-2xl object-cover shadow-[0_30px_60px_-30px_rgba(43,36,35,0.6)]" />
-            <div className="animate-float absolute -bottom-5 -right-3 rounded-xl bg-coal px-4 py-3 text-white shadow-xl">
-              <p className="text-[10px] uppercase tracking-wider text-white/60">Who runs your account</p>
-              <p className="font-display text-xl">Founder-led</p>
+      <section className="bg-dots relative bg-white py-16 sm:py-24">
+        <Container className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <div className="relative mx-auto w-full max-w-[420px]">
+            <div className="rounded-[22px] bg-white p-2.5 shadow-[0_40px_80px_-40px_rgba(43,36,35,0.55)] ring-1 ring-hair">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={FOUNDERS[0].photo} alt="BrandAlly founder" loading="lazy" className="aspect-[4/5] w-full rounded-2xl object-cover object-top" />
+            </div>
+            <div className="absolute -bottom-6 rounded-xl bg-white px-5 py-3.5 shadow-[0_18px_40px_-18px_rgba(43,36,35,0.45)] ring-1 ring-hair -left-1 sm:-left-8">
+              <p className="font-display text-xl leading-tight text-coal">Founder, BrandAlly</p>
+              <p className="mt-0.5 text-[12px] text-stone">Meta &amp; paid social · <a href={FOUNDERS[0].linkedin} target="_blank" rel="noopener noreferrer" className="text-rust hover:underline">LinkedIn</a></p>
             </div>
           </div>
           <div>
-            <SectionHead align="left" eyebrow="Founder-led" title="The person on your first call runs your ads" sub="No hand-off to a junior buyer after the pitch. Our founders plan the strategy, make the changes and report the numbers." />
-            <div className="-mt-4 grid grid-cols-3 gap-3">
-              <div className="rounded-xl border border-hair bg-paper p-4"><p className="font-display text-2xl text-rust">179 → 286</p><p className="mt-1 text-[11px] text-stone">Orders a day, baby brand</p></div>
-              <div className="rounded-xl border border-hair bg-paper p-4"><p className="font-display text-2xl text-rust">$65 → $25</p><p className="mt-1 text-[11px] text-stone">Cost per new customer</p></div>
-              <div className="rounded-xl border border-hair bg-paper p-4"><p className="font-display text-2xl text-rust">1.79X → 3.41X</p><p className="mt-1 text-[11px] text-stone">Meta ROAS, ski brand</p></div>
+            <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-coal"><span className="text-rust">/</span> Founder-led</p>
+            <h2 className="mt-3 text-[2.2rem] leading-[1.08] text-coal sm:text-5xl">The person on your first call runs your ads</h2>
+            <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-stone">No hand-off to a junior buyer after the pitch. Our founders plan the strategy, make the changes and report the numbers.</p>
+            <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-stone">{FOUNDERS[0].bio}</p>
+            <div className="mt-8 grid grid-cols-3 border-y border-hair">
+              {[
+                { v: "179 → 286", l: "Orders a day, baby brand" },
+                { v: "$65 → $25", l: "Cost per new customer" },
+                { v: "1.79X → 3.41X", l: "Meta ROAS, ski brand" },
+              ].map((x, i) => (
+                <div key={x.l} className={cx("py-5 pr-3", i > 0 && "border-l border-hair pl-4 sm:pl-6")}>
+                  <p className="font-display text-[1.3rem] leading-none text-rust sm:text-[1.75rem] lg:whitespace-nowrap">{x.v}</p>
+                  <p className="mt-2 text-[12px] leading-snug text-stone">{x.l}</p>
+                </div>
+              ))}
             </div>
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <Button href="/contact">Book a call with our founders</Button>
               <Link href="/about" className="text-sm text-coal underline">About BrandAlly</Link>
             </div>
           </div>
         </Container>
-      </Section>
+      </section>
 
       <Section>
         <Container>

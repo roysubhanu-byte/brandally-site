@@ -3,13 +3,50 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-// Adds a gentle fade-up to every [data-reveal] block as it scrolls in.
-// Content stays visible without JS (the hide rule only applies under html.js).
+// Premium entrance motion for every page, no per-page markup needed.
+// Each section's blocks (headings, paragraphs, buttons, cards, media) fade up with a
+// soft blur, one after another. The first section plays on load; the rest as they
+// scroll in. Content stays visible without JS (hide rules apply only under html.js)
+// and for visitors who prefer reduced motion.
+const SKIP = "nav, header, footer, script, style, [data-no-reveal]";
+
+function blocks(root: Element, out: HTMLElement[], depth = 0) {
+  for (const el of Array.from(root.children) as HTMLElement[]) {
+    if (el.matches(SKIP)) continue;
+    const isGrid = /(^|\s)(grid|flex)(\s|$)/.test(el.className?.toString?.() ?? "") && el.children.length > 1;
+    if (isGrid && depth < 4) {
+      // cards and columns stagger individually
+      for (const c of Array.from(el.children) as HTMLElement[]) {
+        if (c.querySelector(".grid") && depth < 3) blocks(c, out, depth + 1);
+        else out.push(c);
+      }
+    } else if ((el.children.length === 1 && depth < 3 && !el.matches("a, button, figure, video, img, svg")) || (depth <= 1 && el.children.length > 1) || (el.querySelector(".grid") && depth < 4)) {
+      // always open the section's container so its heading, text and buttons stagger
+      blocks(el, out, depth + 1);
+    } else {
+      out.push(el);
+    }
+  }
+}
+
 export default function RevealRoot() {
   const pathname = usePathname();
   useEffect(() => {
-    document.documentElement.classList.add("js");
-    const els = [...document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)")];
+    const html = document.documentElement;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    html.classList.add("js");
+    const sections = Array.from(document.querySelectorAll("main section"));
+    const groups: HTMLElement[][] = [];
+    sections.forEach((sec) => {
+      const list: HTMLElement[] = [];
+      blocks(sec, list);
+      const fresh = list.filter((el) => !el.closest("[data-r]") && !el.classList.contains("is-in"));
+      fresh.forEach((el, i) => {
+        el.setAttribute("data-r", "");
+        el.style.setProperty("--r-delay", `${Math.min(i, 8) * 90}ms`);
+      });
+      if (fresh.length) groups.push(fresh);
+    });
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -19,11 +56,11 @@ export default function RevealRoot() {
           }
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.08 }
     );
-    els.forEach((el) => io.observe(el));
-    // safety: never leave anything hidden
-    const t = setTimeout(() => els.forEach((el) => el.classList.add("is-in")), 4000);
+    groups.flat().forEach((el) => io.observe(el));
+    const all = groups.flat();
+    const t = setTimeout(() => all.forEach((el) => el.classList.add("is-in")), 6000);
     return () => {
       io.disconnect();
       clearTimeout(t);

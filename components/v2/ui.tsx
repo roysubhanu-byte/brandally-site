@@ -24,7 +24,7 @@ export function Section({
   const bg = tone === "white" ? "bg-white" : tone === "coal" ? "bg-coal text-white" : "bg-paper";
   return (
     <section id={id} className={cx(bg, "py-16 sm:py-24 scroll-mt-24", className)}>
-      <div data-reveal>{children}</div>
+      <div>{children}</div>
     </section>
   );
 }
