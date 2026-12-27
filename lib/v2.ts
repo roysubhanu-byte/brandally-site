@@ -41,7 +41,7 @@ export const FOUNDERS = [
     role: "Founder · Meta & paid social",
     initials: "S",
     tone: "from-[#dc4441] to-[#f29a6b]",
-    photo: "/images/founder-2026.jpg",
+    photo: "/images/founder-2026b.jpg",
     bio: "Runs Meta and paid social. 1,000+ ad accounts managed over 12 years in paid media.",
     linkedin: "https://www.linkedin.com/in/roy-subhanu/",
   },

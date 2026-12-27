@@ -19,7 +19,7 @@ export function FounderLed() {
           <div key={r.c} className="flex items-center justify-between rounded-lg bg-white px-3 py-2 shadow-[0_1px_2px_rgba(43,36,35,0.06)] ring-1 ring-hair">
             <span className="flex items-center gap-2.5 text-[12.5px] text-coal">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/founder-2026.jpg" alt="" className="h-6 w-6 rounded-full object-cover object-[center_32%]" />
+              <img src="/images/founder-2026b.jpg" alt="" className="h-6 w-6 rounded-full object-cover object-[center_32%]" />
               {r.c}
             </span>
             <span className="flex items-center gap-1.5 text-[11px] text-stone">
@@ -39,7 +39,7 @@ export function MeetFounders() {
       <div className="grid h-[128px] grid-cols-[1.5fr_1fr] gap-2">
         <div className="relative overflow-hidden rounded-lg">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/founder-2026.jpg" alt="BrandAlly founder on a kickoff call" className="h-full w-full object-cover object-[center_35%]" />
+          <img src="/images/founder-2026b.jpg" alt="BrandAlly founder on a kickoff call" className="h-full w-full object-cover object-[center_35%]" />
           <span className="absolute bottom-1.5 left-1.5 rounded bg-black/55 px-1.5 py-0.5 text-[10px] text-white">Founder</span>
         </div>
         <div className="relative grid place-items-center rounded-lg bg-coal">
