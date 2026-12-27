@@ -39,7 +39,7 @@ export default function AboutPage() {
               <div key={f.name} className="relative">
                 <div className="absolute -inset-3 rotate-2 rounded-3xl bg-gradient-to-br from-[#fde2e1] to-[#dfeaf6]" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={f.photo} alt="BrandAlly founder" className="relative aspect-square w-full rounded-2xl object-cover shadow-[0_30px_60px_-30px_rgba(43,36,35,0.6)]" />
+                <img src="/images/founder-about.jpg" alt="BrandAlly founder" className="relative aspect-square w-full rounded-2xl object-cover shadow-[0_30px_60px_-30px_rgba(43,36,35,0.6)]" />
                 <div className="animate-float absolute -bottom-4 -right-2 rounded-xl bg-white px-4 py-3 shadow-xl">
                   <p className="text-[10px] uppercase tracking-wider text-stone">Our founders</p>
                   <p className="font-display text-xl text-coal">Founder-led</p>
