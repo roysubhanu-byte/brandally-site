@@ -98,7 +98,7 @@ export default function Home() {
           <div className="relative mx-auto w-full max-w-[420px]">
             <div className="rounded-[22px] bg-white p-2.5 shadow-[0_40px_80px_-40px_rgba(43,36,35,0.55)] ring-1 ring-hair">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={FOUNDERS[0].photo} alt="BrandAlly founder" loading="lazy" className="aspect-[4/5] w-full rounded-2xl object-cover object-top" />
+              <img src={FOUNDERS[0].photo} alt="BrandAlly founder" loading="lazy" className="aspect-[4/5] w-full rounded-2xl object-cover object-[center_70%]" />
             </div>
             <div className="absolute -bottom-6 rounded-xl bg-white px-5 py-3.5 shadow-[0_18px_40px_-18px_rgba(43,36,35,0.45)] ring-1 ring-hair -left-1 sm:-left-8">
               <p className="font-display text-xl leading-tight text-coal">Founder, BrandAlly</p>
