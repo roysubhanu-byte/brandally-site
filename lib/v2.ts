@@ -1,13 +1,16 @@
 // v2 site data. Numbers come from client ad accounts and store dashboards
 // (see lib/constants.ts CASE_STUDIES and clients/brandally/case-study-src).
 
-export const NAV = [
+export type NavItem = { href?: string; label: string; children?: { href: string; label: string }[] };
+
+export const NAV: NavItem[] = [
   { href: "/d2c", label: "D2C" },
   { href: "/dog-training", label: "Dog Training" },
   { href: "/local", label: "Local" },
   { href: "/b2b", label: "B2B" },
   { href: "/services", label: "Services" },
   { href: "/case-studies", label: "Case Studies" },
+  { label: "Resources", children: [{ href: "/blog", label: "Blog" }] },
   { href: "/about", label: "About" },
 ];
 
