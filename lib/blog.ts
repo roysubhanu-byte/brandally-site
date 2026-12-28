@@ -108,7 +108,7 @@ export const POSTS: Post[] = [
         blocks: [
           {
             t: "p",
-            text: "Search ads alone only catch dog owners at the exact second they type a query into Google Search. To cover the rest of the local buying path, we run a **Performance Max (PMax) campaign** alongside Search.",
+            text: "Search ads alone only catch dog owners at the exact second they type a query into Google Search. To cover the rest of the local buying path, we run a [Performance Max (PMax) campaign](https://support.google.com/google-ads/answer/10724817) alongside Search.",
           },
           {
             t: "p",
@@ -185,7 +185,7 @@ export const POSTS: Post[] = [
               { title: "Start with form submissions", body: "so the account builds initial conversion signal quickly." },
               {
                 title: "Sync down-funnel CRM events",
-                body: "(such as Gingr bookings and scheduled consults) back into Google Ads so the algorithm sees which clicks turn into real appointments.",
+                body: "(such as Gingr bookings and scheduled consults) [back into Google Ads](https://support.google.com/google-ads/answer/2998031) so the algorithm sees which clicks turn into real appointments.",
               },
               {
                 title: "Switch your primary conversion to booked consults",
@@ -266,7 +266,7 @@ export const POSTS: Post[] = [
         blocks: [
           {
             t: "p",
-            text: "Most guides on [dog training Facebook ads](/dog-training) push Meta's native instant lead forms because the cost per lead looks cheap in Ads Manager. In real life, cheap native leads are usually expensive for your front desk.",
+            text: "Most guides on [dog training Facebook ads](/dog-training) push Meta's [native instant lead forms](https://www.facebook.com/business/help/761812391313386) because the cost per lead looks cheap in Ads Manager. In real life, cheap native leads are usually expensive for your front desk.",
           },
           {
             t: "p",
@@ -333,7 +333,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "At the same time, **sync booked consults back to Meta as conversion events**. When Meta sees which owners actually booked an evaluation rather than just clicking an ad, delivery shifts toward higher-intent **dog trainer leads** who show up ready to enroll.",
+            text: "At the same time, [sync booked consults back to Meta as conversion events](https://www.facebook.com/business/help/2041148702652965). When Meta sees which owners actually booked an evaluation rather than just clicking an ad, delivery shifts toward higher-intent **dog trainer leads** who show up ready to enroll.",
           },
         ],
       },
