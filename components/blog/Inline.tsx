@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-// Renders the small inline markup used in lib/blog.ts: **bold**, `code` and [anchor](/href).
+// Renders the small inline markup used in lib/blog.ts: **bold**, `code`, [anchor](/href)
+// and external [anchor](https://...). External links open in a new tab with rel noopener noreferrer.
 const TOKEN = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
 
 export const linkClass = "font-bold text-rust underline decoration-rust/40 underline-offset-[3px] transition hover:decoration-rust";
@@ -20,7 +21,17 @@ export function Inline({ text }: { text: string }) {
           );
         const m = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
         if (m) {
-          const href = m[2].replace(/^https:\/\/brandally\.net/, "");
+          const raw = m[2];
+          const isExternal = /^https?:\/\//.test(raw) && !/^https:\/\/(www\.)?brandally\.net(\/|$)/.test(raw);
+          if (isExternal) {
+            // Official third-party sources open in a new tab.
+            return (
+              <a key={i} href={raw} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                {m[1]}
+              </a>
+            );
+          }
+          const href = raw.replace(/^https:\/\/(www\.)?brandally\.net/, "") || "/";
           return (
             <Link key={i} href={href} className={linkClass}>
               {m[1]}
