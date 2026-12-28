@@ -27,17 +27,17 @@ const WHY = [
 ];
 
 const COMPARE = [
-  { k: "Who runs your account", a: "Junior account managers", b: "Our founders pitch and run accounts directly" },
-  { k: "Contracts", a: "6 to 12 month retainers", b: "Month-to-month, no lock-in contracts" },
-  { k: "Creative and landing pages", a: "Media buying only, creative outsourced", b: "In-house ad creative and landing pages included" },
-  { k: "How you reach the team", a: "Weekly tickets and email delays", b: "Direct Slack or WhatsApp access to our founders" },
-  { k: "What gets reported", a: "Clicks and impressions", b: "Profit per order and booked calls" },
+  { k: "Account ownership", a: "Handed off to junior media buyers", b: "Run directly by our founders" },
+  { k: "Contracts", a: "Locked into 6 to 12 month deals", b: "Month-to-month, cancel anytime" },
+  { k: "Creative and landing pages", a: "Media buying only, assets outsourced", b: "Ad creative and pages built in-house" },
+  { k: "Team access", a: "Slow email threads and account reps", b: "Direct Slack or WhatsApp with founders" },
+  { k: "Metrics that matter", a: "Impressions, clicks, and vanity ROAS", b: "Booked calls and real profit" },
 ];
 
 const STEPS = [
-  { n: "01", t: "Book a free audit", d: "We go through your ad accounts, tracking and landing pages and show where money leaks.", V: AuditVisual },
-  { n: "02", t: "Onboarding in one day", d: "Access, tools and targets sorted on day one. Week 1 fixes tracking, week 2 the rebuilt campaigns go live.", V: OnboardVisual },
-  { n: "03", t: "Weekly numbers and scaling", d: "Every week: cost per new customer or booked call, what we changed, what we test next.", V: ReportVisual },
+  { n: "01", t: "Audit and 4-week plan", d: "We audit your accounts, walk you through what to fix, and map out weekly action items for your first 4 weeks.", V: AuditVisual },
+  { n: "02", t: "A full team from day one", d: "Media buyers, designers, landing page builders, and tracking specialists start on your account together.", V: OnboardVisual },
+  { n: "03", t: "Daily, weekly, and monthly rhythm", d: "We watch performance daily, ship weekly action items, and review profit and next steps with you every month.", V: ReportVisual },
 ];
 
 const FAQ = [
@@ -155,12 +155,12 @@ export default function Home() {
 
       <Section tone="white">
         <Container>
-          <SectionHead eyebrow="Compare" title="Typical agency vs BrandAlly" sub="Same ad platforms. A different team running them." />
+          <SectionHead eyebrow="Compare" title="The usual agency model vs. BrandAlly" sub="Same ad platforms. A different team running them." />
           <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
             <div className="rounded-2xl border border-hair bg-white">
               <div className="flex items-center justify-between border-b border-hair px-6 py-5">
-                <p className="font-display text-2xl text-coal">Typical agency</p>
-                <span className="rounded-full bg-paper-2 px-3 py-1 text-[10px] uppercase tracking-wider text-stone">Common setup</span>
+                <p className="font-display text-2xl text-coal">The standard retainer agency</p>
+                <span className="rounded-full bg-paper-2 px-3 py-1 text-[10px] uppercase tracking-wider text-stone">Old model</span>
               </div>
               {COMPARE.map((c) => (
                 <div key={c.k} className="border-b border-hair px-6 py-4 last:border-0">
@@ -172,7 +172,7 @@ export default function Home() {
             <div className="rounded-2xl bg-coal text-white">
               <div className="flex items-center justify-between border-b border-white/10 px-6 py-5">
                 <p className="font-display text-2xl">BrandAlly</p>
-                <span className="rounded-full bg-rust px-3 py-1 text-[10px] font-bold uppercase tracking-wider">Founder-led</span>
+                <span className="rounded-full bg-rust px-3 py-1 text-[10px] font-bold uppercase tracking-wider">Our model</span>
               </div>
               {COMPARE.map((c) => (
                 <div key={c.k} className="border-b border-white/10 px-6 py-4 last:border-0">
@@ -194,14 +194,14 @@ export default function Home() {
 
       <Section>
         <Container>
-          <SectionHead eyebrow="Process" title="How a BrandAlly engagement runs" sub="Three steps from your first call to weekly scaling." />
+          <SectionHead eyebrow="Process" title="How a BrandAlly engagement runs" sub="From audit and kickoff to a full team working on your account every week." />
           <div className="grid gap-4 rounded-2xl bg-white p-3 md:grid-cols-3">
             {STEPS.map((s) => (
               <div key={s.n} className="rounded-xl border border-hair bg-white p-3 pb-6">
                 <s.V />
-                <p className="mt-5 px-3 text-[10px] uppercase tracking-wider text-rust">Step {s.n.slice(1)}</p>
-                <h3 className="mt-1 px-3 text-2xl text-coal">{s.t}</h3>
-                <p className="mt-2 px-3 text-[13px] text-stone">{s.d}</p>
+                <p className="mt-5 px-1 text-[10px] uppercase tracking-wider text-rust">Step {s.n.slice(1)}</p>
+                <h3 className="mt-1 px-1 text-2xl text-coal">{s.t}</h3>
+                <p className="mt-2 px-1 text-[13px] text-stone">{s.d}</p>
               </div>
             ))}
           </div>

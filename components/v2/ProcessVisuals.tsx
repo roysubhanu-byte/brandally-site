@@ -1,117 +1,200 @@
 // Illustrated mini-UIs for the 3 process steps (our own content, not client data).
+// Engagement flow v4 (29 Dec 2026): 4-week sprint Gantt, day-one team tree, cadence columns.
 
-function GoogleMark() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" aria-hidden>
-      <path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 0 1-2.1 3.2v2.6h3.4c2-1.8 3.1-4.5 3.1-7.6z" />
-      <path fill="#34A853" d="M12 22c2.8 0 5.2-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.7v2.7A10 10 0 0 0 12 22z" />
-      <path fill="#FBBC05" d="M6.2 13.6a6 6 0 0 1 0-3.8V7.1H2.7a10 10 0 0 0 0 8.9l3.5-2.4z" />
-      <path fill="#EA4335" d="M12 6c1.5 0 2.9.5 4 1.5l3-3A10 10 0 0 0 2.7 7.1l3.5 2.7C7 7.8 9.3 6 12 6z" />
-    </svg>
-  );
-}
-function MetaMark() {
-  return (
-    <svg viewBox="0 0 36 18" className="h-3 w-6" aria-hidden>
-      <path fill="none" stroke="#0866FF" strokeWidth="3.2" strokeLinecap="round" d="M3 13c2-8 6-10 9-6s6 9 9 9 5-4 3-9-7-4-11 2-6 8-9 6-3-6-1-8" />
-    </svg>
-  );
-}
+const frame = "relative flex h-[190px] items-center justify-center rounded-lg p-3";
+const card =
+  "flex h-full w-full flex-col rounded-lg border border-hair bg-white px-2 pb-2.5 pt-2.5 shadow-[0_10px_25px_-15px_rgba(43,36,35,0.5)] lg:w-[92%] lg:px-3";
+const head = "flex shrink-0 items-center justify-between border-b border-hair pb-1.5";
+const headLabel = "text-[8.5px] font-bold uppercase tracking-[0.14em] text-stone";
+const headPill = "rounded-full bg-paper-2 px-1.5 py-px text-[8px] font-bold text-coal";
 
+// Card 1: 4-week stepped sprint timeline (Gantt).
 export function AuditVisual() {
   const rows = [
-    { t: "Conversion tracking gaps", s: "High", c: "bg-[#fde2e1] text-rust" },
-    { t: "Spend on zero-sale ad sets", s: "High", c: "bg-[#fde2e1] text-rust" },
-    { t: "Paying for your own brand name", s: "Med", c: "bg-[#fff1d6] text-[#b26b00]" },
-    { t: "Ad says one thing, page another", s: "Med", c: "bg-[#fff1d6] text-[#b26b00]" },
-  ];
+    { label: "Tracking & setup", start: 1, span: 2, tone: "coal" },
+    { label: "Creative & pages", start: 2, span: 2, tone: "light" },
+    { label: "Campaigns live", start: 3, span: 2, tone: "light" },
+    { label: "Data & lift", start: 4, span: 1, tone: "rust" },
+  ] as const;
+  const barTone = {
+    coal: "bg-coal text-white",
+    light: "border border-hair bg-paper text-coal",
+    rust: "bg-rust text-white",
+  };
   return (
-    <div className="relative h-[190px] rounded-lg bg-[radial-gradient(circle_at_30%_20%,#fff_0%,#f3efeb_70%)] p-4">
-      <div className="relative mx-auto w-[88%] rounded-lg border border-hair bg-white p-3 shadow-[0_10px_25px_-15px_rgba(43,36,35,0.5)]">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-bold text-coal">Account audit</p>
-            <p className="text-[9px] text-stone">Google Ads · Meta Ads</p>
-          </div>
-          <div className="flex items-center gap-1"><GoogleMark /><MetaMark /></div>
+    <div className={`${frame} bg-[radial-gradient(circle_at_30%_20%,#fff_0%,#f3efeb_70%)]`}>
+      <div className={card}>
+        <div className={head}>
+          <p className={headLabel}>First 4 weeks</p>
+          <span className={headPill}>Action plan</span>
         </div>
-        <ul className="mt-2 space-y-1">
-          {rows.map((r) => (
-            <li key={r.t} className="flex items-center justify-between rounded bg-paper px-2 py-1 text-[9.5px] text-coal">
-              <span><span className="mr-1 text-rust">×</span>{r.t}</span>
-              <span className={`rounded px-1.5 py-px text-[8px] font-bold ${r.c}`}>{r.s}</span>
-            </li>
-          ))}
-        </ul>
-        <span className="absolute -top-3 right-3 rounded-full bg-rust px-2.5 py-1 text-[9px] font-bold text-white shadow">Free audit</span>
+        <div className="relative mt-1.5 flex flex-1 flex-col">
+          {/* dashed week dividers behind everything */}
+          <div className="pointer-events-none absolute inset-0 grid grid-cols-4" aria-hidden>
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className={i < 3 ? "border-r border-dashed border-hair" : ""} />
+            ))}
+          </div>
+          <div className="relative grid shrink-0 grid-cols-4 pb-1">
+            {["W1", "W2", "W3", "W4"].map((w) => (
+              <span key={w} className="text-center text-[8px] font-bold tabular-nums tracking-[0.08em] text-stone">
+                {w}
+              </span>
+            ))}
+          </div>
+          <div className="relative flex flex-1 flex-col justify-between gap-[4px]">
+            {rows.map((r) => (
+              <div key={r.label} className="grid flex-1 grid-cols-4">
+                <div
+                  className={`mx-[2px] flex items-center gap-1 rounded-[5px] px-1 text-[7.5px] font-medium leading-none lg:gap-1.5 lg:px-1.5 lg:text-[9px] ${barTone[r.tone]}`}
+                  style={{ gridColumn: `${r.start} / span ${r.span}` }}
+                >
+                  {r.tone === "coal" && <span className="h-[5px] w-[5px] shrink-0 rounded-full bg-rust" aria-hidden />}
+                  <span className="whitespace-nowrap">{r.label}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-      <span className="animate-float absolute bottom-3 right-2 flex items-center gap-1.5 rounded-md bg-coal px-2.5 py-1.5 text-[9.5px] text-white shadow-lg">
-        <span className="h-1.5 w-1.5 rounded-full bg-rust" /> 7 leaks found
-      </span>
     </div>
   );
 }
 
+// Card 2: branching tree, one account splitting into 4 specialists.
 export function OnboardVisual() {
-  const tools = [
-    { n: "Slack", c: "#4A154B" },
-    { n: "Drive", c: "#1FA463" },
-    { n: "Shopify", c: "#5E8E3E" },
-    { n: "HubSpot", c: "#FF7A59" },
+  const team = [
+    { t: "Media buyer", s: "Ads & bids", accent: "bg-rust" },
+    { t: "Designer", s: "Creative", accent: "bg-coal" },
+    { t: "Page dev", s: "Pages", accent: "bg-coal" },
+    { t: "Tracking", s: "CRM & data", accent: "bg-rust" },
   ];
-  const team = ["BrandAlly"];
   return (
-    <div className="relative h-[190px] rounded-lg bg-[radial-gradient(circle_at_50%_80%,#fde9e8_0%,#f6f3f0_65%)] p-3">
-      <div className="flex justify-center gap-1.5">
-        {tools.map((t) => (
-          <span key={t.n} className="flex items-center gap-1 rounded-full border border-hair bg-white px-2 py-0.5 text-[9px] text-coal">
-            <span className="h-1.5 w-1.5 rounded-full" style={{ background: t.c }} /> {t.n}
-          </span>
-        ))}
+    <div className={`${frame} bg-[radial-gradient(circle_at_50%_80%,#fde9e8_0%,#f6f3f0_65%)]`}>
+      <div className={card}>
+        <div className={head}>
+          <p className={headLabel}>Day one team</p>
+          <span className={headPill}>In-house</span>
+        </div>
+        <div className="flex flex-1 flex-col items-center pt-2">
+          <div className="relative z-10 inline-flex items-center gap-1.5 rounded-full bg-coal px-3 py-[5px] text-[10px] font-medium leading-none text-white shadow-[0_6px_14px_-8px_rgba(43,36,35,0.7)]">
+            <span className="relative flex h-[6px] w-[6px]">
+              <span className="absolute inset-0 rounded-full bg-rust" />
+            </span>
+            Your account
+          </div>
+          <div className="relative -mt-px h-[30px] w-full" aria-hidden>
+            <svg className="block h-full w-full" viewBox="0 0 100 30" preserveAspectRatio="none">
+              <path d="M50 0 V11" fill="none" stroke="#b9b1ab" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+              <path d="M12.5 30 V11 H87.5 V30" fill="none" stroke="#b9b1ab" strokeWidth="1.2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+              <path d="M37.5 11 V30 M62.5 11 V30" fill="none" stroke="#b9b1ab" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <span className="absolute left-1/2 top-[11px] h-[6px] w-[6px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-rust ring-2 ring-white" />
+          </div>
+          <div className="grid w-full flex-1 grid-cols-4">
+            {team.map((m) => (
+              <div key={m.t} className="px-[2.5px]">
+                <div className="flex h-full flex-col items-center rounded-md border border-hair bg-paper text-center">
+                  <span className={`h-[3px] w-full shrink-0 ${m.accent}`} aria-hidden />
+                  <div className="flex flex-1 flex-col items-center justify-center px-0 py-1">
+                    <p className="text-[8px] font-semibold leading-tight text-coal lg:text-[9.5px]">{m.t}</p>
+                    <p className="mt-[3px] text-[7.5px] leading-tight text-stone lg:text-[8.5px]">{m.s}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-      <svg viewBox="0 0 300 50" className="mx-auto mt-0.5 h-9 w-full" aria-hidden>
-        {[45, 115, 185, 255].map((x) => (
-          <path key={x} d={`M${x} 0 C ${x} 28, 150 20, 150 46`} fill="none" stroke="#e8b4b2" strokeWidth="1.2" />
-        ))}
-      </svg>
-      <div className="mx-auto -mt-1 w-fit rounded-full bg-rust px-3 py-1 text-[9px] font-bold text-white shadow">Day 1: access + kickoff</div>
-      <div className="mx-auto mt-2 w-[86%] rounded-md border border-hair bg-white px-2.5 py-1.5 text-[9.5px] text-stone">
-        <span className="mr-1 text-rust">✓</span>Targets agreed: cost per new customer, booked calls
-      </div>
-      <div className="mt-2 flex items-center justify-center gap-3">
-        {team.map((p) => (
-          <span key={p} className="flex items-center gap-1 text-[9.5px] text-coal">
-            <span className="grid h-5 w-5 place-items-center rounded-full bg-coal text-[8px] text-white">{p[0]}</span>
-            {p}
-          </span>
-        ))}
-      </div>
-      <span className="absolute bottom-2 left-1/2 h-8 w-8 -translate-x-1/2">
-        <span className="animate-pulse-ring absolute inset-0 rounded-full bg-rust/40" />
-      </span>
     </div>
   );
 }
 
+// Card 3: daily, weekly, monthly cadence as 3 side-by-side columns.
 export function ReportVisual() {
   return (
-    <div className="relative h-[190px] overflow-hidden rounded-lg bg-[linear-gradient(180deg,#fff_0%,#f5f2ef_100%)] p-3">
-      <svg viewBox="0 0 300 150" className="h-full w-full" aria-hidden>
-        {[30, 60, 90, 120].map((y) => (
-          <line key={y} x1="0" x2="300" y1={y} y2={y} stroke="#e6e2de" strokeDasharray="4 4" />
-        ))}
-        <path className="animate-draw" d="M0 118 C 30 110, 45 95, 70 100 S 110 70, 135 78 S 175 50, 200 60 S 250 30, 300 14" fill="none" stroke="#dc4441" strokeWidth="2.5" />
-        <path className="animate-draw" d="M0 132 C 30 130, 50 124, 80 126 S 120 104, 150 110 S 200 86, 230 90 S 270 70, 300 62" fill="none" stroke="#3b82c4" strokeWidth="2.5" style={{ animationDelay: ".4s" }} />
-        <line x1="200" x2="200" y1="20" y2="140" stroke="#2b2423" strokeOpacity=".25" />
-        <circle cx="200" cy="60" r="4" fill="#dc4441" />
-        <circle cx="200" cy="90" r="4" fill="#3b82c4" />
-      </svg>
-      <div className="animate-float absolute left-[44%] top-3 rounded-md bg-coal px-2.5 py-1.5 text-[9px] text-white shadow-lg">
-        <p className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-rust" />Cost per new customer <b>$25</b></p>
-        <p className="mt-0.5 flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-[#3b82c4]" />New customers <b>810</b></p>
-      </div>
-      <div className="absolute bottom-1.5 left-3 right-3 flex justify-between text-[8px] text-stone">
-        <span>Wk 1</span><span>Wk 3</span><span>Wk 5</span><span>Wk 7</span><span>Wk 9</span>
+    <div className={`${frame} overflow-hidden bg-[linear-gradient(180deg,#fff_0%,#f5f2ef_100%)]`}>
+      <div className={card}>
+        <div className={head}>
+          <p className={headLabel}>Operating rhythm</p>
+          <span className={headPill}>Ongoing</span>
+        </div>
+        <div className="mt-2 grid flex-1 grid-cols-3 gap-1.5">
+          {/* Daily */}
+          <div className="flex flex-col rounded-md bg-coal px-1.5 pb-2 pt-1.5 lg:px-2 text-white">
+            <span className="self-start rounded-full bg-rust px-1 py-[2px] text-[6.5px] font-bold leading-none tracking-[0.08em] lg:px-1.5 lg:text-[7.5px] lg:tracking-[0.1em]">
+              DAILY
+            </span>
+            <div className="flex flex-1 items-center" aria-hidden>
+              <div className="flex w-full items-end justify-between px-0.5">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <span key={i} className="flex flex-col items-center gap-[3px]">
+                    <span className={`h-[6px] w-[6px] rounded-full ${i === 4 ? "bg-rust" : "bg-white/80"}`} />
+                    <span className="text-[6.5px] leading-none text-white/55">{["M", "T", "W", "T", "F"][i]}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="text-[8.5px] font-semibold leading-tight lg:text-[9.5px]">Spend &amp; bids</p>
+              <p className="mt-[2px] text-[8.5px] leading-tight text-white/65">Lead quality</p>
+            </div>
+          </div>
+          {/* Weekly */}
+          <div className="flex flex-col rounded-md border border-hair bg-white px-1.5 pb-2 pt-1.5 lg:px-2">
+            <span className="self-start rounded-full bg-paper-2 px-1 py-[2px] text-[6.5px] font-bold leading-none tracking-[0.08em] lg:px-1.5 lg:text-[7.5px] lg:tracking-[0.1em] text-rust">
+              WEEKLY
+            </span>
+            <div className="flex flex-1 items-center" aria-hidden>
+              <div className="flex w-full flex-col gap-[3px]">
+                {[100, 78, 90, 62].map((w, i) => (
+                  <span key={i} className="flex items-center gap-1">
+                    <span
+                      className={`grid h-[7px] w-[7px] shrink-0 place-items-center rounded-[2px] ${
+                        i < 3 ? "bg-rust" : "border border-hair bg-paper"
+                      }`}
+                    >
+                      {i < 3 && (
+                        <svg viewBox="0 0 8 8" className="h-[5px] w-[5px]">
+                          <path
+                            d="M1.5 4.2 L3.3 6 L6.5 2.2"
+                            fill="none"
+                            stroke="#fff"
+                            strokeWidth="1.4"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      )}
+                    </span>
+                    <span className="h-[3px] rounded-full bg-paper-2" style={{ width: `${w}%` }} />
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="text-[8.5px] font-semibold leading-tight text-coal lg:text-[9.5px]">Action items</p>
+              <p className="mt-[2px] text-[8.5px] leading-tight text-stone">New tests</p>
+            </div>
+          </div>
+          {/* Monthly */}
+          <div className="flex flex-col rounded-md border border-hair bg-white px-1.5 pb-2 pt-1.5 lg:px-2">
+            <span className="self-start rounded-full bg-paper-2 px-1 py-[2px] text-[6.5px] font-bold leading-none tracking-[0.08em] lg:px-1.5 lg:text-[7.5px] lg:tracking-[0.1em] text-rust">
+              MONTHLY
+            </span>
+            <div className="flex flex-1 items-center" aria-hidden>
+              <svg viewBox="0 0 48 26" className="h-[26px] w-[48px]">
+                <rect x="1" y="16" width="11" height="10" rx="2" fill="#e6e2de" />
+                <rect x="18.5" y="9" width="11" height="17" rx="2" fill="#2b2423" />
+                <rect x="36" y="1" width="11" height="25" rx="2" fill="#dc4441" />
+              </svg>
+            </div>
+            <div>
+              <p className="text-[8.5px] font-semibold leading-tight text-coal lg:text-[9.5px]">Profit review</p>
+              <p className="mt-[2px] text-[8.5px] leading-tight text-stone">Scale plan</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
