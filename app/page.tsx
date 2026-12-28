@@ -35,9 +35,9 @@ const COMPARE = [
 ];
 
 const STEPS = [
-  { n: "01", t: "Book a free audit", d: "We go through your ad accounts, tracking and landing pages and show where money leaks.", V: AuditVisual },
-  { n: "02", t: "Onboarding in one day", d: "Access, tools and targets sorted on day one. Week 1 fixes tracking, week 2 the rebuilt campaigns go live.", V: OnboardVisual },
-  { n: "03", t: "Weekly numbers and scaling", d: "Every week: cost per new customer or booked call, what we changed, what we test next.", V: ReportVisual },
+  { n: "01", t: "Audit and 4-week plan", d: "We audit your accounts, walk you through what to fix, and map out weekly action items for your first 4 weeks.", V: AuditVisual },
+  { n: "02", t: "A full team from day one", d: "Media buyers, designers, landing page builders, and tracking specialists start on your account together.", V: OnboardVisual },
+  { n: "03", t: "Daily, weekly, and monthly rhythm", d: "We watch performance daily, ship weekly action items, and review profit and next steps with you every month.", V: ReportVisual },
 ];
 
 const FAQ = [
@@ -194,14 +194,14 @@ export default function Home() {
 
       <Section>
         <Container>
-          <SectionHead eyebrow="Process" title="How a BrandAlly engagement runs" sub="Three steps from your first call to weekly scaling." />
+          <SectionHead eyebrow="Process" title="How a BrandAlly engagement runs" sub="From audit and kickoff to a full team working on your account every week." />
           <div className="grid gap-4 rounded-2xl bg-white p-3 md:grid-cols-3">
             {STEPS.map((s) => (
               <div key={s.n} className="rounded-xl border border-hair bg-white p-3 pb-6">
                 <s.V />
-                <p className="mt-5 px-3 text-[10px] uppercase tracking-wider text-rust">Step {s.n.slice(1)}</p>
-                <h3 className="mt-1 px-3 text-2xl text-coal">{s.t}</h3>
-                <p className="mt-2 px-3 text-[13px] text-stone">{s.d}</p>
+                <p className="mt-5 px-1 text-[10px] uppercase tracking-wider text-rust">Step {s.n.slice(1)}</p>
+                <h3 className="mt-1 px-1 text-2xl text-coal">{s.t}</h3>
+                <p className="mt-2 px-1 text-[13px] text-stone">{s.d}</p>
               </div>
             ))}
           </div>
