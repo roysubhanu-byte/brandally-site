@@ -58,6 +58,9 @@ const ORGANIZATION_SCHEMA = {
       name: "BrandAlly",
       legalName: "BrandAlly LLC",
       url: "https://brandally.net",
+      foundingDate: "2022",
+      description:
+        "BrandAlly is a founder-led paid media agency that runs Google Ads, Meta Ads and LinkedIn Ads for D2C brands, local service businesses, B2B companies and dog trainers across the USA.",
       logo: {
         "@type": "ImageObject",
         url: "https://brandally.net/icon.png",

@@ -51,7 +51,8 @@ export default async function CaseStudiesPage({ searchParams }: { searchParams: 
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-stone">
             Real accounts, real numbers. BrandAlly case studies for D2C brands, dog trainers, local businesses and B2B companies, with the starting
-            problem, what we changed and the results from client dashboards.
+            problem, what we changed and the results from client dashboards. Learn more{" "}
+            <Link href="/about" className="text-coal underline underline-offset-2 hover:text-rust">About BrandAlly</Link>.
           </p>
           <div className="mt-8"><Button href="/contact">Book free audit</Button></div>
 
@@ -129,7 +130,7 @@ export default async function CaseStudiesPage({ searchParams }: { searchParams: 
         <Container>
           <SectionHead eyebrow="All case studies" title="More paid media case studies" sub="Each figure comes from the client's ad account or store dashboard. Click a row for the full report." />
           {list.length ? (
-            <PortfolioTable studies={list} />
+            <PortfolioTable studies={list} total={active.key === "all" && showFeatured ? list.length + 1 : undefined} />
           ) : (
             <p className="text-center text-stone">The featured case above is our current proof for this category.</p>
           )}

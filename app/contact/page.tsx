@@ -1,5 +1,6 @@
 import { JsonLd, breadcrumbSchema } from "@/components/v2/schema";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Section, Container, SectionHead, Eyebrow, RatingBadge, BrandStrip } from "@/components/v2/ui";
 import Faq from "@/components/v2/Faq";
 import AuditForm from "@/components/v2/AuditForm";
@@ -7,13 +8,13 @@ import AuditForm from "@/components/v2/AuditForm";
 export const metadata: Metadata = {
   title: "Book a Free Paid Media Audit",
   description:
-    "In 30 minutes, BrandAlly reviews your Google Ads, Meta Ads or LinkedIn Ads account and shows where spend is wasted and what to fix first. Free, no obligation.",
+    "Start with a 30-minute discovery call. BrandAlly researches your market, competitors and Google, Meta or LinkedIn Ads, then walks you through your audit.",
   alternates: { canonical: "/contact" },
 };
 
 const FAQ = [
   { q: "Is the audit really free?", a: "Yes. The paid media audit is free, with no obligation." },
-  { q: "What should I prepare before the call?", a: "Access to your ad accounts helps, but it isn't required to start the conversation." },
+  { q: "What should I prepare before the call?", a: "Just bring your goals, current ad channels and rough budget. If you want us to audit live campaigns after the call, we will send simple read-only access steps then." },
   { q: "Who will I speak with?", a: "One of our founders." },
 ];
 
@@ -28,15 +29,16 @@ export default function ContactPage() {
             <Eyebrow>Free audit</Eyebrow>
             <h1 className="mt-3 text-[2.6rem] leading-[1.05] sm:text-6xl text-coal">Book your free paid media audit</h1>
             <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-stone">
-              In 30 minutes, BrandAlly reviews your Google Ads, Meta Ads or LinkedIn Ads account and shows where spend is wasted and what to fix
-              first. The audit is free, with no obligation.
+              Start with a 30-minute discovery call so BrandAlly can learn your goals, current channels and budget. Then we research your market,
+              competitors, existing customers, messaging and Google Ads, Meta Ads or LinkedIn Ads accounts, and book a second call to present the
+              full audit. Free, with no obligation.
             </p>
-            <h2 className="mt-8 text-2xl text-coal">What happens in 30 minutes</h2>
+            <h2 className="mt-8 text-2xl text-coal">How the free audit works</h2>
             <div className="mt-4 space-y-4">
               {[
-                { t: "Account tear-down", d: "Campaign structure, targeting and search terms." },
-                { t: "Wasted spend audit", d: "Where budget goes without producing leads or sales." },
-                { t: "First fixes, in order", d: "What to change first, and what we'd test after that." },
+                { t: "30-minute discovery call", d: "We learn your business, target goals, where you run ads today and your budget." },
+                { t: "Deep research and account audit", d: "Behind the scenes, we review your market, competitors, existing customers, messaging and ad accounts." },
+                { t: "Audit walkthrough call", d: "We book a second call to present our findings, where spend is wasted and what to fix first." },
               ].map((i) => (
                 <div key={i.t}>
                   <p className="font-display text-xl text-coal"><span className="mr-2 text-stone">/</span>{i.t}</p>
@@ -56,6 +58,31 @@ export default function ContactPage() {
           </div>
         </Container>
       </section>
+
+      <Section tone="white">
+        <Container>
+          <div className="rounded-2xl border border-hair bg-paper p-6 sm:p-8">
+            <Eyebrow>Company and contact</Eyebrow>
+            <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-stone">
+              BrandAlly LLC is a founder-led paid media agency founded in 2022, serving D2C, local service, B2B and dog training businesses across
+              the USA. Prefer email? Write to{" "}
+              <a href="mailto:marketing@brandally.net" className="text-coal underline underline-offset-2 hover:text-rust">marketing@brandally.net</a>.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              {[
+                { href: "/about", label: "About BrandAlly" },
+                { href: "/services", label: "Paid Media Services" },
+                { href: "/case-studies", label: "Case Studies" },
+                { href: "/dog-training", label: "Dog Trainer Marketing" },
+              ].map((l) => (
+                <Link key={l.href} href={l.href} className="rounded-full border border-hair bg-white px-4 py-2 text-[13px] text-coal hover:border-coal hover:text-rust">
+                  {l.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </Section>
 
       <BrandStrip />
 

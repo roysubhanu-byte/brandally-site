@@ -132,7 +132,11 @@ export default function ServicesPage() {
             eyebrow="How we work"
             title="Month-to-month paid media management"
             boxed="BrandAlly works month-to-month with no lock-in contracts. Our founders run your account and you reach them directly on Slack or WhatsApp."
-          />
+          >
+            <p className="mt-4 text-sm leading-relaxed text-stone">
+              Learn more <Link href="/about" className="text-coal underline underline-offset-2 hover:text-rust">About BrandAlly</Link> and how our founders run every account.
+            </p>
+          </SplitIntro>
           <NumberedList
             items={[
               { t: "Week 1: Audit", d: "Review accounts, tracking, creative and landing pages." },
