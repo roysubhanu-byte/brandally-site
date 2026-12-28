@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description:
     "How to cancel BrandAlly marketing services or software product subscriptions, and what happens after cancellation.",
   alternates: { canonical: "/cancellation-policy" },
+  robots: { index: false, follow: false },
 };
 
 export default function CancellationPolicyPage() {

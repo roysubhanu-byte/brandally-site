@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  const legal: MetadataRoute.Sitemap = ["terms", "privacy", "refund-policy", "cancellation-policy", "promotions-terms"].map((p) => ({
+  const legal: MetadataRoute.Sitemap = ["terms", "privacy"].map((p) => ({
     url: `${base}/${p}`,
     changeFrequency: "yearly",
     priority: 0.3,

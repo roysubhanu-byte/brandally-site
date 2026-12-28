@@ -14,12 +14,12 @@ export default function PrivacyPolicyPage() {
     <JsonLd data={breadcrumbSchema([{ name: "Privacy Policy", path: "/privacy" }])} />
     <div className="prose prose-gray bg-white text-brand-text rounded-2xl max-w-3xl mx-4 md:mx-auto my-16 p-8 md:p-12">
       <h1 className="text-3xl font-bold text-[#1a1a2e] mb-2">Privacy Policy</h1>
-      <p className="text-sm text-gray-500 mb-8">Effective Date: March 24, 2026 · Last Updated: March 24, 2026</p>
+      <p className="text-sm text-gray-500 mb-8">Effective Date: March 24, 2026 · Last Updated: December 28, 2026</p>
 
       <section className="mb-8">
         <h2 className="text-xl font-semibold text-[#1a1a2e] mb-3">1. Introduction</h2>
         <p className="text-gray-700">
-          BrandAlly LLC (&quot;BrandAlly,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) respects your privacy and is committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your information when you use our website (www.brandally.net) and our services.
+          BrandAlly LLC (&quot;BrandAlly,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) respects your privacy and is committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your information when you use our website (brandally.net) and our services.
         </p>
       </section>
 
@@ -48,7 +48,7 @@ export default function PrivacyPolicyPage() {
       <section className="mb-8">
         <h2 className="text-xl font-semibold text-[#1a1a2e] mb-3">3. How We Use Your Information</h2>
         <ul className="list-disc pl-6 space-y-2 text-gray-700">
-          <li>Deliver and improve our marketing services and software products</li>
+          <li>Deliver and improve our paid media and digital marketing services</li>
           <li>Process payments and send transaction confirmations</li>
           <li>Respond to your inquiries and provide customer support</li>
           <li>Send service-related communications</li>

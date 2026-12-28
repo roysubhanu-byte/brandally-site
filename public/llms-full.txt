@@ -174,5 +174,3 @@ All 13 case studies are listed at [Case studies](https://brandally.net/case-stud
 
 - [Terms and Conditions](https://brandally.net/terms)
 - [Privacy Policy](https://brandally.net/privacy)
-- [Refund Policy](https://brandally.net/refund-policy)
-- [Cancellation Policy](https://brandally.net/cancellation-policy)

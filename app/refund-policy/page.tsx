@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description:
     "BrandAlly LLC refund, dispute and chargeback policy for marketing services and software products.",
   alternates: { canonical: "/refund-policy" },
+  robots: { index: false, follow: false },
 };
 
 export default function RefundPolicyPage() {

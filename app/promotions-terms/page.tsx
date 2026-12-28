@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description:
     "Terms for BrandAlly promotions, marketing services promotions, software product promotions and referral programs.",
   alternates: { canonical: "/promotions-terms" },
+  robots: { index: false, follow: false },
 };
 
 export default function PromotionsTermsPage() {
