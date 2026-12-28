@@ -27,11 +27,11 @@ const WHY = [
 ];
 
 const COMPARE = [
-  { k: "Who runs your account", a: "Junior account managers", b: "Our founders pitch and run accounts directly" },
-  { k: "Contracts", a: "6 to 12 month retainers", b: "Month-to-month, no lock-in contracts" },
-  { k: "Creative and landing pages", a: "Media buying only, creative outsourced", b: "In-house ad creative and landing pages included" },
-  { k: "How you reach the team", a: "Weekly tickets and email delays", b: "Direct Slack or WhatsApp access to our founders" },
-  { k: "What gets reported", a: "Clicks and impressions", b: "Profit per order and booked calls" },
+  { k: "Account ownership", a: "Handed off to junior media buyers", b: "Run directly by our founders" },
+  { k: "Contracts", a: "Locked into 6 to 12 month deals", b: "Month-to-month, cancel anytime" },
+  { k: "Creative and landing pages", a: "Media buying only, assets outsourced", b: "Ad creative and pages built in-house" },
+  { k: "Team access", a: "Slow email threads and account reps", b: "Direct Slack or WhatsApp with founders" },
+  { k: "Metrics that matter", a: "Impressions, clicks, and vanity ROAS", b: "Booked calls and real profit" },
 ];
 
 const STEPS = [
@@ -155,12 +155,12 @@ export default function Home() {
 
       <Section tone="white">
         <Container>
-          <SectionHead eyebrow="Compare" title="Typical agency vs BrandAlly" sub="Same ad platforms. A different team running them." />
+          <SectionHead eyebrow="Compare" title="The usual agency model vs. BrandAlly" sub="Same ad platforms. A different team running them." />
           <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
             <div className="rounded-2xl border border-hair bg-white">
               <div className="flex items-center justify-between border-b border-hair px-6 py-5">
-                <p className="font-display text-2xl text-coal">Typical agency</p>
-                <span className="rounded-full bg-paper-2 px-3 py-1 text-[10px] uppercase tracking-wider text-stone">Common setup</span>
+                <p className="font-display text-2xl text-coal">The standard retainer agency</p>
+                <span className="rounded-full bg-paper-2 px-3 py-1 text-[10px] uppercase tracking-wider text-stone">Old model</span>
               </div>
               {COMPARE.map((c) => (
                 <div key={c.k} className="border-b border-hair px-6 py-4 last:border-0">
@@ -172,7 +172,7 @@ export default function Home() {
             <div className="rounded-2xl bg-coal text-white">
               <div className="flex items-center justify-between border-b border-white/10 px-6 py-5">
                 <p className="font-display text-2xl">BrandAlly</p>
-                <span className="rounded-full bg-rust px-3 py-1 text-[10px] font-bold uppercase tracking-wider">Founder-led</span>
+                <span className="rounded-full bg-rust px-3 py-1 text-[10px] font-bold uppercase tracking-wider">Our model</span>
               </div>
               {COMPARE.map((c) => (
                 <div key={c.k} className="border-b border-white/10 px-6 py-4 last:border-0">
