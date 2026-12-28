@@ -26,7 +26,7 @@ export default function AboutPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_SCHEMA) }} />
       <Hero
         pill="BrandAlly LLC · Sheridan, Wyoming"
-        title={<>Senior Paid Media Strategists Who <em>Actually Run</em> Your Accounts</>}
+        title="About BrandAlly: A Founder-Led Paid Media Agency"
         sub="BrandAlly is a founder-led paid media agency. Our founders plan and run Google Ads, Meta Ads and LinkedIn Ads for D2C brands, dog trainers, local service businesses and B2B companies across the USA."
       />
 

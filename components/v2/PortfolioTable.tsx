@@ -8,13 +8,14 @@ function split(tagline: string) {
   return { sector: parts.slice(0, -1).join(" · "), channels: parts[parts.length - 1] };
 }
 
-export default function PortfolioTable({ studies }: { studies: Study[] }) {
+// total lets the hub count the featured case study shown above the table (the "all" tab).
+export default function PortfolioTable({ studies, total }: { studies: Study[]; total?: number }) {
   return (
     <div>
       <div className="flex items-end justify-between border-b border-coal pb-3">
         <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-coal">Client results</p>
         <p className="text-[11px] uppercase tracking-[0.14em] text-stone">
-          {studies.length} {studies.length === 1 ? "brand" : "brands"} · one report each
+          {total ?? studies.length} {(total ?? studies.length) === 1 ? "brand" : "brands"} · one report each
         </p>
       </div>
 
