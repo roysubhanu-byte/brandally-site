@@ -14,11 +14,23 @@ const nextConfig: NextConfig = {
       "fitness-coaching",
       "construction-tech",
     ];
-    return pdfSlugs.map((slug) => ({
+    const pdfRedirects = pdfSlugs.map((slug) => ({
       source: `/case-studies/${slug}.pdf`,
       destination: `/case-studies/${slug}`,
       statusCode: 301 as const,
     }));
+    // Retired legal pages. The page files stay in app/ and are not deleted;
+    // they also carry noindex in case a redirect is ever removed.
+    const retiredLegalRedirects = [
+      "/refund-policy",
+      "/cancellation-policy",
+      "/promotions-terms",
+    ].map((source) => ({
+      source,
+      destination: "/terms",
+      statusCode: 301 as const,
+    }));
+    return [...pdfRedirects, ...retiredLegalRedirects];
   },
   async headers() {
     return [

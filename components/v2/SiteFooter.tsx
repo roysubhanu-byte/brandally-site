@@ -72,9 +72,6 @@ export default function SiteFooter() {
           <span>© {new Date().getFullYear()} BrandAlly LLC. All rights reserved.</span>
           <Link href="/privacy" className="hover:text-white">Privacy</Link>
           <Link href="/terms" className="hover:text-white">Terms</Link>
-          <Link href="/refund-policy" className="hover:text-white">Refunds</Link>
-          <Link href="/cancellation-policy" className="hover:text-white">Cancellation</Link>
-          <Link href="/promotions-terms" className="hover:text-white">Promotions Terms</Link>
         </div>
       </div>
     </footer>
