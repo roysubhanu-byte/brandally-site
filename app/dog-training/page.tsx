@@ -8,6 +8,7 @@ import Faq from "@/components/v2/Faq";
 import Carousel, { SlideImage, SlideVideo, type Slide } from "@/components/v2/Carousel";
 import { SearchAdMock, LandingMock } from "@/components/v2/Mocks";
 import ProofImage from "@/components/v2/ProofImage";
+import { POSTS, readTime } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Dog Trainer Marketing: Google & Facebook Ads",
@@ -153,6 +154,25 @@ export default function DogTrainingPage() {
             <span aria-hidden="true" className="text-stone">·</span>
             <Link href="/case-studies" className="text-rust hover:underline">All 13 case studies -&gt;</Link>
           </p>
+        </Container>
+      </Section>
+
+      <Section>
+        <Container>
+          <SectionHead eyebrow="Guides" title="Related dog training ad guides" sub="How we set up Google Ads and Facebook ads for dog trainers, written out step by step." />
+          <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
+            {POSTS.map((p) => (
+              <Link key={p.slug} href={`/blog/${p.slug}`} className="group flex flex-col overflow-hidden rounded-xl border border-hair bg-white transition hover:border-coal">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.image} alt={p.imageAlt} className="aspect-[16/9] w-full object-cover" style={{ objectPosition: p.imagePosition }} />
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="text-[11px] uppercase tracking-[0.14em] text-rust">{p.category} · {readTime(p)}</p>
+                  <h3 className="mt-2 text-2xl leading-snug text-coal group-hover:text-rust">{p.title}</h3>
+                  <span className="mt-4 text-[13px] font-bold uppercase tracking-wide text-rust">Read the guide -&gt;</span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </Container>
       </Section>
 

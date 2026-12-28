@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { CASE_STUDY_PAGES } from "@/lib/caseStudies";
+import { POSTS } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://brandally.net";
@@ -22,11 +23,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  const blog: MetadataRoute.Sitemap = [
+    { url: `${base}/blog`, changeFrequency: "weekly", priority: 0.8 },
+    ...POSTS.map((p) => ({
+      url: `${base}/blog/${p.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
+
   const legal: MetadataRoute.Sitemap = ["terms", "privacy"].map((p) => ({
     url: `${base}/${p}`,
     changeFrequency: "yearly",
     priority: 0.3,
   }));
 
-  return [...core, ...cases, ...legal];
+  return [...core, ...cases, ...blog, ...legal];
 }
