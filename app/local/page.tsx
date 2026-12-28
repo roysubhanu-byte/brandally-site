@@ -49,7 +49,7 @@ export default function LocalPage() {
         secondary={{ href: "/case-studies?type=local", label: "See local results" }}
       />
 
-      <BrandStrip label="Local and service businesses we run ads for" only={["Buck's Dog Training", "All Paws Retreat", "National Facility Contractors", "Modern Thyroid Clinic"]} />
+      <BrandStrip label="Local and service businesses our founders have worked with" only={["Buck's Dog Training", "All Paws Retreat", "National Facility Contractors", "Modern Thyroid Clinic"]} />
 
       <Section tone="white" className="overflow-hidden">
         <Container>

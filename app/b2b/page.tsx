@@ -53,7 +53,7 @@ export default function B2BPage() {
         secondary={{ href: "/case-studies?type=b2b", label: "See B2B results" }}
       />
 
-      <BrandStrip label="B2B and high-ticket companies we run ads for" only={["Pest Share", "Fathom", "Sway Medical", "The Rollout Crew", "National Facility Contractors", "Nurse Life Coach Academy", "OneDay", "SkilloVilla"]} />
+      <BrandStrip label="B2B and high-ticket companies our founders have worked with" only={["Pest Share", "Fathom", "Sway Medical", "The Rollout Crew", "National Facility Contractors", "Nurse Life Coach Academy", "OneDay", "SkilloVilla"]} />
 
       <Section tone="white" className="overflow-hidden">
         <Container>
