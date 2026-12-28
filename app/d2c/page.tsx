@@ -82,16 +82,16 @@ export default function D2CPage() {
             { kicker: "Munchkin · Meta + Shopify", big: "179 → 286 orders/day", small: "in one month" },
             { kicker: "Sports games brand · Meta", big: "$65 → $25", small: "per new customer, first 2 months", dark: true },
           ]}
-          note="Real ads from D2C brands we run."
+          note="Real ads from D2C brands our founders have worked with."
           tint="from-[#fff1d6] via-[#f6f3f0] to-[#fde2e1]"
         />
       </Hero>
 
-      <BrandStrip label="D2C and ecommerce brands we run ads for" only={["Munchkin", "Strat-O-Matic", "Powder Addicts", "Ancient Aura", "Heather's Heroes", "Makobi", "Lulu", "Goody's", "Frozen Fun", "The Kenko Life", "Rennoa", "Comforth", "IWAO", "Sitre"]} />
+      <BrandStrip label="D2C and ecommerce brands our founders have worked with" only={["Munchkin", "Strat-O-Matic", "Powder Addicts", "Ancient Aura", "Heather's Heroes", "Makobi", "Lulu", "Goody's", "Frozen Fun", "The Kenko Life", "Rennoa", "Comforth", "IWAO", "Sitre"]} />
 
       <Section tone="white" className="overflow-hidden">
         <Container>
-          <SectionHead eyebrow="Creative" title="Facebook ads for ecommerce: creatives built in-house" sub="Real ads from D2C accounts we run. Brand names and logos hidden. Each one has a job: make people curious, build trust, create desire, or close." />
+          <SectionHead eyebrow="Creative" title="Facebook ads for ecommerce: creatives built in-house" sub="Real ads from D2C accounts our founders have worked with. Brand names and logos hidden. Each one has a job: make people curious, build trust, create desire, or close." />
         </Container>
         <Carousel slides={slides} />
       </Section>

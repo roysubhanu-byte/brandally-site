@@ -83,15 +83,15 @@ export default function DogTrainingPage() {
           <div className="relative mt-6 flex justify-center gap-2 sm:hidden">
             <span className="rounded-full bg-white px-3 py-1.5 text-[11px] text-coal shadow">1,240 Google conversions · $11.09</span>
           </div>
-          <p className="relative mt-4 text-center text-[11px] text-stone">Real ads from dog businesses we run. Logos hidden.</p>
+          <p className="relative mt-4 text-center text-[11px] text-stone">Real ads from dog businesses our founders have worked with. Logos hidden.</p>
         </div>
       </Hero>
 
-      <BrandStrip label="Dog businesses we run ads for" only={["Buck's Dog Training", "All Paws Retreat", "Heather's Heroes"]} />
+      <BrandStrip label="Dog businesses our founders have worked with" only={["Buck's Dog Training", "All Paws Retreat", "Heather's Heroes"]} />
 
       <Section tone="white" className="overflow-hidden">
         <Container>
-          <SectionHead eyebrow="Creative & funnel" title="Dog training ad creatives and lead funnels that book consults" sub="Meta lead ads, video hooks and booking pages built for local dog owners. Real ads from dog businesses we run, logos hidden." />
+          <SectionHead eyebrow="Creative & funnel" title="Dog training ad creatives and lead funnels that book consults" sub="Meta lead ads, video hooks and booking pages built for local dog owners. Real ads from dog businesses our founders have worked with, logos hidden." />
         </Container>
         <Carousel slides={slides} />
       </Section>
