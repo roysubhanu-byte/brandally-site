@@ -439,6 +439,7 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
       note: "January to March had a lower CPL, $9.77, on 44% less spend and a different mix of campaigns. A separate campaign aimed at dog trainers ($1,136, 76 leads, September) is left out.",
     },
     proof: [
+      { src: "/images/case-studies/dog-board-train-ads.jpg", caption: "The real ads. Left: the August founder video, 504 leads at $11.28. Then the spring ads: founder video ($18.10), testimonials ($25.72), trainer video ($24.67)" },
       { src: "/images/case-studies/dog-board-train-1.jpg", caption: "Every ad that ran, Meta Ads, Apr 1 to Jun 30 2026" },
       { src: "/images/case-studies/dog-board-train-2.jpg", caption: "Cost per lead by month, Meta, Apr to Sep 2026" },
       { src: "/images/case-studies/dog-board-train-3.jpg", caption: "Quarter before vs quarter after, Meta pet owner campaigns" },

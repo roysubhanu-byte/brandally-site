@@ -191,8 +191,8 @@ export const STUDIES: Study[] = [
     accent: "$21 → $15",
     accentLabel: "Cost per lead",
     href: page("dog-board-train"),
-    img: "/images/case-studies/dog-board-train-3.jpg",
-    imgLabel: "Ad account data",
+    img: "/images/case-studies/dog-board-train-ads-card.jpg",
+    imgLabel: "Real ads",
     compare: {
       source: "Meta Ads, pet owner campaigns",
       rows: [
