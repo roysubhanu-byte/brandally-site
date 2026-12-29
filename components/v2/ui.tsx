@@ -264,7 +264,7 @@ export function ProofPanel({ s, className }: { s: Study; className?: string }) {
           <img src={s.logo} alt={s.brand} style={{ height: Math.round(Math.max(16, Math.min(28, Math.sqrt(900 / (s.logoAr ?? 4))))) }} className="w-auto max-w-[110px] object-contain brightness-0" />
         </span>
       )}
-      <span className="absolute right-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[9px] uppercase tracking-wider text-coal">Real dashboard</span>
+      <span className="absolute right-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[9px] uppercase tracking-wider text-coal">{s.imgLabel ?? "Real dashboard"}</span>
     </div>
   );
 }

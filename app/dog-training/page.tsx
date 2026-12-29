@@ -143,9 +143,9 @@ export default function DogTrainingPage() {
 
       <Section>
         <Container>
-          <SectionHead eyebrow="Case studies" title="Dog training case studies" sub="A local training and daycare facility, and a dog training brand selling online. Real dashboards, not screenshots of slides." />
-          <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
-            {["dog-local", "dog-products"].map((x) => <CaseCard key={x} s={study(x)} />)}
+          <SectionHead eyebrow="Case studies" title="Dog training case studies" sub="A board and train facility, a local training and daycare facility, and a dog training brand selling online. Numbers from the ad accounts and stores." />
+          <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-3">
+            {["dog-board-train", "dog-local", "dog-products"].map((x) => <CaseCard key={x} s={study(x)} />)}
           </div>
           <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] justify-center">
             <Link href="/local" className="text-rust hover:underline">Local service paid media -&gt;</Link>

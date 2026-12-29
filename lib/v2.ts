@@ -63,6 +63,7 @@ export type Study = {
   accentLabel: string;
   href: string;
   img: string; // real dashboard screenshot
+  imgLabel?: string; // badge text when img is not a raw dashboard
   brand?: string; // real client name (approved)
   logo?: string;
   logoAr?: number;
@@ -177,6 +178,28 @@ export const STUDIES: Study[] = [
         { label: "Meta training leads a month", before: "0", after: "20+", b: 0, a: 20, when: ["Nov 2025", "Feb to Jun 2026"] },
       ],
       note: "Google Ads: 1,240 conversions at $11.09 each, Sep 2025 to Jun 2026",
+    },
+  },
+  {
+    slug: "dog-board-train",
+    brand: "Buck's Dog Training",
+    segment: ["dog", "local"],
+    tagline: "Dog board & train · Meta Ads",
+    title: "CPL from $21 to $15, with 52% more spend",
+    client: "Dog training facility, Virginia",
+    blurb: "955 leads in a quarter, up from 429. A new founder video led the August ads and brought 504 leads at $11.28.",
+    accent: "$21 → $15",
+    accentLabel: "Cost per lead",
+    href: page("dog-board-train"),
+    img: "/images/case-studies/dog-board-train-3.jpg",
+    imgLabel: "Ad account data",
+    compare: {
+      source: "Meta Ads, pet owner campaigns",
+      rows: [
+        { label: "Leads", before: "429", after: "955", b: 429, a: 955, when: ["Apr to Jun", "Jul to Sep"] },
+        { label: "Leads a month", before: "143", after: "318", b: 143, a: 318, when: ["Apr to Jun", "Jul to Sep"] },
+        { label: "Cost per lead", before: "$21.44", after: "$14.62", b: 21.44, a: 14.62, when: ["Apr to Jun", "Jul to Sep"] },
+      ],
     },
   },
   {

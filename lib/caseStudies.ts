@@ -374,6 +374,77 @@ export const CASE_STUDY_PAGES: CaseStudy[] = [
     ],
   },
   {
+    slug: "dog-board-train",
+    relatedServices: [
+      { label: "Dog training marketing", href: "/dog-training" },
+      { label: "Local service paid media", href: "/local" },
+    ],
+    seoTitle: "Dog Board & Train Facility Case Study: CPL $21 to $15",
+    metaDescription:
+      "Dog board and train facility case study: Meta cost per lead from $21.44 to $14.62 with 52% more spend, and 955 leads in a quarter, up from 429.",
+    brand: "Buck's Dog Training",
+    label: "Local · Dog board & train · Meta · Apr to Sep 2026",
+    title: "CPL from $21 to $15, with 52% more spend",
+    lede:
+      "This Virginia facility raised its Meta budget in June and got pricier leads, not more of them. In August the team launched new ads, led by a new video of the founder and a dog. That quarter brought 955 leads, up from 429 the quarter before.",
+    stats: [
+      { v: "955", l: "Leads, Jul to Sep (was 429)" },
+      { v: "$14.62", l: "Cost per lead (was $21.44)" },
+      { v: "+52%", l: "Ad spend, quarter on quarter" },
+    ],
+    facts: [
+      { k: "Client", v: "Dog training facility, Virginia" },
+      { k: "Sector", v: "Local services" },
+      { k: "Period", v: "Apr to Sep 2026" },
+      { k: "Channels", v: "Meta Ads" },
+    ],
+    situation: {
+      title: "June: more spend, no more leads",
+      body: "Owners leave their dog for a stay, and it comes home trained, on leash and off. Programs are advertised from $3,000. Nobody buys that from one ad, so Meta has one job here: get the right owner to ask for a call. CPL hit $27.15 in June, up from $19.52 in April and $18.10 in May.",
+    },
+    broken: {
+      title: "What was holding it back",
+      items: [
+        { t: "CPL hit $27.15 in June", d: "June had the most spend of the three months and no more leads than April." },
+        { t: "One video carried the account", d: "A founder video brought 186 of the 429 leads. When one ad does that much, a dip in it hits everything." },
+        { t: "A third of spend went to $25 leads", d: "Two of the videos took 36% of the money and averaged $25.28 per lead." },
+        { t: "Same video, twice the cost on a form", d: "The founder video got leads at $18.10 through the website and $37.46 through a Meta lead form." },
+      ],
+    },
+    method: {
+      title: "New video first, then move the money",
+      items: [
+        { t: "Film the founder again", d: "Her video was the best ad in spring. So August led with a new one: outside, close to the camera, dog in frame. It became the best ad of the quarter." },
+        { t: "Make the offer concrete", d: "Two weeks, on leash to off leash. Come and see the facility, then decide. Easy to understand in one read." },
+        { t: "Put the higher price in the ad", d: "The top ad in spring said \"starts from $1500\". The top ad in summer said \"starts from $3000\". CPL still came down." },
+        { t: "Move budget to the cheaper route", d: "Website leads cost $13.13 and form leads $18.24 that quarter. By September, 96% of pet owner spend went to the website campaign." },
+      ],
+    },
+    finding:
+      "It wasn't cheaper reach. CPM was $21.54 in spring and $21.59 in summer. CTR went from 3.7% to 4.3%, and more of the clicks turned into leads. The new ads did the work.",
+    result: {
+      title: "The best new video: 504 leads at $11.28",
+      body: "Ads launched in August and September brought 534 leads at $11.58, against $18.49 for the ads already running. The best new video alone brought 504 leads at $11.28 from Aug 13 to Sep 30, 53% of the quarter's leads. Leads as reported by Meta: they're enquiries, not booked dogs.",
+    },
+    table: {
+      head: ["Meta, pet owner campaigns", "Apr to Jun", "Jul to Sep"],
+      rows: [
+        ["Ad spend", "$9,200", "$13,964"],
+        ["Leads", "429", "955"],
+        ["Leads a month", "143", "318"],
+        ["Cost per lead", "$21.44", "$14.62"],
+        ["CTR", "3.7%", "4.3%"],
+        ["CPM", "$21.54", "$21.59"],
+      ],
+      note: "January to March had a lower CPL, $9.77, on 44% less spend and a different mix of campaigns. A separate campaign aimed at dog trainers ($1,136, 76 leads, September) is left out.",
+    },
+    proof: [
+      { src: "/images/case-studies/dog-board-train-1.jpg", caption: "Every ad that ran, Meta Ads, Apr 1 to Jun 30 2026" },
+      { src: "/images/case-studies/dog-board-train-2.jpg", caption: "Cost per lead by month, Meta, Apr to Sep 2026" },
+      { src: "/images/case-studies/dog-board-train-3.jpg", caption: "Quarter before vs quarter after, Meta pet owner campaigns" },
+    ],
+  },
+  {
     slug: "coaching",
     relatedServices: [
       { label: "B2B SaaS paid media", href: "/b2b" },
