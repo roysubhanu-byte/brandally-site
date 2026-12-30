@@ -12,12 +12,8 @@ export const metadata: Metadata = {
 const INSIDE = [
   { p: "You spend more on ads and get fewer leads.", a: "What turned it around for a board and train when spend went up 33% and leads dropped." },
   { p: "Leads come in, but they don't book.", a: "How to show Meta which leads enrolled, using the GoHighLevel pipeline you already have." },
-  { p: "They fill in your form at 9pm and go quiet.", a: "The text and call follow-up that gets them on the phone before another trainer does." },
   { p: "Your Google budget disappears and you're not sure where.", a: "Why one daycare spent 80% of its Google budget on people already searching its own name." },
   { p: "You don't know what ads to run.", a: "Six ads to make first. One founder video brought 504 leads at $11.28 each." },
-  { p: "You can't tell if a new ad is working or wasting money.", a: "How much to spend before you judge it, and how to spot a winner, a loser or one that's nearly there." },
-  { p: "You don't know how much to spend.", a: "Work back from the dogs you need each month to what a lead is worth and what to budget." },
-  { p: "Training dogs come once and never come back.", a: "How each service sells the next. A $3,000 training dog can become a $5,400-a-year daycare regular." },
   { p: "You don't know where to start.", a: "A 90-day plan on one page you can print." },
 ];
 
