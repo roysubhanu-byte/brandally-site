@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { JsonLd, breadcrumbSchema } from "@/components/v2/schema";
 import { Container, CTABand, Eyebrow } from "@/components/v2/ui";
 import BlogFilter, { type BlogCard } from "@/components/blog/BlogFilter";
+import { REPORT_META, REPORT_TITLE } from "@/lib/dogReport";
 import { BLOG_CATEGORIES, POSTS, readTime } from "@/lib/blog";
 
 const TITLE = "Paid Media Guides & Playbooks";
@@ -90,6 +92,24 @@ export default function BlogPage() {
 
       <section className="bg-paper py-14 sm:py-20">
         <Container>
+          <article className="mb-12 grid overflow-hidden rounded-2xl border border-hair bg-white md:grid-cols-[1.1fr_1fr]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/reports/dog-grooming-table.webp"
+              alt="Small cream-colored dog sitting on a grooming table while a groomer holds clippers"
+              width={960}
+              height={640}
+              className="aspect-[3/2] h-full w-full object-cover"
+            />
+            <div className="flex flex-col justify-center p-6 sm:p-9">
+              <h2 className="text-[1.9rem] leading-[1.1] text-coal sm:text-[2.3rem]">
+                <Link href={REPORT_META.path} className="transition hover:text-rust">{REPORT_TITLE}</Link>
+              </h2>
+              <p className="mt-5">
+                <Link href={REPORT_META.path} className="text-[15px] font-bold text-rust underline underline-offset-[3px] hover:no-underline">Dog business marketing statistics</Link>
+              </p>
+            </div>
+          </article>
           <BlogFilter posts={cards} categories={BLOG_CATEGORIES} />
         </Container>
       </section>

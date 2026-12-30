@@ -173,6 +173,9 @@ export default function DogTrainingPage() {
               </Link>
             ))}
           </div>
+          <p className="mt-6 text-center text-[15px]">
+            <Link href="/dog-business-marketing-statistics" className="text-rust underline underline-offset-[3px] hover:no-underline">Dog business marketing statistics</Link>
+          </p>
         </Container>
       </Section>
 
