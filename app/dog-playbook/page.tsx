@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/v2/ui";
-import KitForm from "@/components/v2/KitForm";
+import LeadMagnetForm from "@/components/v2/LeadMagnetForm";
 
 export const metadata: Metadata = {
   title: "Free Playbook: The Meta and Google Ads Blueprint for Dog Businesses",
@@ -59,7 +59,7 @@ export default function DogPlaybookPage() {
                   <p className="mt-1 text-[13px] leading-snug text-stone">We&apos;ll email you the download link.</p>
                 </div>
               </div>
-              <KitForm uid="9e2568959c" slug="dog-playbook" />
+              <LeadMagnetForm slug="dog-playbook" />
             </div>
 
             <div className="lg:hidden">
