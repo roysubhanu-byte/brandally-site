@@ -164,6 +164,22 @@ All 13 case studies are listed at [Case studies](https://brandally.net/case-stud
 - [B2B SaaS AI notetaker](https://brandally.net/case-studies/ai-notetaker-saas): AI notetaker B2B SaaS, meeting intelligence, Google Search (brand and non-brand), US, UK, Canada and Australia. People searching for the product by name were landing on competitors. Within three weeks of winning back brand search, brand impression share sat at 80 to 90% in every market and cost per signup on brand fell from $50 to under $10. Non-brand then hit conversion rates up to 6%, and cost per signup on non-brand fell from $210 to $80 within two months.
 - [Healthcare SaaS](https://brandally.net/case-studies/healthcare-saas): Healthcare SaaS, Meta Ads, Google Ads, LinkedIn Ads and a webinar funnel, 2024 to 2025. Budget moved off low-quality Google leads to channels that produced buyers. HubSpot shows 653 deals created and 275 closed-won worth $259,503 in 2025 (Jan 1 to Nov 30), against 497 created and 186 closed-won worth $170,508 the year before, a 52% rise in closed-won revenue. The LinkedIn layer influenced $135,561 in pipeline on $6,832 of spend. The company was acquired in October 2025.
 
+## Research
+
+### Dog business marketing statistics 2027
+
+- URL: https://brandally.net/dog-business-marketing-statistics
+- Research report covering dog training, daycare, boarding and grooming businesses in 50 large US cities. Data collected December 30, 2026.
+- Data: Google Maps listings for 1,116 businesses, 4,619 Google reviews from 2025 and 2026, 634 business websites, and US dog business Google and Meta ad accounts. The report also includes published industry figures from AVMA, APPA, BrightLocal and others.
+- The typical dog business near the top of Google Maps has 158 Google reviews and a 4.8-star rating (medians).
+- Dog trainers in the top 3 Google Maps positions have a median of 182 Google reviews, compared with 90 for trainers below them.
+- Of the 685 reviews that mention a worry before booking, 37% are about a bad experience with another business, 21% about leaving the dog and 10% about price.
+- Poor communication comes up in 48% of the 280 reviews with three stars or fewer.
+- 76% of the 634 websites show at least one price, and 51% have a "book" or "schedule" button.
+- Median published prices: daycare $38 a day, boarding $62.50 a night, full groom $90, private training session $157.50, group class course $235, board and train program $2,700.
+- Dog training cost per lead, 2025 to 2026: $19.48 on Facebook and Instagram (4,615 leads) and $31.44 on Google Local Services Ads (2,714 leads). On Google Search, our best-performing dog training account paid $35 per lead (108 leads, 2026).
+- Cite as: BrandAlly (2026). Dog Business Marketing Statistics 2027: Training, Daycare, Boarding and Grooming. https://brandally.net/dog-business-marketing-statistics
+
 ## Company
 
 - [Home](https://brandally.net/): Paid media agency for Google, Meta and LinkedIn Ads, run by our founders.

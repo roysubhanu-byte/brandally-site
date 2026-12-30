@@ -3,120 +3,42 @@ import type { ReportTable } from "@/lib/dogReport";
 import type { Bar, ServiceCard } from "@/lib/dogReportCharts";
 import { cx } from "@/components/v2/ui";
 
-// Server-rendered HTML/CSS charts. Labels and values are real text, bars start at zero,
-// and nothing is hidden or animated before load.
+// Server-rendered charts. Each one is a real HTML table whose rows carry the bars,
+// so every value stays readable to crawlers and screen readers. Bars start at zero.
 
 const width = (value: number, max: number) => ({ width: `${(value / max) * 100}%` });
 
 export function ChartFigure({ id, title, source, className, children }: { id: string; title: string; source: string; className?: string; children: ReactNode }) {
   return (
-    <figure aria-labelledby={`${id}-title`} className={cx("rounded-2xl bg-white p-5 ring-1 ring-hair sm:p-7", className)}>
-      <figcaption id={`${id}-title`} className="font-display text-[1.35rem] leading-snug text-coal">
+    <figure aria-labelledby={`${id}-title`} className={cx("rounded-xl bg-white p-4 ring-1 ring-hair sm:p-6", className)}>
+      <figcaption id={`${id}-title`} className="font-display text-[1.3rem] leading-snug text-coal">
         {title}
       </figcaption>
-      <div className="mt-6">{children}</div>
-      <p className="mt-6 border-t border-hair pt-3 text-[12.5px] text-stone">Source: {source}</p>
+      <div className="mt-4">{children}</div>
+      <SourceLine>{source}</SourceLine>
     </figure>
   );
 }
 
-const describe = (bars: Bar[]) => bars.map((b) => `${b.label}${b.note ? `, ${b.note.replace(/[()]/g, "")}` : ""}: ${b.display}`).join("; ");
-
-export function BarList({ bars, max, compact }: { bars: Bar[]; max: number; compact?: boolean }) {
-  return (
-    <div role="img" aria-label={`Bar chart. ${describe(bars)}.`} className={compact ? "space-y-2.5" : "space-y-4"}>
-      {bars.map((b) => (
-        <div key={b.label}>
-          <div className="flex items-baseline justify-between gap-4">
-            <p className={cx("leading-snug text-coal", compact ? "text-[13.5px]" : "text-[15px]")}>
-              {b.label} {b.note && <span className="text-stone">{b.note}</span>}
-            </p>
-            <p className={cx("shrink-0 font-bold tabular-nums text-coal", compact ? "text-[13.5px]" : "text-[15px]")}>{b.display}</p>
-          </div>
-          <div className={cx("mt-1.5 rounded-r bg-paper-2", compact ? "h-2" : "h-3")}>
-            <div className={cx("h-full rounded-r", b.muted ? "bg-stone" : "bg-rust")} style={width(b.value, max)} />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
+export function SourceLine({ children }: { children: ReactNode }) {
+  return <p className="mt-4 text-[12.5px] text-stone">Source: {children}</p>;
 }
 
-export function GroupedBars({ groups, series, max }: { groups: { label: string; values: number[] }[]; series: readonly string[]; max: number }) {
-  const alt = groups.map((g) => `${g.label}: ${series.map((s, i) => `${s} ${g.values[i]}`).join(", ")}`).join("; ");
-  const tone = ["bg-rust", "bg-stone"];
-  return (
-    <div>
-      <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[13.5px] text-coal">
-        {series.map((s, i) => (
-          <li key={s} className="flex items-center gap-2">
-            <span aria-hidden="true" className={cx("h-3 w-3 rounded-sm", tone[i])} />
-            {s}
-          </li>
-        ))}
-      </ul>
-      <div role="img" aria-label={`Grouped bar chart. ${alt}.`} className="mt-5 space-y-6">
-        {groups.map((g) => (
-          <div key={g.label} className="grid gap-2 sm:grid-cols-[150px_minmax(0,1fr)] sm:items-center sm:gap-4">
-            <p className="text-[15px] leading-snug text-coal">{g.label}</p>
-            <div className="space-y-1">
-              {g.values.map((v, i) => (
-                <div key={series[i]} className="flex items-center gap-2.5 pr-14">
-                  <div className={cx("h-5 rounded-r", tone[i])} style={width(v, max)} />
-                  <span className="-mr-14 w-12 shrink-0 text-[14px] font-bold tabular-nums text-coal">{v}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// One card per service. Each card is a real table, so every value stays readable to crawlers and screen readers.
-export function ServiceCards({ cards, max }: { cards: ServiceCard[]; max: number }) {
-  return (
-    <div className="grid gap-4 md:grid-cols-2">
-      {cards.map((c) => (
-        <div key={c.service} className="rounded-2xl bg-white p-5 ring-1 ring-hair sm:p-6">
-          <table className="w-full border-collapse text-left">
-            <caption className="mb-4 text-left">
-              <span className="font-display text-[1.5rem] leading-none text-coal">{c.service}</span>{" "}
-              <span className="text-[13px] text-stone">({c.base})</span>
-            </caption>
-            <thead className="sr-only">
-              <tr>
-                <th scope="col">Theme</th>
-                <th scope="col">Share of reviews</th>
-              </tr>
-            </thead>
-            <tbody>
-              {c.bars.map((b) => (
-                <BarRow key={b.label} b={b} max={max} />
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function BarRow({ b, max, large }: { b: Bar; max: number; large?: boolean }) {
-  const size = large ? "text-[15px]" : "text-[14.5px]";
+function BarRow({ b, max, compact }: { b: Bar; max: number; compact?: boolean }) {
+  const size = compact ? "text-[14px]" : "text-[15px]";
   return (
     <>
       <tr>
         <th scope="row" className={cx("pr-4 text-left align-bottom font-normal leading-snug text-coal", size)}>
           {b.label}
+          {b.note && <span className="text-stone"> {b.note}</span>}
         </th>
-        <td className={cx("w-14 text-right align-bottom font-bold tabular-nums text-coal", size)}>{b.display}</td>
+        <td className={cx("w-16 text-right align-bottom font-bold tabular-nums text-coal", size)}>{b.display}</td>
       </tr>
       <tr aria-hidden="true">
-        <td colSpan={2} className={cx("pt-1.5", large ? "pb-4" : "pb-3.5")}>
-          <div className={cx("rounded-r bg-paper-2", large ? "h-3" : "h-2")}>
-            <div className="h-full rounded-r bg-rust" style={width(b.value, max)} />
+        <td colSpan={2} className={cx("pt-1.5", compact ? "pb-3" : "pb-3.5")}>
+          <div className={cx("rounded-r bg-paper-2", compact ? "h-2" : "h-2.5")}>
+            <div className={cx("h-full rounded-r", b.muted ? "bg-stone" : "bg-rust")} style={width(b.value, max)} />
           </div>
         </td>
       </tr>
@@ -124,93 +46,165 @@ function BarRow({ b, max, large }: { b: Bar; max: number; large?: boolean }) {
   );
 }
 
-// Chart and table in one: a real table whose rows carry the bars.
-export function BarTable({ head, bars, max }: { head: string[]; bars: Bar[]; max: number }) {
+// headHidden keeps the column names for screen readers when the chart title already says them.
+export function BarTable({ head, bars, max, headHidden }: { head: string[]; bars: Bar[]; max: number; headHidden?: boolean }) {
   return (
     <table className="w-full border-collapse text-left">
-      <thead>
+      <thead className={headHidden ? "sr-only" : undefined}>
         <tr className="text-[12.5px] text-stone">
-          <th scope="col" className="pb-4 pr-4 text-left align-bottom font-normal">{head[0]}</th>
-          <th scope="col" className="w-32 pb-4 text-right align-bottom font-normal leading-snug sm:w-56">{head[1]}</th>
+          <th scope="col" className="pb-3 pr-4 text-left align-bottom font-normal">{head[0]}</th>
+          <th scope="col" className="w-32 pb-3 text-right align-bottom font-normal leading-snug sm:w-56">{head[1]}</th>
         </tr>
       </thead>
       <tbody>
         {bars.map((b) => (
-          <BarRow key={b.label} b={b} max={max} large />
+          <BarRow key={b.label} b={b} max={max} />
         ))}
       </tbody>
     </table>
   );
 }
 
-export function Panels({ panels, max }: { panels: { label: string; bars: Bar[] }[]; max: number }) {
+export function PanelTables({ panels, head, max }: { panels: { label: string; base?: string; bars: Bar[] }[]; head: [string, string]; max: number }) {
   return (
-    <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
+    <div className="grid gap-x-10 gap-y-5 md:grid-cols-2">
       {panels.map((p) => (
-        <div key={p.label}>
-          <p className="mb-3 text-[15px] font-bold text-coal">{p.label}</p>
-          <BarList bars={p.bars} max={max} compact />
-        </div>
+        <table key={p.label} className="h-fit w-full border-collapse text-left">
+          <caption className="mb-3 text-left text-[15px] font-bold text-coal">
+            {p.label} {p.base && <span className="text-[13px] font-normal text-stone">({p.base})</span>}
+          </caption>
+          <thead className="sr-only">
+            <tr>
+              <th scope="col">{head[0]}</th>
+              <th scope="col">{head[1]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {p.bars.map((b) => (
+              <BarRow key={b.label} b={b} max={max} compact />
+            ))}
+          </tbody>
+        </table>
       ))}
     </div>
   );
 }
 
-type PriceRow = { label: string; median: number; low: number; high: number; display: string; range: string };
-
-export function PriceBars({ rows, max, ticks }: { rows: PriceRow[]; max: number; ticks: number[] }) {
-  const at = (v: number) => `${(v / max) * 100}%`;
+export function ServiceTables({ id, title, source, cards, max }: { id: string; title: string; source: string; cards: ServiceCard[]; max: number }) {
   return (
-    <div>
-      <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[13.5px] text-coal">
-        <li className="flex items-center gap-2">
-          <span aria-hidden="true" className="h-3 w-5 rounded-r-sm bg-rust" />
-          Median price
-        </li>
-        <li className="flex items-center gap-2">
-          <span aria-hidden="true" className="relative h-3 w-6 border-x-2 border-coal before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:-translate-y-1/2 before:bg-coal" />
-          Middle half of businesses
-        </li>
-      </ul>
-      <div role="img" aria-label={`Bar chart with ranges. ${rows.map((r) => `${r.label}: median ${r.display}, middle half ${r.range}`).join("; ")}.`} className="mt-6 space-y-5">
-        {rows.map((r) => (
-          <div key={r.label}>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
-              <p className="text-[15px] leading-snug text-coal">{r.label}</p>
-              <p className="text-[14px] tabular-nums text-stone">
-                <span className="text-[15px] font-bold text-coal">{r.display}</span> ({r.range})
-              </p>
-            </div>
-            <div className="relative mt-1.5 h-4 rounded-r bg-paper-2">
-              <div className="h-full rounded-r bg-rust" style={{ width: at(r.median) }} />
-              <div className="absolute inset-y-0 border-x-2 border-coal" style={{ left: at(r.low), width: `${((r.high - r.low) / max) * 100}%` }}>
-                <div className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-coal" />
-              </div>
-            </div>
-          </div>
-        ))}
-        <div className="relative h-4 text-[12px] tabular-nums text-stone">
-          {ticks.map((t, i) => (
-            <span key={t} className={cx("absolute", i === ticks.length - 1 ? "-translate-x-full" : i > 0 && "-translate-x-1/2")} style={{ left: at(t) }}>
-              ${t}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
+    <ChartFigure id={id} title={title} source={source} className="mt-5">
+      <PanelTables panels={cards.map((c) => ({ label: c.service, base: c.base, bars: c.bars }))} head={["Theme", "Share of reviews"]} max={max} />
+    </ChartFigure>
   );
 }
 
-// Wide tables scroll inside their own container, never the page.
-export function DataTable({ table, label }: { table: ReportTable; label: string }) {
-  const wide = table.head.length > 3;
+// Two series side by side. Both columns are the same width, so the bars share one scale.
+export function GroupedTable({ groups, series, max }: { groups: { label: string; note: string; values: number[] }[]; series: readonly string[]; max: number }) {
+  const tone = ["bg-rust", "bg-stone"];
   return (
-    <div tabIndex={0} role="region" aria-label={label} className="overflow-x-auto rounded-2xl bg-white ring-1 ring-hair">
-      <table className={cx("w-full border-collapse text-left text-[14.5px]", wide ? "min-w-[600px]" : "max-sm:[&_td]:px-3 max-sm:[&_th]:px-3")}>
-        <thead className="border-b-2 border-coal">
+    <table className="w-full table-fixed border-collapse text-left">
+      <thead>
+        <tr className="text-[12.5px] text-stone">
+          <th scope="col" className="w-[38%] pb-2 pr-3 text-left align-bottom font-normal">Search</th>
+          {series.map((s) => (
+            <th key={s} scope="col" className="pb-2 pr-3 text-left align-bottom font-normal leading-snug">{s}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {groups.map((g) => (
+          <tr key={g.label} className="border-t border-hair">
+            <th scope="row" className="py-3 pr-3 text-left font-normal leading-snug text-coal">
+              <span className="block text-[15px]">{g.label}</span>
+              <span className="mt-0.5 block text-[12.5px] text-stone">{g.note}</span>
+            </th>
+            {g.values.map((v, i) => (
+              <td key={series[i]} className="py-3 pr-3 align-middle">
+                <span className="text-[15px] font-bold tabular-nums text-coal">{v}</span>
+                <div aria-hidden="true" className={cx("mt-1 h-2.5 rounded-r", tone[i])} style={width(v, max)} />
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+type PriceRow = { label: string; median: number; low: number; high: number; display: string; range: string };
+
+export function PriceTable({ rows, extra, max, ticks }: { rows: PriceRow[]; extra: { label: string; display: string; range: string }; max: number; ticks: number[] }) {
+  const at = (v: number) => `${(v / max) * 100}%`;
+  const cells = (r: { label: string; display: string; range: string }) => (
+    <>
+      <th scope="row" className="pr-3 text-left align-bottom font-normal leading-snug text-coal">{r.label}</th>
+      <td className="px-2 text-right align-bottom font-bold tabular-nums text-coal">{r.display}</td>
+      <td className="pl-2 text-right align-bottom tabular-nums leading-snug text-stone">{r.range}</td>
+    </>
+  );
+  return (
+    <>
+      <table className="w-full border-collapse text-left text-[14.5px] sm:text-[15px]">
+        <thead>
+          <tr className="text-[12.5px] text-stone">
+            <th scope="col" className="pb-3 pr-3 text-left align-bottom font-normal">Service</th>
+            <th scope="col" className="px-2 pb-3 text-right align-bottom font-normal leading-snug">
+              <span aria-hidden="true" className="mr-1.5 inline-block h-2.5 w-4 rounded-r-sm bg-rust" />
+              Median price
+            </th>
+            <th scope="col" className="w-[34%] pb-3 pl-2 text-right align-bottom font-normal leading-snug">
+              <span aria-hidden="true" className="relative mr-1.5 inline-block h-2.5 w-5 border-x-2 border-coal before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:-translate-y-1/2 before:bg-coal" />
+              Middle half of businesses
+            </th>
+          </tr>
+        </thead>
+        {rows.map((r) => (
+          <tbody key={r.label}>
+            <tr>{cells(r)}</tr>
+            <tr aria-hidden="true">
+              <td colSpan={3} className="pb-3.5 pt-1.5">
+                <div className="relative h-3.5 rounded-r bg-paper-2">
+                  <div className="h-full rounded-r bg-rust" style={{ width: at(r.median) }} />
+                  <div className="absolute inset-y-0 border-x-2 border-coal" style={{ left: at(r.low), width: at(r.high - r.low) }}>
+                    <div className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-coal" />
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        ))}
+        <tbody>
+          <tr aria-hidden="true">
+            <td colSpan={3}>
+              <div className="relative h-5 text-[12px] tabular-nums text-stone">
+                {ticks.map((t, i) => (
+                  <span key={t} className={cx("absolute", i === ticks.length - 1 ? "-translate-x-full" : i > 0 && "-translate-x-1/2")} style={{ left: at(t) }}>
+                    ${t}
+                  </span>
+                ))}
+              </div>
+            </td>
+          </tr>
+        </tbody>
+        <tbody className="[&_td]:pt-3 [&_th]:pt-3">
+          <tr className="border-t border-hair">{cells(extra)}</tr>
+        </tbody>
+      </table>
+      <p className="mt-1.5 text-[12.5px] text-stone">{extra.label} is off this scale, so it has no bar.</p>
+    </>
+  );
+}
+
+// Compact enough to fit a phone without sideways scrolling.
+export function DataTable({ table, label, className }: { table: ReportTable; label: string; className?: string }) {
+  return (
+    <div className={cx("rounded-xl bg-white px-1 ring-1 ring-hair sm:px-2", className)}>
+      <table className="w-full border-collapse text-left text-[13.5px] sm:text-[14.5px]">
+        <caption className="sr-only">{label}</caption>
+        <thead className="border-b border-coal">
           <tr>
             {table.head.map((h, i) => (
-              <th key={h} scope="col" className={cx("px-4 py-3.5 align-bottom text-[13px] font-bold leading-snug text-coal sm:px-5", i > 0 && "text-right")}>
+              <th key={h} scope="col" className={cx("px-2 py-2.5 align-bottom text-[12px] font-bold leading-snug text-coal sm:px-4 sm:text-[13px]", i > 0 && "text-right")}>
                 {h}
               </th>
             ))}
@@ -219,9 +213,9 @@ export function DataTable({ table, label }: { table: ReportTable; label: string 
         <tbody>
           {table.rows.map((r) => (
             <tr key={r[0]} className="border-b border-hair last:border-0">
-              <th scope="row" className="px-4 py-3.5 text-left font-normal leading-snug text-coal sm:px-5">{r[0]}</th>
+              <th scope="row" className="px-2 py-2.5 text-left font-normal leading-snug text-coal sm:px-4">{r[0]}</th>
               {r.slice(1).map((c, i) => (
-                <td key={i} className="px-4 py-3.5 text-right tabular-nums text-coal/85 sm:px-5">{c}</td>
+                <td key={i} className="px-2 py-2.5 text-right tabular-nums text-coal/85 sm:px-4">{c}</td>
               ))}
             </tr>
           ))}

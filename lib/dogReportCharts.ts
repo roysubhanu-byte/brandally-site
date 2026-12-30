@@ -5,7 +5,8 @@ export type Bar = { label: string; note?: string; value: number; display: string
 
 const pct = (label: string, value: number, note?: string): Bar => ({ label, value, display: `${value}%`, note });
 
-const BRANDALLY = "BrandAlly, December 2026";
+const MAPS = "Google Maps listings in 50 US cities, December 2026";
+const REVIEWS = "Google reviews of US dog businesses, 2025 to 2026";
 const PET_CARE_BENCHMARK = "IBPSA, The Dog Gurus and PocketSuite, 2026";
 
 export const REVENUE_MIX = {
@@ -24,13 +25,13 @@ export const AI_VISIBILITY = {
 
 export const MAP_POSITION = {
   title: "Median Google reviews by map position",
-  source: BRANDALLY,
+  source: MAPS,
   max: 260,
   series: ["Positions 1 to 3", "Position 4 and below"] as const,
   groups: [
-    { label: "Dog training", values: [182, 90] },
-    { label: "Boarding and daycare", values: [247.5, 168] },
-    { label: "Dog grooming", values: [191, 173] },
+    { label: "Dog training", values: [182, 90], note: "Top 3 higher in 42 of 50 cities" },
+    { label: "Boarding and daycare", values: [247.5, 168], note: "Top 3 higher in 31 of 42 cities" },
+    { label: "Dog grooming", values: [191, 173], note: "Top 3 higher in 33 of 50 cities" },
   ],
 };
 
@@ -38,7 +39,7 @@ export type ServiceCard = { service: string; base: string; bars: Bar[] };
 
 export const WHY_OWNERS_BOOK = {
   title: "What brings owners in (share of reviews for that service)",
-  source: BRANDALLY,
+  source: REVIEWS,
   max: 40,
   cards: [
     { service: "Training", base: "1,736 reviews", bars: [pct("Puppy basics", 23), pct("Reactivity or aggression", 22), pct("Jumping, barking or wild behavior", 17)] },
@@ -50,7 +51,7 @@ export const WHY_OWNERS_BOOK = {
 
 export const PAIN_POINTS = {
   title: "Top pain points (share of positive reviews for that service)",
-  source: BRANDALLY,
+  source: REVIEWS,
   max: 15,
   cards: [
     {
@@ -64,21 +65,9 @@ export const PAIN_POINTS = {
   ] as ServiceCard[],
 };
 
-export const TOP_PAIN_POINT = {
-  title: "Top pain point per service",
-  source: BRANDALLY,
-  max: 15,
-  bars: [
-    pct("Training", 12.5, "stressed or exhausted"),
-    pct("Daycare", 5.8, "trouble with another business"),
-    pct("Boarding", 6.5, "trouble with another business"),
-    pct("Grooming", 11.6, "trouble with another groomer"),
-  ],
-};
-
 export const WORRIES = {
   title: "Worries before booking, all services",
-  source: BRANDALLY,
+  source: REVIEWS,
   max: 50,
   bars: [
     pct("A bad experience with another business", 37),
@@ -90,8 +79,8 @@ export const WORRIES = {
 };
 
 export const PRAISE = {
-  title: "What owners praise, top three per service",
-  source: BRANDALLY,
+  title: "Top praise (share of positive reviews for that service)",
+  source: REVIEWS,
   max: 100,
   cards: [
     { service: "Training", base: "1,710 reviews", bars: [pct("A good result", 79), pct("The owner is taught too", 61), pct("Kind, caring staff", 54)] },
@@ -103,7 +92,7 @@ export const PRAISE = {
 
 export const COMPLAINTS = {
   title: "Complaints in critical reviews",
-  source: BRANDALLY,
+  source: REVIEWS,
   max: 60,
   bars: [
     pct("Poor communication", 48),
@@ -116,15 +105,15 @@ export const COMPLAINTS = {
 };
 
 const site = (t: number, b: number, g: number, all: number): Bar[] => [
-  pct("Trainers", t),
-  pct("Boarding and daycare", b),
-  pct("Groomers", g),
-  { ...pct("All", all), muted: true },
+  pct("Trainers", t, "(298)"),
+  pct("Boarding and daycare", b, "(119)"),
+  pct("Groomers", g, "(215)"),
+  { ...pct("All", all, "(634)"), muted: true },
 ];
 
 export const WEBSITE_FEATURES = {
   title: "Website features by business type",
-  source: BRANDALLY,
+  source: "634 dog business websites, December 2026",
   max: 100,
   panels: [
     { label: "At least one price", bars: site(78, 92, 63, 76) },
@@ -135,8 +124,8 @@ export const WEBSITE_FEATURES = {
 };
 
 export const PRICES = {
-  title: "Median published price by service, with board and train shown separately",
-  source: BRANDALLY,
+  title: "Median published price by service",
+  source: "prices published on dog business websites, December 2026",
   max: 300,
   ticks: [0, 100, 200, 300],
   rows: [
@@ -151,7 +140,7 @@ export const PRICES = {
 
 export const COST_PER_LEAD = {
   title: "Cost per lead by channel and service",
-  source: "BrandAlly, US dog business Google and Meta ad accounts we've worked on in 2025 and 2026",
+  source: "US dog business Google and Meta ad accounts, 2025 to 2026",
   max: 60,
   bars: [
     { label: "Facebook and Instagram, dog training", note: "(4,615 leads, 2025 to 2026)", value: 19.48, display: "$19.48" },
