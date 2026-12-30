@@ -294,13 +294,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                       </Link>
                     </li>
                   ))}
-                  {p.category === "Dog Training" && (
-                    <li>
-                      <Link href="/dog-business-marketing-statistics" className={`font-display text-xl ${linkClass}`}>
-                        Dog business marketing statistics
-                      </Link>
-                    </li>
-                  )}
                 </ul>
               </div>
             )}
