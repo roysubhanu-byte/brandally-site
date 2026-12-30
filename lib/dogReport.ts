@@ -11,7 +11,7 @@ export const REPORT_META = {
   path: "/dog-business-marketing-statistics",
   seoTitle: "Dog Business Marketing Statistics 2027 | Pet Industry Stats",
   description:
-    "Dog business marketing statistics for 2027: US dog ownership, pet spending, how owners find businesses, Google reviews, AI search and websites.",
+    "Dog business marketing statistics for 2027, based on 1,116 US dog businesses and 4,619 Google reviews. See how owners find and rate dog services.",
   datePublished: "2026-12-30",
   dateModified: "2026-12-31",
   ogImage: "/images/reports/dog-business-marketing-statistics-2027-og.png",
@@ -20,7 +20,7 @@ export const REPORT_META = {
 export const REPORT_TITLE = "Dog Business Marketing Statistics 2027: Training, Daycare, Boarding and Grooming";
 export const REPORT_BYLINE = "By BrandAlly · Data collected December 2026";
 export const REPORT_INTRO =
-  "Dog business marketing statistics on how big the market is, how owners find a business and what they say about it afterward. We looked at dog training, daycare, boarding and grooming businesses in 50 large US cities and added the latest published industry figures.";
+  "What the numbers say about the US dog industry: how big it is, how owners choose a business and what they praise or complain about. We combined our own research with the latest published industry figures.";
 
 export const REPORT_TOP_STATS: { value: string; text: string; source: string }[] = [
   { value: "43.7%", text: "of US households (58.9 million) own a dog.", source: "AVMA, 2026" },
@@ -37,7 +37,7 @@ export const REPORT_TOP_STATS: { value: string; text: string; source: string }[]
 export const REPORT_METHOD_SUMMARY: string[] = [
   "Study of 1,116 US dog businesses in 50 cities, collected December 30, 2026",
   "Data from Google Maps listings, 4,619 Google reviews, 634 business websites and Google and Meta ad accounts",
-  "Research compiled by BrandAlly. Percentages are as recorded and were not weighted.",
+  "Research compiled by BrandAlly.",
 ];
 
 // Every outside link that used to sit in the body, once each. Items without a url stay plain text.
@@ -328,7 +328,7 @@ export const REPORT_SECTIONS: Record<string, ReportSection> = {
     "id": "advertising",
     "heading": "Dog business advertising statistics",
     "p": [
-      "In the US dog business Google and Meta ad accounts we've worked on in 2025 and 2026, the dog training cost per lead was $19.48 on Facebook and Instagram and $31.44 on Google Local Services Ads. On Google Search, our best-performing dog training account paid $35 per lead across 108 leads in 2026."
+      "In the US dog business ad accounts we studied, a dog training lead cost $19.48 on Facebook and Instagram and $31.44 on Google Local Services Ads across 2025 and 2026. On Google Search, our best-performing dog training account paid $35 per lead across 108 leads in 2026."
     ],
     "list": [],
     "tables": [],
@@ -341,36 +341,6 @@ export const REPORT_SECTIONS: Record<string, ReportSection> = {
         ],
         "list": [],
         "tables": []
-      },
-      "google-search-cost-per-click": {
-        "id": "google-search-cost-per-click",
-        "heading": "Google Search cost per click",
-        "p": [],
-        "list": [],
-        "tables": [
-          {
-            "head": [
-              "Service",
-              "Cost per click",
-              "Clicks",
-              "Period"
-            ],
-            "rows": [
-              [
-                "Grooming",
-                "$1.79",
-                "1,713",
-                "2026"
-              ],
-              [
-                "Daycare and boarding",
-                "$3.03",
-                "4,150",
-                "2025 to 2026"
-              ]
-            ]
-          }
-        ]
       },
       "localiq-benchmarks": {
         "id": "localiq-benchmarks",
@@ -507,6 +477,6 @@ export const REPORT_FAQ: { q: string; a: string }[] = [
   },
   {
     "q": "How much does a dog training lead cost?",
-    "a": "In the US dog business Google and Meta ad accounts we've worked on in 2025 and 2026, a training lead cost $19.48 on Facebook and Instagram (4,615 leads) and $31.44 on Google Local Services Ads (2,714 leads). Our best-performing Google Search account for dog training paid $35 per lead (108 leads, 2026)."
+    "a": "In the US dog business ad accounts we studied, a training lead cost $19.48 on Facebook and Instagram (4,615 leads, 2025 to 2026) and $31.44 on Google Local Services Ads (2,714 leads, 2025 to 2026). Our best-performing Google Search account for dog training paid $35 per lead (108 leads, 2026)."
   }
 ];

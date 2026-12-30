@@ -32,10 +32,14 @@ export type Post = {
   imagePosition: string;
   intro: string[];
   sections: Section[];
+  further?: string; // closing line under the last section, above the audit card
   cta: { h2: string; text: string };
 };
 
 export const BLOG_CATEGORIES: BlogCategory[] = ["Dog Training", "Local Services", "D2C", "B2B Paid Media"];
+
+const REPORT_LINK =
+  "For more data on how dog owners choose a business, see our [Dog Business Marketing Statistics 2027](/dog-business-marketing-statistics) report.";
 
 const CTA_TEXT_TAIL = "[Book a free audit](/dog-training).";
 
@@ -233,6 +237,7 @@ export const POSTS: Post[] = [
         ],
       },
     ],
+    further: REPORT_LINK,
     cta: {
       h2: "Want a Second Pair of Eyes on Your Google Ads?",
       text:
@@ -371,6 +376,7 @@ export const POSTS: Post[] = [
         ],
       },
     ],
+    further: REPORT_LINK,
     cta: {
       h2: "Want Us to Look at Your Meta and Google Ads?",
       text:

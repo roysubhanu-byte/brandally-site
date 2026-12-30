@@ -145,7 +145,7 @@ export default function Header() {
                     <div
                       id={`nav-${n.label.toLowerCase()}`}
                       className={cx(
-                        "absolute left-1/2 top-full z-50 mt-3 w-44 -translate-x-1/2 rounded-xl border border-hair bg-white p-1.5 shadow-[0_18px_40px_-18px_rgba(43,36,35,0.35)] transition duration-150",
+                        "absolute left-1/2 top-full z-50 mt-3 w-52 -translate-x-1/2 rounded-xl border border-hair bg-white p-1.5 shadow-[0_18px_40px_-18px_rgba(43,36,35,0.35)] transition duration-150",
                         isOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
                       )}
                     >

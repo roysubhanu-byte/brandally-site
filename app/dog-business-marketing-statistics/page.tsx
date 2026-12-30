@@ -53,8 +53,8 @@ const HERO_STATS = [
   { value: "4,619", label: "reviews" },
 ];
 
-// The full H1 stays in one element; the services sit on their own line in a lighter style.
-const [TITLE_MAIN, TITLE_SERVICES] = REPORT_TITLE.split(/(?<=:) /);
+// The full H1 stays in one element. The colon is hidden visually because the services sit on their own line.
+const [TITLE_MAIN, TITLE_SERVICES] = REPORT_TITLE.split(": ");
 
 type Tone = "paper" | "white" | "deep";
 const TONES: Record<Tone, string> = { paper: "bg-paper", white: "bg-white", deep: "bg-paper-2" };
@@ -89,7 +89,7 @@ function H3({ children, id }: { children: ReactNode; id?: string }) {
 
 function P({ children, lead }: { children: string; lead?: boolean }) {
   return (
-    <p className={cx("mt-3 max-w-[68ch] text-coal/85", lead ? "text-[17.5px] leading-[1.6]" : "text-[16px] leading-[1.7]")}>
+    <p className={cx("mt-3 text-coal/85", lead ? "text-[17.5px] leading-[1.6] lg:text-[18px]" : "text-[16px] leading-[1.7] lg:text-[17px]")}>
       <Inline text={children} />
     </p>
   );
@@ -153,7 +153,6 @@ export default function DogBusinessStatisticsPage() {
   const prices = S["prices"];
   const ads = S["advertising"];
   const cpl = ads.sub["cost-per-lead"];
-  const cpc = ads.sub["google-search-cost-per-click"];
   const localiq = ads.sub["localiq-benchmarks"];
   const next = S["takeaways"];
   const method = S["methodology"];
@@ -176,10 +175,11 @@ export default function DogBusinessStatisticsPage() {
             <div>
               <p className="text-[13px] font-bold text-rust-dark">Research report</p>
               <h1 className="mt-2 text-balance text-[2.2rem] leading-[1.06] text-coal sm:text-[2.4rem] lg:text-[3rem]">
-                {TITLE_MAIN}{" "}
+                {TITLE_MAIN}
+                <span className="sr-only">:</span>{" "}
                 <span className="mt-2 block text-[1.25rem] leading-snug tracking-normal text-stone lg:text-[1.6rem]">{TITLE_SERVICES}</span>
               </h1>
-              <p className="mt-4 max-w-[62ch] text-[16.5px] leading-[1.65] text-coal/85">{REPORT_INTRO}</p>
+              <p className="mt-4 text-[16.5px] leading-[1.65] text-coal/85">{REPORT_INTRO}</p>
               <p className="mt-4 text-[13.5px] text-stone">{REPORT_BYLINE}</p>
               <dl className="mt-5 grid max-w-[440px] grid-cols-4 gap-3 border-t border-hair pt-4">
                 {HERO_STATS.map((s) => (
@@ -318,7 +318,7 @@ export default function DogBusinessStatisticsPage() {
             </div>
             <ul className="mt-6 divide-y divide-hair border-y border-hair">
               {worry.list.map((l) => (
-                <li key={l} className="py-4 text-[16px] leading-[1.65] text-coal/85">
+                <li key={l} className="py-4 text-[16px] leading-[1.65] text-coal/85 lg:text-[17px]">
                   <Inline text={l} />
                 </li>
               ))}
@@ -394,14 +394,10 @@ export default function DogBusinessStatisticsPage() {
             </div>
           </Band>
           <Band tone="white">
-            <H3 id={cpc.id}>{cpc.heading}</H3>
-            <DataTable table={cpc.tables[0]} label="Google Search cost per click by service" className="mt-4" />
-            <div className="mt-8">
-              <H3 id={localiq.id}>{localiq.heading}</H3>
-              <P>{localiq.p[0]}</P>
-              <DataTable table={localiq.tables[0]} label="LocaliQ search advertising benchmarks" className="mt-4" />
-              <P>{localiq.p[1]}</P>
-            </div>
+            <H3 id={localiq.id}>{localiq.heading}</H3>
+            <P>{localiq.p[0]}</P>
+            <DataTable table={localiq.tables[0]} label="LocaliQ search advertising benchmarks" className="mt-4" />
+            <P>{localiq.p[1]}</P>
           </Band>
         </section>
 
@@ -423,7 +419,7 @@ export default function DogBusinessStatisticsPage() {
             <H2 id="faq" />
             <div className="mt-5 divide-y divide-hair border-y border-hair">
               {REPORT_FAQ.map((f, i) => (
-                <details key={f.q} open={i === 0} className="group">
+                <details key={f.q} name="report-faq" open={i === 0} className="group">
                   <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-4 [&::-webkit-details-marker]:hidden">
                     <h3 className="text-[1.2rem] leading-snug text-coal">{f.q}</h3>
                     <span aria-hidden="true" className="mt-0.5 text-2xl leading-none text-rust">
@@ -431,7 +427,7 @@ export default function DogBusinessStatisticsPage() {
                       <span className="hidden group-open:inline">−</span>
                     </span>
                   </summary>
-                  <p className="max-w-[68ch] pb-6 text-[16px] leading-[1.7] text-coal/85">{f.a}</p>
+                  <p className="pb-6 text-[16px] leading-[1.7] text-coal/85 lg:text-[17px]">{f.a}</p>
                 </details>
               ))}
             </div>
@@ -446,7 +442,7 @@ export default function DogBusinessStatisticsPage() {
                 <p key={t} className="py-1 text-[14.5px] leading-[1.55] text-coal">{t}</p>
               ))}
             </div>
-            <div className="mt-5 max-w-[78ch] space-y-3 text-[14px] leading-[1.7] text-stone">
+            <div className="mt-5 space-y-3 text-[14px] leading-[1.7] text-stone lg:text-[15.5px]">
               {method.p.map((t) => (
                 <p key={t}>
                   <Inline text={t} />

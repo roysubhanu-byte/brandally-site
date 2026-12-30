@@ -281,6 +281,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               </section>
             ))}
 
+            {p.further && (
+              <p className="mt-8 border-t border-hair pt-6 text-[16.5px] leading-[1.75] text-coal/85">
+                <Inline text={p.further} />
+              </p>
+            )}
+
             <CtaCard p={p} />
 
             {other.length > 0 && (

@@ -10,7 +10,7 @@ export const NAV: NavItem[] = [
   { href: "/b2b", label: "B2B" },
   { href: "/services", label: "Services" },
   { href: "/case-studies", label: "Case Studies" },
-  { label: "Resources", children: [{ href: "/blog", label: "Blog" }] },
+  { label: "Resources", children: [{ href: "/blog", label: "Blog" }, { href: "/dog-business-marketing-statistics", label: "Dog Business Statistics" }] },
   { href: "/about", label: "About" },
 ];
 

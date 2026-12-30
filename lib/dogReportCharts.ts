@@ -1,5 +1,5 @@
 // All chart data for /dog-business-marketing-statistics lives here.
-// Every value comes from the approved draft. Bars always start at zero.
+// Every value comes from the approved draft. Bars always start at zero, and every percentage bar runs from 0 to 100%.
 
 export type Bar = { label: string; note?: string; value: number; display: string; muted?: boolean };
 
@@ -12,7 +12,7 @@ const PET_CARE_BENCHMARK = "IBPSA, The Dog Gurus and PocketSuite, 2026";
 export const REVENUE_MIX = {
   title: "Share of pet care operator revenue by service",
   source: PET_CARE_BENCHMARK,
-  max: 50,
+  max: 100,
   bars: [pct("Boarding", 42.1), pct("Daycare", 21.7), pct("Training", 19.3), pct("Grooming", 10.1)],
 };
 
@@ -40,7 +40,7 @@ export type ServiceCard = { service: string; base: string; bars: Bar[] };
 export const WHY_OWNERS_BOOK = {
   title: "What brings owners in (share of reviews for that service)",
   source: REVIEWS,
-  max: 40,
+  max: 100,
   cards: [
     { service: "Training", base: "1,736 reviews", bars: [pct("Puppy basics", 23), pct("Reactivity or aggression", 22), pct("Jumping, barking or wild behavior", 17)] },
     { service: "Daycare", base: "778 reviews", bars: [pct("A shy dog or one that needs company", 10), pct("Energy to burn", 10), pct("A dog home alone during work", 9)] },
@@ -52,7 +52,7 @@ export const WHY_OWNERS_BOOK = {
 export const PAIN_POINTS = {
   title: "Top pain points (share of positive reviews for that service)",
   source: REVIEWS,
-  max: 15,
+  max: 100,
   cards: [
     {
       service: "Training",
@@ -68,7 +68,7 @@ export const PAIN_POINTS = {
 export const WORRIES = {
   title: "Worries before booking, all services",
   source: REVIEWS,
-  max: 50,
+  max: 100,
   bars: [
     pct("A bad experience with another business", 37),
     pct("Leaving the dog", 21),
@@ -93,7 +93,7 @@ export const PRAISE = {
 export const COMPLAINTS = {
   title: "Complaints in critical reviews",
   source: REVIEWS,
-  max: 60,
+  max: 100,
   bars: [
     pct("Poor communication", 48),
     pct("Poor result", 39),
