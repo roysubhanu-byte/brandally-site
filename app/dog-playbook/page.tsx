@@ -10,11 +10,15 @@ export const metadata: Metadata = {
 };
 
 const INSIDE = [
-  "Why a million is $83,333 a month, counted in dogs, before you buy a single ad",
-  "Fix the tracking first (GoHighLevel to Meta) so Meta finds owners who actually book",
-  "The ads that bring owners in, and how to test new ones every week",
-  "Two real case studies, including the month spend went up 33% and leads went down",
-  "Your first 90 days on one page you can print",
+  { p: "You spend more on ads and get fewer leads.", a: "What turned it around for a board and train when spend went up 33% and leads dropped." },
+  { p: "Leads come in, but they don't book.", a: "How to show Meta which leads enrolled, using the GoHighLevel pipeline you already have." },
+  { p: "They fill in your form at 9pm and go quiet.", a: "The text and call follow-up that gets them on the phone before another trainer does." },
+  { p: "Your Google budget disappears and you're not sure where.", a: "Why one daycare spent 80% of its Google budget on people already searching its own name." },
+  { p: "You don't know what ads to run.", a: "Six ads to make first. One founder video brought 504 leads at $11.28 each." },
+  { p: "You can't tell if a new ad is working or wasting money.", a: "How much to spend before you judge it, and how to spot a winner, a loser or one that's nearly there." },
+  { p: "You don't know how much to spend.", a: "Work back from the dogs you need each month to what a lead is worth and what to budget." },
+  { p: "Training dogs come once and never come back.", a: "How each service sells the next. A $3,000 training dog can become a $5,400-a-year daycare regular." },
+  { p: "You don't know where to start.", a: "A 90-day plan on one page you can print." },
 ];
 
 const PAGES = [
@@ -43,7 +47,7 @@ export default function DogPlaybookPage() {
               </div>
             </div>
 
-            <div id="get" className="scroll-mt-24 rounded-2xl border border-hair bg-white p-5 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.35)] sm:p-7">
+            <div id="get" className="scroll-mt-24 lg:sticky lg:top-24 rounded-2xl border border-hair bg-white p-5 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.35)] sm:p-7">
               <div className="mb-5 flex items-center gap-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -95,14 +99,17 @@ export default function DogPlaybookPage() {
 function Inside() {
   return (
     <div>
-      <p className="text-[13px] font-bold text-coal">What&apos;s inside</p>
-      <ul className="mt-3 space-y-2.5">
+      <p className="text-[13px] font-bold text-coal">The problems it answers</p>
+      <ul className="mt-3 space-y-3.5">
         {INSIDE.map((t) => (
-          <li key={t} className="flex gap-3 text-[14px] leading-snug text-coal">
+          <li key={t.p} className="flex gap-3 text-[14px] leading-snug">
             <svg aria-hidden="true" viewBox="0 0 20 20" className="mt-0.5 h-4 w-4 shrink-0 text-rust" fill="currentColor">
               <path d="M7.6 13.2 4.4 10l-1.2 1.2 4.4 4.4 9.2-9.2-1.2-1.2z" />
             </svg>
-            {t}
+            <span>
+              <span className="block font-semibold text-coal">{t.p}</span>
+              <span className="mt-0.5 block text-stone">{t.a}</span>
+            </span>
           </li>
         ))}
       </ul>
