@@ -8,7 +8,7 @@ import Faq from "@/components/v2/Faq";
 import Carousel, { SlideImage, SlideVideo, type Slide } from "@/components/v2/Carousel";
 import { SearchAdMock, LandingMock } from "@/components/v2/Mocks";
 import ProofImage from "@/components/v2/ProofImage";
-import { POSTS, readTime } from "@/lib/blog";
+import { ORIGINAL_BLOG_POSTS as POSTS, readTime } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Dog Trainer Marketing: Google & Facebook Ads",

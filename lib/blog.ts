@@ -1,4 +1,5 @@
 // Blog content for /blog and /blog/[slug].
+import newPostData from "./blog-2027-01.json";
 // Copy is the approved v2 text from briefs/2026-12-28-dog-training-2-posts-quill-v2.md, unchanged.
 // Inline markup: **bold** and [anchor](/href).
 
@@ -8,12 +9,14 @@ export type Card = { title: string; body: string };
 
 export type Block =
   | { t: "p"; text: string }
-  | { t: "h3"; text: string }
+  | { t: "h3"; text: string; id?: string }
   | { t: "ul"; items: string[] }
   | { t: "ol"; items: string[] }
   | { t: "cards4"; groupLabel: string; items: Card[] }
   | { t: "steps3"; items: Card[] }
-  | { t: "faq"; items: { q: string; a: string }[] };
+  | { t: "faq"; items: { q: string; a: string; id?: string }[] }
+  | { t: "table"; headers: string[]; rows: string[][]; numeric: number[]; label: string; caption?: string; highlightLast?: boolean; blankTemplate?: boolean }
+  | { t: "visual"; id: string };
 
 export type Section = { id: string; h2: string; blocks: Block[] };
 
@@ -33,7 +36,9 @@ export type Post = {
   intro: string[];
   sections: Section[];
   further?: string; // closing line under the last section, above the audit card
-  cta: { h2: string; text: string };
+  cta: { h2: string; text: string; href?: string; label?: string };
+  editorial?: { width: number; height: number };
+  introList?: string[];
 };
 
 export const BLOG_CATEGORIES: BlogCategory[] = ["Dog Training", "Local Services", "D2C", "B2B Paid Media"];
@@ -43,7 +48,7 @@ const REPORT_LINK =
 
 const CTA_TEXT_TAIL = "[Book a free audit](/dog-training).";
 
-export const POSTS: Post[] = [
+export const ORIGINAL_BLOG_POSTS: Post[] = [
   {
     slug: "google-ads-for-dog-trainers",
     title: "Google Ads for Dog Trainers: The Proven Playbook to Book More Consults",
@@ -386,6 +391,9 @@ export const POSTS: Post[] = [
   },
 ];
 
+// Newest posts first. Keep the existing posts in their original order.
+export const POSTS: Post[] = [...(newPostData as Post[]), ...ORIGINAL_BLOG_POSTS];
+
 export function getPost(slug: string) {
   return POSTS.find((p) => p.slug === slug);
 }
@@ -398,13 +406,14 @@ function plain(s: string) {
 }
 
 export function postWordCount(p: Post) {
-  const parts: string[] = [p.title, ...p.intro, p.cta.h2, p.cta.text];
+  const parts: string[] = [p.title, ...p.intro, ...(p.introList ?? []), p.cta.h2, p.cta.text];
   for (const s of p.sections) {
     parts.push(s.h2);
     for (const b of s.blocks) {
       if (b.t === "p" || b.t === "h3") parts.push(b.text);
       else if (b.t === "ul" || b.t === "ol") parts.push(...b.items);
       else if (b.t === "cards4" || b.t === "steps3") b.items.forEach((i) => parts.push(i.title, i.body));
+      else if (b.t === "table") parts.push(...b.headers, ...b.rows.flat());
       else if (b.t === "faq") b.items.forEach((i) => parts.push(i.q, i.a));
     }
   }

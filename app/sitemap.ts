@@ -26,9 +26,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const blog: MetadataRoute.Sitemap = [
-    { url: `${base}/blog`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${base}/blog`, lastModified: "2027-01-02", changeFrequency: "weekly", priority: 0.8 },
     ...POSTS.map((p) => ({
       url: `${base}/blog/${p.slug}`,
+      ...(p.editorial ? { lastModified: p.updatedIso } : {}),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
