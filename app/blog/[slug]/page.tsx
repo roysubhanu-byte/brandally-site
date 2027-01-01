@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { JsonLd, breadcrumbSchema } from "@/components/v2/schema";
 import { Container, Button } from "@/components/v2/ui";
-import { Inline, linkClass } from "@/components/blog/Inline";
+import Visual, { ArticleTable } from "@/components/blog/Visuals";
+import BlogFaq from "@/components/blog/BlogFaq";
+import { Inline, plainText, linkClass } from "@/components/blog/Inline";
 import { POSTS, getPost, postFaqs, readTime, type Block, type Post } from "@/lib/blog";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }));
-}
+            }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -33,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
     twitter: { card: "summary_large_image", title: p.seoTitle, description: p.metaDescription, images: [p.image] },
   };
-}
+            }
 
 const P = "mt-4 text-[16.5px] leading-[1.75] text-coal/85";
 
@@ -50,7 +53,7 @@ function Blocks({ blocks, sectionId }: { blocks: Block[]; sectionId: string }) {
             );
           case "h3":
             return (
-              <h3 key={i} className="mt-8 text-[1.45rem] leading-snug text-coal">
+              <h3 key={i} id={b.id} className={b.id ? "mt-8 scroll-mt-28 text-[1.45rem] leading-snug text-coal" : "mt-8 text-[1.45rem] leading-snug text-coal"}>
                 {b.text}
               </h3>
             );
@@ -106,7 +109,12 @@ function Blocks({ blocks, sectionId }: { blocks: Block[]; sectionId: string }) {
                 ))}
               </ol>
             );
+          case "table":
+            return <ArticleTable key={i} block={b} />;
+          case "visual":
+            return <Visual key={i} id={b.id} />;
           case "faq":
+            if (b.items.some((f) => f.id)) return <BlogFaq key={i} items={b.items} />;
             return (
               <div key={i} className="mt-6 space-y-3">
                 {b.items.map((f) => (
@@ -122,7 +130,11 @@ function Blocks({ blocks, sectionId }: { blocks: Block[]; sectionId: string }) {
       <span hidden data-section={sectionId} />
     </>
   );
-}
+            }
+
+function headingSlug(text: string) {
+  return text.toLowerCase().replace(/[^a-z0-9\s-]/g, "").trim().split(/[\s-]+/).join("-");
+            }
 
 function CtaCard({ p }: { p: Post }) {
   const text = p.cta.text.replace(/\s*\[Book a free audit\]\(\/dog-training\)\.\s*$/, "");
@@ -138,19 +150,19 @@ function CtaCard({ p }: { p: Post }) {
         <p className="text-xs uppercase tracking-[0.14em] text-white/80">
           <span className="mr-1.5 text-rust">/</span>Free audit
         </p>
-        <h2 id="book-a-free-audit" className="mt-3 scroll-mt-28 text-[2rem] leading-[1.1] text-white sm:text-[2.4rem]">
+        <h2 id={p.editorial ? headingSlug(p.cta.h2) : "book-a-free-audit"} className="mt-3 scroll-mt-28 text-[2rem] leading-[1.1] text-white sm:text-[2.4rem]">
           {p.cta.h2}
         </h2>
         <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-white/75">{text}</p>
         <div className="mt-7">
-          <Button href="/dog-training" variant="white">
-            Book a free audit
+            <Button href={p.cta.href ?? "/dog-training"} variant="white">
+            {p.cta.label ?? "Book a free audit"}
           </Button>
         </div>
       </div>
     </div>
   );
-}
+            }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -179,14 +191,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: p.editorial ? plainText(f.a) : f.a } })),
   };
   const crumbs = breadcrumbSchema([
     { name: "Blog", path: "/blog" },
-    { name: p.category, path: `/blog/${p.slug}` },
+    { name: p.editorial ? p.title : p.category, path: `/blog/${p.slug}` },
   ]);
 
-  const toc = [...p.sections.map((s) => ({ id: s.id, label: s.h2 })), { id: "book-a-free-audit", label: p.cta.h2 }];
+  const toc = [...p.sections.map((s) => ({ id: s.id, label: s.h2 })), { id: p.editorial ? headingSlug(p.cta.h2) : "book-a-free-audit", label: p.cta.h2 }];
 
   return (
     <>
@@ -201,7 +213,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <span className="mx-1.5">/</span>
             <Link href="/blog" className="hover:text-coal">Blog</Link>
             <span className="mx-1.5">/</span>
-            <span className="text-coal">{p.category}</span>
+            <span className="text-coal">{p.editorial ? p.title : p.category}</span>
           </nav>
 
           <div className="mt-8 max-w-4xl">
@@ -215,12 +227,19 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 By <span className="font-bold text-coal">{p.byline}</span>
               </span>
               <span aria-hidden="true">·</span>
-              <time dateTime={p.updatedIso}>Updated {p.updated}</time>
+              {p.editorial && (
+            <>
+            <time dateTime={p.updatedIso}>Published {p.updated}</time>
+            <span aria-hidden="true">·</span>
+            </>
+)}
+            <time dateTime={p.updatedIso}>Updated {p.updated}</time>
               <span aria-hidden="true">·</span>
               <span>{readTime(p)}</span>
             </div>
           </div>
 
+          {!p.editorial && (
           <figure className="mt-9 overflow-hidden rounded-2xl border border-hair bg-white p-1.5 shadow-[0_24px_60px_-36px_rgba(43,36,35,0.45)] sm:p-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -233,12 +252,27 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               style={{ objectPosition: p.imagePosition }}
             />
           </figure>
+          )}
         </Container>
+        {p.editorial && (
+          <figure className="bv-banner">
+            <Image
+              src={p.image}
+              alt={p.imageAlt}
+              width={p.editorial.width}
+              height={p.editorial.height}
+              sizes="100vw"
+              preload
+              fetchPriority="high"
+              style={{ objectPosition: p.imagePosition }}
+            />
+          </figure>
+        )}
       </section>
 
-      <section className="bg-white py-12 sm:py-16">
+      <section className={p.editorial ? "bv-static bg-white py-12 sm:py-16" : "bg-white py-12 sm:py-16"}>
         <Container className="grid gap-10 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-14">
-          <aside className="lg:sticky lg:top-28 h-fit">
+          <aside data-no-reveal={p.editorial ? true : undefined} className="lg:sticky lg:top-28 h-fit">
             <nav aria-label="In this guide" className="rounded-xl border-t-2 border-coal bg-paper p-5">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-stone">In this guide</p>
               <ol className="mt-4 space-y-2.5">
@@ -254,13 +288,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </nav>
             <div className="mt-4 hidden rounded-xl bg-coal p-5 text-white lg:block">
               <p className="font-display text-xl leading-snug">Want us to review your ad accounts?</p>
-              <Link href="/dog-training" className="mt-4 inline-flex rounded-lg bg-white px-4 py-2.5 text-[12px] font-bold uppercase tracking-wide text-coal transition hover:bg-paper">
-                Book a free audit
+              <Link href={p.cta.href ?? "/dog-training"} className="mt-4 inline-flex rounded-lg bg-white px-4 py-2.5 text-[12px] font-bold uppercase tracking-wide text-coal transition hover:bg-paper">
+                {p.cta.label ?? "Book a free audit"}
               </Link>
             </div>
           </aside>
 
-          <article className="min-w-0 max-w-3xl">
+          <article data-no-reveal={p.editorial ? true : undefined} className={p.editorial ? "bv-article min-w-0 max-w-3xl" : "min-w-0 max-w-3xl"}>
             <div className="border-l-4 border-rust bg-[#fbeeed] px-5 py-4 sm:px-6 sm:py-5">
               <p className="text-[17px] leading-[1.7] text-coal">
                 <Inline text={p.intro[0]} />
@@ -272,7 +306,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               </p>
             ))}
 
-            {p.sections.map((s) => (
+            {p.introList && (
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            {p.introList.map((item) => (
+            <li key={item} className="rounded-lg border border-hair bg-paper px-4 py-3 text-[15.5px]">
+            <Inline text={item} />
+            </li>
+            ))}
+            </ul>
+)}
+{p.sections.map((s) => (
               <section key={s.id} aria-labelledby={s.id} className="mt-12">
                 <h2 id={s.id} className="scroll-mt-28 text-[2rem] leading-[1.12] text-coal sm:text-[2.35rem]">
                   {s.h2}
@@ -308,5 +351,5 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       </section>
     </>
   );
-}
+            }
 
