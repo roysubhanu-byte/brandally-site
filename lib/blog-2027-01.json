@@ -192,10 +192,6 @@
             "text": "Commercial cleaning lead generation brings in inquiries from businesses that need regular cleaning, such as offices, medical buildings and schools. Run search ads for commercial and janitorial services and send each click to a page for that type of cleaning, with the goal of booking a walkthrough. Cleaning crews often work inside buildings after hours, so buyers may ask about keys, alarms and who supervises the crew."
           },
           {
-            "t": "visual",
-            "id": "V1-2"
-          },
-          {
             "t": "h3",
             "text": "How do you get commercial cleaning contracts?",
             "id": "how-do-you-get-commercial-cleaning-contracts"
@@ -240,10 +236,6 @@
             "text": "Commercial landscaping companies get contracts through referrals, bids, outreach to property managers and paid ads. Separate recurring maintenance from one-time projects, because the buyers and the pages they need can differ. Buyers also tend to judge ongoing maintenance by what their tenants or residents see each week, so spell out the work you'll do."
           },
           {
-            "t": "visual",
-            "id": "V1-3"
-          },
-          {
             "t": "h3",
             "text": "Recurring maintenance vs one-time landscaping projects",
             "id": "recurring-maintenance-vs-one-time-landscaping-projects"
@@ -278,10 +270,6 @@
           {
             "t": "p",
             "text": "Snow removal advertising for commercial customers should separate searches for advance contracts from urgent inquiries during a storm. Where your budget allows, use different messages and landing pages for each. A property manager planning for winter can compare proposals, while someone calling during a storm needs to know whether a truck can get to their property."
-          },
-          {
-            "t": "visual",
-            "id": "V1-4"
           },
           {
             "t": "h3",
@@ -326,10 +314,6 @@
           {
             "t": "p",
             "text": "Paving marketing for commercial asphalt companies should split parking lot paving, repairs and maintenance into separate ads and landing pages. A property manager looking for a small repair has a different need from one planning to repave an entire lot. Many paving jobs are individual projects, and property owners and managers need to know how tenants and customers will use the lot during the work."
-          },
-          {
-            "t": "visual",
-            "id": "V1-5"
           },
           {
             "t": "h3",
@@ -596,9 +580,9 @@
     "updated": "January 2, 2027",
     "updatedIso": "2027-01-02",
     "byline": "BrandAlly",
-    "image": "/images/blog/mer-vs-roas-store-analytics-banner-v2.webp",
-    "imageAlt": "Hands typing on a laptop that displays an online store analytics dashboard with performance charts",
-    "imagePosition": "50% 0%",
+    "image": "/images/blog/mer-vs-roas-analytics-banner-v3.webp",
+    "imageAlt": "Laptop displaying a Google Analytics dashboard with charts for active users and page views",
+    "imagePosition": "50% 20%",
     "editorial": {
       "width": 1920,
       "height": 1080
@@ -831,10 +815,6 @@
           {
             "t": "p",
             "text": "If a report uses any of these terms, it should say which revenue and which costs are included. One store might calculate POAS after product costs only, while another also subtracts shipping and payment fees. Comparing those two numbers would mislead you. Any MER marketing report should make clear whether it divides by ad spend alone or includes other marketing costs."
-          },
-          {
-            "t": "visual",
-            "id": "V2-4"
           }
         ]
       },
@@ -973,10 +953,6 @@
           {
             "t": "p",
             "text": "Local businesses should make the same comparison between platform reports and actual sales. See how this works for commercial service businesses in our guide to [facility services lead generation](https://brandally.net/blog/facility-services-lead-generation)."
-          },
-          {
-            "t": "visual",
-            "id": "V2-6"
           }
         ]
       },

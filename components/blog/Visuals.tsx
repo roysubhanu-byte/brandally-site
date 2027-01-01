@@ -1,9 +1,8 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import type { Block } from "@/lib/blog";
 import { Inline } from "./Inline";
 import {
-  blogPhotos, leadPath, crmStages, seasonalPlan, formulas, revenueScale,
+  leadPath, crmStages, seasonalPlan, formulas, revenueScale,
   revenueBars, attributionTimeline, attributionRecords, attributionReasons, breakEven,
 } from "@/lib/blogVisuals";
 
@@ -91,15 +90,6 @@ function Stacked({ items }: { items: { label: string; pct: number; color: string
 const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 export default function Visual({ id }: { id: string }) {
-  if (id in blogPhotos) {
-    const p = blogPhotos[id as keyof typeof blogPhotos];
-    return (
-      <figure className="bv-photo" data-visual={id}>
-        <Image src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async"
-          sizes="(max-width: 768px) 100vw, (max-width: 1023px) 100vw, 768px" />
-      </figure>
-    );
-  }
   switch (id) {
     case "V1-6":
       return (
