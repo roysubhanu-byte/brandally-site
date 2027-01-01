@@ -1,11 +1,11 @@
 // Data for visuals in the facility services and MER vs ROAS guides.
 export const blogPhotos = {
-  "V1-2": { src: "/images/blog/facility-services-commercial-cleaning-crew.webp", alt: "Three cleaners in orange overalls standing together with a broom, mop and vacuum cleaner", width: 1200, height: 800 },
-  "V1-3": { src: "/images/blog/facility-services-commercial-landscaping.webp", alt: "Landscaping worker in a blue shirt trimming a hedge beside a road, with an orange traffic light above the hedge", width: 1200, height: 800 },
-  "V1-4": { src: "/images/blog/facility-services-snow-plow.webp", alt: "Snow plow truck in an industrial parking area at night, with its lights on and a tall silo behind it", width: 1200, height: 800 },
-  "V1-5": { src: "/images/blog/facility-services-asphalt-paving-crew.webp", alt: "Paving crew in orange high-visibility clothing working around a yellow road roller on a city street", width: 1200, height: 983 },
-  "V2-4": { src: "/images/blog/mer-vs-roas-packing-mugs.webp", alt: "Overhead view of hands packing a ceramic mug into a shipping box on a wooden table", width: 1200, height: 800 },
-  "V2-6": { src: "/images/blog/mer-vs-roas-online-store-laptop.webp", alt: "Woman working on a laptop with cardboard shipping boxes stacked beside her", width: 1200, height: 801 },
+  "V1-2": { src: "/images/blog/facility-services-office-desk-cleaning-v2.webp", alt: "Woman wiping down a white office desk beside a man working at the desk", width: 1200, height: 800 },
+  "V1-3": { src: "/images/blog/facility-services-landscaping-maintenance-v2.webp", alt: "Landscaper in a high-visibility shirt using a backpack leaf blower to clear a walkway beside maintained lawns", width: 1200, height: 800 },
+  "V1-4": { src: "/images/blog/facility-services-daylight-snow-plow-v2.webp", alt: "Snow plow truck pushing snow off a road in daylight during winter in Minnesota", width: 1200, height: 800 },
+  "V1-5": { src: "/images/blog/facility-services-asphalt-paving-v2.webp", alt: "Dump truck unloading asphalt for a paving job on a sunny day, with a worker in a high-visibility vest nearby", width: 1200, height: 800 },
+  "V2-4": { src: "/images/blog/mer-vs-roas-performance-report-v2.webp", alt: "Two colleagues reviewing a printed report with charts while one holds a laptop in an office", width: 1200, height: 800 },
+  "V2-6": { src: "/images/blog/mer-vs-roas-online-store-team-v2.webp", alt: "Two women working together at a laptop, with notes and cardboard boxes on the desk", width: 1200, height: 800 },
 };
 
 export const leadPath = [

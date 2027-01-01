@@ -9,9 +9,9 @@
     "updated": "January 2, 2027",
     "updatedIso": "2027-01-02",
     "byline": "BrandAlly",
-    "image": "/images/blog/facility-services-lead-generation-banner.webp",
-    "imageAlt": "Three uniformed cleaners with cleaning equipment in a modern commercial space with a kitchen and large windows",
-    "imagePosition": "50% 0%",
+    "image": "/images/blog/facility-services-contract-review-banner-v2.webp",
+    "imageAlt": "Three businessmen reviewing contract documents together at a conference table in an office building",
+    "imagePosition": "50% 20%",
     "editorial": {
       "width": 1920,
       "height": 1080
@@ -596,12 +596,12 @@
     "updated": "January 2, 2027",
     "updatedIso": "2027-01-02",
     "byline": "BrandAlly",
-    "image": "/images/blog/mer-vs-roas-banner.webp",
-    "imageAlt": "Two people packing an order into a cardboard box at a wooden table, with a laptop and a clothing rack nearby",
+    "image": "/images/blog/mer-vs-roas-store-analytics-banner-v2.webp",
+    "imageAlt": "Hands typing on a laptop that displays an online store analytics dashboard with performance charts",
     "imagePosition": "50% 0%",
     "editorial": {
       "width": 1920,
-      "height": 1280
+      "height": 1080
     },
     "intro": [
       "MER vs ROAS is a comparison of two ways to measure what your advertising brings back. MER (marketing efficiency ratio) is your total store revenue divided by your total ad spend. ROAS (return on ad spend) is the revenue an ad platform credits to its ads, divided by what you spent on that platform. Use MER to decide whether the business can afford to spend more overall. Use ROAS to compare campaigns and ads within a platform. We use MER alongside new-customer costs and profit per order in our [ecommerce marketing for D2C brands](https://brandally.net/d2c), because a platform can report strong sales while the store itself keeps less money."
